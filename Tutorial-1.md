@@ -112,10 +112,10 @@ vi or “visual improved” is a Unix text editor.
 
 Launch the terminal. In the command line try to execute the following tasks with what you know:
 
-    Create 2 directories: “folder” and “folder1”
-    Enter “folder”
-    Create and save a txt file called “doc” with the contents “Hello world!”
-    Copy this file to “folder1”
-    Return back to your home directory and remove “folder”
-    Rename “folder1” to “example”
-    Within “example”, search for every instance of “world” in “doc”
+- Create 2 directories: “folder” and “folder1”
+- Enter “folder”
+- Create and save a txt file called “doc” with the contents “Hello world!”
+- Copy this file to “folder1”
+- Return back to your home directory and remove “folder”
+- Rename “folder1” to “example”
+- Within “example”, search for every instance of “world” in “doc”
