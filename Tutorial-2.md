@@ -1,4 +1,4 @@
-# Tutorial 2
+# Automating tasks in the shell
 
 ## Introduction
 
