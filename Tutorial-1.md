@@ -11,14 +11,14 @@ On most Linux systems a program called bash (which stands for Bourne Again SHell
 
 pwd stands for “present working directory”. Implementing this command will return the current full directory.
 
-``$ pwd``
+``$ pwd``  
 ``/User/home/``
 
 ### ls
 
 ls stands for “list”. Implementing this command will return the full list of files and folders under current directory.
 
-``$ pwd``
+``$ pwd``  
 ``FolderA/ FolderB/ FolderC/ DocumentA``
 
 ### mkdir
