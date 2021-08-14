@@ -14,3 +14,17 @@ do
    echo $1  
 done
 ```
+
+Simple logic can be implemented in bash with the if statement. If the condition is true, the commands between then and else are executed. If the condition is wrong, the commands between else and fi are executed. In this illustration case the condition checked in the if statement is the existence of a test.txt file.
+
+```
+if [[ -f test.txt ]]; then
+echo "file exists"
+else
+echo "file does not exist"
+fi
+```
+
+A commonly encountered text editing task is the replacement of specific works in a text file. This can be one with the bash command sed. The following sed command replaces any occurrence of oldvalue in the file test.txt with the newvalue.
+
+``sed -i -e "s/oldvalue/newvalue/g" test.txt``
