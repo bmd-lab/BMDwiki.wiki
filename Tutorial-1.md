@@ -54,4 +54,52 @@ cd stands for “change directory”. Usually, we can implement cd command by cd
 ``$ pwd``  
 ``/User/home/``  
 
+### rm 
 
+rm or “remove” is a command that can be used to both remove files and directories. For example, to remove a file in your current working directory, execute rm filename. To remove a directory and all files within said directory, use rm -r directoryname to recursively remove every file inside and the directory itself.
+
+### cp 
+
+cp or “copy” is a command that can be used to copy files or folders from one location to another. For example, to copy a single file from your current working directory to the target directory, execute 
+
+``$ cp filename targetdirectory`` 
+
+To copy a directory from one location to another, use 
+
+``$ cp -r sourcedirectory targetdirectory`` 
+
+to recursively copy the directory and all files within it.
+
+### mv 
+
+mv or “move” is a command that can move files or folders from one location to another and rename files. Like cp, to move files or folders, execute 
+
+``$ mv filenameOrDirectory targetdirectory`` 
+
+Remember to use the recursive flag if moving the entire folder. To rename a file or directory, execute 
+
+``$ mv filename newfilename`` or ``$ mv directoryname newdirectoryname``
+
+### grep
+
+grep or “global regular expression print” is a command that searches files for strings. To search a string, execute 
+
+``grep searchstring filename`` 
+
+This command will return filename: line with searchstring. To search for a string with more than one word, just add quotes around the string: “I am looking for this search string”  **There are many useful options for the grep command that will change its output:
+
+``-r``  recursive, will search for the string in subdirectories
+
+``-l`` list names of files with the string
+
+``-i`` ignore case
+
+``-c`` count number of matches
+
+### ?
+
+The question mark is a single character wild card in bash. This means that any time it appears in conjunction with the above commands (e.g. in a filename or directory name), it can be replaced with any one character.
+
+### *
+
+The asterisk is another wild card in bash. It can stand for any number of characters, including no characters.
