@@ -33,25 +33,25 @@ Mkdir or “make directory” is a command used to create a folder of your choic
 
 cd stands for “change directory”. Usually, we can implement cd command by cd NEW_DIRECTORY. “NEW_DIRECTORY” can be a full directory path, or other notations. For example, simply replacing “NEW_DIRECTORY” with the name of the folder under your current path can change your current directory to the target folder. Typing “../” can make directory go backward to the previous directory. Typing “~” can make directory go to the default home directory. Typing “/” can make directory go to the root directory. Also, typing “-” can make directory go to the previous directory.
 
-``$ pwd
-/User/home/
-$ cd /User/home/folderA
-$ pwd
-/User/home/folderA
-$ cd folderZ
-$ pwd
-/User/home/folderA/folderZ
-$ cd ../
-$ pwd
-/User/home/folderA
-$ cd ~
-$ pwd
-/User/home/ 
-$ cd /
-$ pwd
-/
-$ cd -
-$ pwd
-/User/home/``
+``$ pwd``
+``/User/home/``
+``$ cd /User/home/folderA``
+``$ pwd``
+``/User/home/folderA``
+``$ cd folderZ``
+``$ pwd``
+``/User/home/folderA/folderZ``
+``$ cd ../``
+``$ pwd``
+``/User/home/folderA``
+``$ cd ~``
+``$ pwd``
+``/User/home/`` 
+``$ cd /``
+``$ pwd``
+``/``
+``$ cd -``
+``$ pwd``
+``/User/home/``
 
 
