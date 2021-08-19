@@ -119,3 +119,7 @@ Launch the terminal. In the command line try to execute the following tasks with
 - Return back to your home directory and remove “folder”
 - Rename “folder1” to “example”
 - Within “example”, search for every instance of “world” in “doc”
+
+
+
+Congratulations, you have learned how to navigate a computer in Bash! Now you can move on to [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3)
