@@ -104,22 +104,4 @@ The question mark is a single character wild card in bash. This means that any t
 
 The asterisk is another wild card in bash. It can stand for any number of characters, including no characters.
 
-### vi
-
-vi or “visual improved” is a Unix text editor.
-
-### Try and Learn
-
-Launch the terminal. In the command line try to execute the following tasks with what you know:
-
-- Create 2 directories: “folder” and “folder1”
-- Enter “folder”
-- Create and save a txt file called “doc” with the contents “Hello world!”
-- Copy this file to “folder1”
-- Return back to your home directory and remove “folder”
-- Rename “folder1” to “example”
-- Within “example”, search for every instance of “world” in “doc”
-
-
-
-Congratulations, you have learned how to navigate a computer in Bash! Now you can move on to [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3)
+Congratulations, you have learned the basic commands used to navigate a computer in Bash! Now you can move on to [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3)
