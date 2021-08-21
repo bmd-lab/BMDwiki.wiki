@@ -1,4 +1,4 @@
-# Editing files with Vim
+# Editing files with vim
 
 ## Introduction
 
