@@ -86,7 +86,14 @@ grep or “global regular expression print” is a command that searches files f
 
 ``grep searchstring filename`` 
 
-This command will return filename: line with searchstring. To search for a string with more than one word, just add quotes around the string: “I am looking for this search string”  **There are many useful options for the grep command that will change its output:
+This command will return filename: line with searchstring. To search for a string with more than one word, just add quotes around the string: “I am looking for this search string”  **There are many useful options for the grep command that will change its output.
+
+## Options and Wild Cards
+
+### -
+
+Most commands will have options that can be enabled by using a minus sign followed by a letter after the command. 
+Using grep as an example, these are some useful options that can be activated:
 
 ``-r``  recursive, will search for the string in subdirectories
 
@@ -100,8 +107,13 @@ This command will return filename: line with searchstring. To search for a strin
 
 The question mark is a single character wild card in bash. This means that any time it appears in conjunction with the above commands (e.g. in a filename or directory name), it can be replaced with any one character.
 
+For example, if there is FolderA, FolderB and FolderC in your directory and you type  ``ls Folder?/`` it will list the contents of all 3 folders.
+
+
 ### *
 
 The asterisk is another wild card in bash. It can stand for any number of characters, including no characters.
+
+For example, if there is FolderA, FolderB and FolderC in your directory and you type ``ls Fol*/`` it will list the contents of all 3 folders.
 
 Congratulations, you have learned the basic commands used to navigate a computer in Bash! Now you can move on to [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3)
