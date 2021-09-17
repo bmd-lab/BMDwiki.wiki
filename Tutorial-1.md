@@ -23,10 +23,10 @@ The best way to learn is by practicing with a terminal that uses the language of
 
 - Go to Microsoft Store again, this time on the Ubuntu page it should say "launch" instead of "get".
 
-- Once launched, you will be prompted to select a username. Type a username and press enter. You will then be prompted to enter a password. 
+- Once launched, you will be asked to select a username. Type a username and press enter. You will then be asked to enter a password. 
 
 - On the password prompt, enter a password and press enter. Then re-enter the same password and press enter again. 
 
-- Your Linux prompt will be displayed. You can type your usual Linux commands. 
+- Your Linux prompt will be displayed. You can now navigate using Linux commands. 
 
 Congratulations, you have installed Ubuntu on Windows! Now you can move on to [Tutorial 2](https://github.com/bmd-lab/tutorials/wiki/Tutorial-2)
