@@ -8,7 +8,7 @@ A bash file is any filename with the extension ``.sh``. To make a file executabl
 
 ## For loop 
 
-Iterating a task in bash can be done with a bash for loop. The variable i loops through the specified range, here from 1 to 10. Bash commands between the do and done use a counter variable (in this case, i). For illustration we print here the value of the variable i with the command echo:
+Iterating a task in bash can be done with a bash for loop. The variable i loops through the specified range, here from 1 to 10. Bash commands between the do and done use something called a variable (in this case, "i"). The command ``echo`` simply prints the output to the screen so you can see the result.
 
 ```
 for i in {1..10}  
@@ -16,6 +16,8 @@ do
    echo $1  
 done
 ```
+
+## If loop
 
 Simple logic can be implemented in bash with the if statement. If the condition is true, the commands between then and else are executed. If the condition is wrong, the commands between else and fi are executed. In this illustration case the condition checked in the if statement is the existence of a test.txt file.
 
@@ -26,7 +28,3 @@ else
 echo "file does not exist"
 fi
 ```
-
-A commonly encountered text editing task is the replacement of specific works in a text file. This can be one with the bash command sed. The following sed command replaces any occurrence of oldvalue in the file test.txt with the newvalue.
-
-``sed -i -e "s/oldvalue/newvalue/g" test.txt``
