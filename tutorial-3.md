@@ -1,5 +1,5 @@
-# Editing files with vim
-
+# Editing text files 
+## Vim
 
 Vim is the improved version of Vi or “visual improved”- a Unix text editor.
 
@@ -20,3 +20,11 @@ Once you're comfortable with vim you can start using command mode to do powerful
 There are a LOT of powerful things you can do with vim, I wont discuss any more here but trust me when I say that vim is worth the time and effort it takes to learn how to use it. 
 
 Congratulations, you have learned how to edit files with vim! Now you can move on to [Tutorial 4](https://github.com/bmd-lab/tutorials/wiki/Tutorial-4)
+
+## Advanced text editing 
+
+### Sed command
+
+A commonly encountered text editing task is the replacement of specific works in a text file. This can be one with the bash command sed. The following sed command replaces any occurrence of oldvalue in the file test.txt with the newvalue.
+
+``sed -i -e "s/oldvalue/newvalue/g" test.txt``
