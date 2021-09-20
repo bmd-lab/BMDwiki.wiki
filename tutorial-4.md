@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Bash can automate simple tasks in the command line; some of the most commonly used tools here are: for loops, if statements, and text editing with sed commands.
+Bash can automate simple tasks in the command line. However, the easiest way to get to grips with coding in shell is to use vim to write bash files and then execute them. 
 
 ## Try and Learn
 
