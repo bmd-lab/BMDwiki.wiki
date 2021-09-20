@@ -1,8 +1,5 @@
 # Editing files with vim
 
-## Introduction
-
-### vim
 
 Vim is the improved version of Vi or “visual improved”- a Unix text editor.
 
