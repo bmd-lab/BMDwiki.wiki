@@ -6,6 +6,8 @@ Bash can automate simple tasks in the command line. However, the easiest way to 
 
 A bash file is any filename with the extension ``.sh``. To make a file executable on Linux type ``chmod +x <filename>.sh``.
 
+To execute the file make sure you are in the same directory as the shell script and type ``./<filename>.sh``
+
 ## For loop 
 
 Iterating a task in bash can be done with a bash for loop. The variable i loops through the specified range, here from 1 to 10. Bash commands between the do and done use something called a variable (in this case, "i"). The command ``echo`` simply prints the output to the screen so you can see the result.
