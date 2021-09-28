@@ -13,9 +13,9 @@ Pressing the [ESC] key ends insertion mode and returns you back to command mode.
 
 In command mode typing ``u`` will undo previous edits.
 
-In command mode you can find a character string by typing /<string>. For example if you want to find 007 in your file type /007.
+In command mode you can find a character string by typing /<string>. For example if you want to find 007 in your file type ``/007``.
 
-In command mde you can go to a specific line number by typing '<number>G'. For example if you want to go to line 20 in your file type 20G.
+In command mde you can go to a specific line number by typing '<number>G'. For example if you want to go to line 20 in your file type ``20G``.
 
 You can also save by typing ':w', save and quit by typing ':wq', or quit without saving with ':q!' (executed as soon as you press the return key). 
 
