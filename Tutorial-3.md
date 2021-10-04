@@ -1,6 +1,11 @@
 # Reading/editing text files
 
-## Vim
+## Reading files
+
+
+## Editing files
+
+### Vim
 
 Vim is the improved version of Vi or “visual improved”- a Unix text editor.
 
