@@ -2,6 +2,17 @@
 
 ## Reading files
 
+### cat
+cat : stands for “concatenate” and is used to print the contents of a file to the screen 
+``cat filename``
+
+### grep
+
+grep or “global regular expression print” is a command that searches files for strings. To search a string, execute 
+
+``grep searchstring filename`` 
+
+This command will return filename: line with searchstring. To search for a string with more than one word, just add quotes around the string: “I am looking for this search string”  
 
 ## Editing files
 
