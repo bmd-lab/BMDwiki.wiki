@@ -32,28 +32,16 @@ Mkdir or “make directory” is a command used to create a folder of your choic
 
 ### cd
 
-cd stands for “change directory”. We can execute cd command by typing cd NEW_DIRECTORY. “NEW_DIRECTORY” can be a full directory path or just the path relative to your current location. For example, simply replacing “NEW_DIRECTORY” with the name of the folder under your current path can change your current directory to the target folder. Typing “../” can make directory go backward to the previous directory. Typing “~” can make directory go to the default home directory. Typing “/” can make directory go to the root directory. Also, typing “-” can make directory go to the previous directory.
+cd stands for “change directory”. We can execute cd command by typing cd NEW_DIRECTORY. “NEW_DIRECTORY” can be a full directory path or just the path relative to your current location. For example, simply replacing “NEW_DIRECTORY” with the name of the folder under your current path can change your current directory to the target folder. Typing “../” can make directory go backward to the previous directory. Typing “~” can make directory go to the default home directory. Typing “/” can make directory go to the root directory. Also, typing “-” can make directory go to the previous directory. Let's cd to the EXAMPLE directory we just made with mkdir and then back again:
 
 ``$ pwd``  
 ``/User/home/``  
-``$ cd /User/home/folderA``  
+``$ cd /User/home/EXAMPLE``  
 ``$ pwd``  
-``/User/home/folderA``  
-``$ cd folderZ``  
-``$ pwd``  
-``/User/home/folderA/folderZ``  
+``/User/home/EXAMPLE``  
 ``$ cd ../``  
 ``$ pwd``  
-``/User/home/folderA``  
-``$ cd ~``  
-``$ pwd``  
 ``/User/home/``   
-``$ cd /``  
-``$ pwd``  
-``/``  
-``$ cd -``  
-``$ pwd``  
-``/User/home/``  
 
 ### rm 
 
@@ -67,7 +55,7 @@ cp or “copy” is a command that can be used to copy files or folders from one
 
 To copy a directory from one location to another, use 
 
-``$ cp -r sourcedirectory targetdirectory`` 
+``$ cp -r directory targetdirectory`` 
 
 to recursively copy the directory and all files within it.
 
