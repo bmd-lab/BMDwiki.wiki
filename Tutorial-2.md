@@ -88,15 +88,17 @@ To rename a file or directory, execute
 
 Most commands will have options that can be enabled by using a minus sign followed by a letter after the command. We saw examples of these options earlier where we need -r with cp to copy, or rm to remove a folder.
  
-Using grep as an example, these are some useful options that can be activated:
+Using ls as an example, these are some useful options that can be activated:
 
-``-r``  recursive, will search for the string in subdirectories
+``-l`` option provides much more file information. Including ownership, file size and date last edited. 
 
-``-l`` list names of files with the string
+``-t`` option sorts by modification time with the newest first.
 
-``-i`` ignore case
+``-r``  option reverses the order of the output.
 
-``-c`` count number of matches
+It is possible to use these options all together by typing:
+
+``ls -ltr``
 
 ### ?
 
