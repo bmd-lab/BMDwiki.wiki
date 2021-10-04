@@ -1,6 +1,6 @@
 # Reading/editing text files
 
-Now that you can navigate around your computer, you may want to see what is inside our change the contents of files.
+Now that you can navigate around your computer, you may want to see what is written in a file, or change it ourselves.
 
 ## Reading files
 
