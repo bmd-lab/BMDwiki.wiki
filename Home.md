@@ -6,5 +6,5 @@ Welcome to the BMD tutorials! Please see below the list of tutorials currently a
 
 [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/tutorial-3) Reading/editing files 
  
-[Tutorial 4](https://github.com/bmd-lab/tutorials/wiki/tutorial-4) Automating tasks in the shell 
+[Tutorial 4](https://github.com/bmd-lab/tutorials/wiki/tutorial-4) Automating tasks
 
