@@ -106,4 +106,5 @@ The greater-than symbol is called "redirect" when used as with bash. It is used 
 
 ``ls > list.txt``
 
+##
 Congratulations, you have learned the basic commands used to navigate a computer in Bash! Now you can move on to [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3)
