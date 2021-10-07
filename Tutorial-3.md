@@ -6,14 +6,17 @@ Now that you can navigate around your computer, you may want to see what is writ
 
 ### Cat
 Cat is short for “concatenate” and is used to print the contents of a file to the screen 
+
 ``cat filename``
 
 ### Head
 Head is like cat but only shows the first 10 lines of a file. If you would like to show more lines, for example 15, you can use the option -n followed by your desired number like this: 
+
 ``head -n 15 filename``
 
 ### Tail
 Tail is like head but for the final few lines of a file. Again, it shows 10 lines by default but can be changed the same way as head:
+
 ``tail -n 15 filename``
 
 ### Grep
