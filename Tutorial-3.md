@@ -59,4 +59,6 @@ Files can also be edited automatically from the command line using sed. Sed is s
 
 ``sed 's/oldstring/newstring/' filename > newfilename``
 
+##
+
 Congratulations, you have learned how to edit files! Now you can move on to [Tutorial 4](https://github.com/bmd-lab/tutorials/wiki/Tutorial-4)
