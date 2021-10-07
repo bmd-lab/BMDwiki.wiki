@@ -69,7 +69,7 @@ To rename a file or directory, execute
 
 ``$ mv filename newfilename`` or ``$ mv directoryname newdirectoryname``
 
-## Options and Wild Cards
+## Options and Symbols
 
 ### -
 
@@ -105,6 +105,12 @@ For example, if there is FolderA, FolderB and FolderC in your directory and you 
 The greater-than symbol is called "redirect" when used as with bash. It is used to store an output to a file rather than simply printed to the screen. For example, the following command will save the output of ``ls``  to a new file called list.txt"
 
 ``ls > list.txt``
+
+### | 
+
+The | symbol in bash is called "pipe". It is used to pass the output of one command to another command. For example, the following will use ``ls`` to list all files in the directory, then grep to return a matching string from the original output:
+
+``ls | grep 'string'``
 
 ##
 Congratulations, you have learned the basic commands used to navigate a computer in Bash! Now you can move on to [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3)
