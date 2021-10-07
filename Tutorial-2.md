@@ -100,4 +100,10 @@ The asterisk is another wild card in bash. It can stand for any number of charac
 
 For example, if there is FolderA, FolderB and FolderC in your directory and you type ``ls Fol*/`` it will list the contents of all 3 folders.
 
+### >
+
+The greater-than symbol is called "redirect" when used as with bash. It is used to store an output to a file rather than simply printed to the screen. For example, the following command will save the output of ``ls``  to a new file called list.txt"
+
+``ls > list.txt``
+
 Congratulations, you have learned the basic commands used to navigate a computer in Bash! Now you can move on to [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3)
