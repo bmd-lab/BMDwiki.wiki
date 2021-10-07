@@ -30,3 +30,8 @@ else
 echo "file does not exist"
 fi
 ```
+
+##
+
+Congratulations you have finished the BMD bash tutorials! 
+
