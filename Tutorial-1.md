@@ -29,4 +29,6 @@ The best way to learn is by practicing with a terminal that uses the language of
 
 - Your Linux prompt will be displayed. You can now navigate using Linux commands. 
 
+##
+
 Congratulations, you have installed Ubuntu on Windows! Now you can move on to [Tutorial 2](https://github.com/bmd-lab/tutorials/wiki/Tutorial-2)
