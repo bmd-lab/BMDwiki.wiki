@@ -4,11 +4,11 @@ Now that you can navigate around your computer, you may want to see what is writ
 
 ## Reading files
 
-### cat
+### Cat
 Cat is short for “concatenate” and is used to print the contents of a file to the screen 
 ``cat filename``
 
-### head
+### Head
 Head is like cat but only shows the first 10 lines of a file. If you would like to show more lines, for example 15, you can use the option -n followed by your desired number like this: 
 ``head -n 15 filename``
 
@@ -16,9 +16,9 @@ Head is like cat but only shows the first 10 lines of a file. If you would like 
 Tail is like head but for the final few lines of a file. Again, it shows 10 lines by default but can be changed the same way as head:
 ``tail -n 15 filename``
 
-### grep
+### Grep
 
-grep or “global regular expression print” is a command that searches files for strings. To search a string, execute 
+Grep or “global regular expression print” is a command that searches files for strings. To search a string, execute 
 
 ``grep searchstring filename`` 
 
@@ -50,4 +50,10 @@ Once you're comfortable with vim you can start using command mode to do powerful
 
 There are a LOT of powerful things you can do with vim, I wont discuss any more here but trust me when I say that vim is worth the time and effort it takes to learn how to use it. 
 
-Congratulations, you have learned how to edit files with vim! Now you can move on to [Tutorial 4](https://github.com/bmd-lab/tutorials/wiki/Tutorial-4)
+## Sed
+
+Files can also be edited automatically from the command line using sed. Sed is short for "stream editor" and can be used in the following way.
+
+``sed 's/oldstring/newstring/' filename > newfilename``
+
+Congratulations, you have learned how to edit files! Now you can move on to [Tutorial 4](https://github.com/bmd-lab/tutorials/wiki/Tutorial-4)
