@@ -50,7 +50,7 @@ Once you're comfortable with vim you can start using command mode to do powerful
 
 There are a LOT of powerful things you can do with vim, I wont discuss any more here but trust me when I say that vim is worth the time and effort it takes to learn how to use it. 
 
-## Sed
+### Sed
 
 Files can also be edited automatically from the command line using sed. Sed is short for "stream editor" and can be used in the following way.
 
