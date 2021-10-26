@@ -15,7 +15,7 @@ Iterating a task in bash can be done with a bash for loop. The variable i loops 
 ```
 for i in {1..10}  
 do  
-   echo $i  
+echo $i  
 done
 ```
 
