@@ -19,7 +19,7 @@ do
 done
 ```
 
-## If loop
+## If condition
 
 Simple logic can be implemented in bash with the if statement. If the condition is true, the commands between then and else are executed. If the condition is wrong, the commands between else and fi are executed. In this illustration case the condition checked in the if statement is the existence of a test.txt file.
 
@@ -30,6 +30,19 @@ else
 echo "file does not exist"
 fi
 ```
+
+## For loop \& if condition
+
+Here is an example of a for loop and if condition used together:
+
+```
+for i in {-5..5}
+do if [ $i -lt 0 ]
+then echo "$i is a negative number" 
+fi 
+done
+```
+
 
 ##
 
