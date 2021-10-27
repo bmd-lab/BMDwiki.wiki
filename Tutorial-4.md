@@ -39,10 +39,10 @@ echo "expressions are not the same"
 fi
 ```
 
-### Conditions
+### Comparison operators
  
-In the above examples the "=" sign is providing the condition. It's possible to change the condition to be not equal to using "!=". 
-When we compare numbers there are many more conditions we can use. See if you can predict how bash will respond to the following examples:
+In the above examples the "=" sign is providing the equal condition to the if statement. It's possible to change the comparison to NOT equal by using the operator "!=". 
+When we compare numbers there are many more operators we can use. See if you can predict how bash will respond to the following examples:
 
 "-eq" is equal to
 
