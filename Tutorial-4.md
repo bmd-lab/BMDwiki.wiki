@@ -39,80 +39,85 @@ echo "expressions are not the same"
 fi
 ```
 
-If you want to compare numbers instead of strings, it's useful to know the various possible conditions.
+### Conditions
+ 
+In the above examples the "=" sign is providing the condition. It's possible to change the condition to be not equal to using "!=". 
+When we compare numbers there are many more conditions we can use. See if you can predict how bash will respond to the following examples:
 
 "-eq" is equal to
 
 ```
-if [ "$a" -eq "$b" ]
+if [ 2 -eq 2 ]
 ```
 
 "-ne" is not equal to
 
 ```
-if [ "$a" -ne "$b" ]
+if [ 2 -ne 2 ]
 ```
 
 "-gt" is greater than
 
 ```
-if [ "$a" -gt "$b" ]
+if [ 2 -gt -2 ]
 ```
 
 "-ge" is greater than or equal to
 
 ```
-if [ "$a" -ge "$b" ]
+if [ 2 -ge 2 ]
 ```
 
 "-lt" is less than
 
 ```
-if [ "$a" -lt "$b" ]
+if [ 2 -lt -2 ]
 ```
 
 "-le" is less than or equal to
 
 ```
-if [ "$a" -le "$b" ]
+if [ -2 -le 2 ]
 ```
 
 "<" is less than (within double parentheses)
 
 ```
-(("$a" < "$b"))
+((-2 < 2))
 ```
 
 "<=" is less than or equal to (within double parentheses)
 
 ```
-(("$a" <= "$b"))
+((-2 <= 2))
 ```
 
 ">" is greater than (within double parentheses)
 
 ```
-(("$a" > "$b"))
+((-2 > 2))
 ```
 
 ">=" is greater than or equal to (within double parentheses)
 
 ```
-(("$a" >= "$b"))
+((2 >= -2))
 ```
 
 ## For loop \& if condition
 
-Here is an example of a for loop and if condition used together:
+For loops and if conditions can be combined effectively. Here is an example of a for loop and if condition used together:
 
 ```
 for i in {-5..5}
 do if [ $i -lt 0 ]
-then echo "$i is a negative number" 
+then 
+echo "$i is a negative number" 
+else
+echo "$i"
 fi 
 done
 ```
-
 
 ##
 
