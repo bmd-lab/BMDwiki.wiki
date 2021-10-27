@@ -8,7 +8,7 @@ To execute the file make sure you are in the same directory as the shell script 
 
 ## For loop 
 
-Iterating a task in bash can be done with a bash for loop. The variable i loops through the specified range, here from 1 to 10. Bash commands between the do and done use something called a variable (in this case, "i"). The command ``echo`` simply prints the output to the screen so you can see the result.
+Iterating a task in bash can be done with a for loop. Bash commands between the do and done use something called a variable (in this case, "i"). Here, the variable i loops through the specified range from 1 to 10. The command ``echo`` simply prints the output to the screen so you can see the result.
 
 ```
 for i in {1..10}  
@@ -19,14 +19,87 @@ done
 
 ## If condition
 
-Simple logic can be implemented in bash with the if statement. If the condition is true, the commands between then and else are executed. If the condition is wrong, the commands between else and fi are executed. In this illustration case the condition checked in the if statement is the existence of a test.txt file.
+Simple logic can be implemented in bash with the if statement. If the condition is wrong, the commands between else and fi are executed. In this case bash is checking if "foo" is the same as "foo", which it is.
 
 ```
-if [[ -f test.txt ]]; then
-echo "file exists"
-else
-echo "file does not exist"
+if [ "foo" = "foo" ]
+then
+echo "expressions are the same"
 fi
+```
+
+It's also possible to program a response if the condition is not true using "else":
+
+```
+if [ "foo1" = "foo2" ]
+then
+echo "expressions are the same"
+else
+echo "expressions are not the same"
+fi
+```
+
+If you want to compare numbers instead of strings, it's useful to know the various possible conditions.
+
+-eq is equal to
+
+```
+if [ "$a" -eq "$b" ]
+```
+
+-ne is not equal to
+
+```
+if [ "$a" -ne "$b" ]
+```
+
+-gt
+	
+
+is greater than
+
+if [ "$a" -gt "$b" ]
+
+-ge is greater than or equal to
+
+```
+if [ "$a" -ge "$b" ]
+```
+
+-lt is less than
+
+```
+if [ "$a" -lt "$b" ]
+```
+
+-le is less than or equal to
+
+```
+if [ "$a" -le "$b" ]
+```
+
+< is less than (within double parentheses)
+
+```
+(("$a" < "$b"))
+```
+
+<= is less than or equal to (within double parentheses)
+
+```
+(("$a" <= "$b"))
+```
+
+> is greater than (within double parentheses)
+
+```
+(("$a" > "$b"))
+```
+
+>= is greater than or equal to (within double parentheses)
+
+```
+(("$a" >= "$b"))
 ```
 
 ## For loop \& if condition
