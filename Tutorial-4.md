@@ -41,62 +41,61 @@ fi
 
 If you want to compare numbers instead of strings, it's useful to know the various possible conditions.
 
--eq is equal to
+"-eq" is equal to
 
 ```
 if [ "$a" -eq "$b" ]
 ```
 
--ne is not equal to
+"-ne" is not equal to
 
 ```
 if [ "$a" -ne "$b" ]
 ```
 
--gt
-	
+"-gt" is greater than
 
-is greater than
-
+```
 if [ "$a" -gt "$b" ]
+```
 
--ge is greater than or equal to
+"-ge" is greater than or equal to
 
 ```
 if [ "$a" -ge "$b" ]
 ```
 
--lt is less than
+"-lt" is less than
 
 ```
 if [ "$a" -lt "$b" ]
 ```
 
--le is less than or equal to
+"-le" is less than or equal to
 
 ```
 if [ "$a" -le "$b" ]
 ```
 
-< is less than (within double parentheses)
+"<" is less than (within double parentheses)
 
 ```
 (("$a" < "$b"))
 ```
 
-<= is less than or equal to (within double parentheses)
+"<=" is less than or equal to (within double parentheses)
 
 ```
 (("$a" <= "$b"))
 ```
 
-> is greater than (within double parentheses)
+">" is greater than (within double parentheses)
 
 ```
 (("$a" > "$b"))
 ```
 
->= is greater than or equal to (within double parentheses)
+">=" is greater than or equal to (within double parentheses)
 
 ```
 (("$a" >= "$b"))
