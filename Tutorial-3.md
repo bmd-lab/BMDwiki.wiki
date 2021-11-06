@@ -19,6 +19,10 @@ Tail is like head but for the final few lines of a file. Again, it shows 10 line
 
 ``tail -n 15 filename``
 
+If a file is in the process of being written you can follow the process with the -f option:
+
+``tail -f filename``
+
 ### Grep
 
 Grep or “global regular expression print” is a command that searches files for strings. To search a string, execute 
