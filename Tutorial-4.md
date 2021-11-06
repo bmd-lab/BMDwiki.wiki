@@ -106,7 +106,7 @@ if [ -2 -le 2 ]
 
 ## For loop \& if condition
 
-For loops and if conditions can be combined effectively. Here is an example of a for loop and if condition used together:
+For loops and if conditions can be combined to great effect. Here is an example of a for loop and if condition used together:
 
 ```
 for i in {-5..5}
