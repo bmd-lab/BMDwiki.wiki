@@ -49,17 +49,11 @@ To start insertion mode press the 'i' key. In insertion mode you can move with t
 
 Pressing the [ESC] key ends insertion mode and returns you back to command mode. 
 
-In command mode typing ``u`` will undo previous edits.
+In command mode you can do lots of useful stuff, for example typing ``u`` will undo previous edits' typing /<string> will find a character string (for example if you want to find 007 in your file type ``/007``) and typing '<number>G' will take you to a specific line in your file (for example if you want to go to line 20 in your file type ``20G``).
 
-In command mode you can find a character string by typing /<string>. For example if you want to find 007 in your file type ``/007``.
+Command mode is also where you save by typing ':w', save and quit by typing ':wq', or quit without saving with ':q!' (executed as soon as you press the return key). 
 
-In command mde you can go to a specific line number by typing '<number>G'. For example if you want to go to line 20 in your file type ``20G``.
-
-You can also save by typing ':w', save and quit by typing ':wq', or quit without saving with ':q!' (executed as soon as you press the return key). 
-
-Once you're comfortable with vim you can start using command mode to do powerful things. For example ":sort" sorts all lines of a file alphabetically and ":sort u"  sorts all lines \textit{and} removes any duplicate lines.
-
-There are a LOT of powerful things you can do with vim, I wont discuss any more here but trust me when I say that vim is worth the time and effort it takes to learn how to use it. 
+Once you're more comfortable with vim you can start using command mode to do powerful things. For example ":sort" sorts all lines of a file alphabetically and ":sort u"  sorts all lines \textit{and} removes any duplicate lines. I wont discuss any more examples here but trust me when I say that vim is worth the time and effort it takes to learn how to use it. 
 
 ### Sed
 
