@@ -39,6 +39,10 @@ Vim is the improved version of Vi or “visual improved”- a Unix text editor.
 
 Vim is a command like cd, but when you use it to target a file you open it in a text editor in which you can see the content of the file. Again it is free and distributed with linux so you will find it almost everywhere.
 
+``vim filename``
+
+If the file already exists, vim will open it. If no file with the name currently exists, vim will create one and open it as a blank document.
+
 Vim has two modes: command and insertion. It begins in command mode, so initially you are not able to edit the file.  
 
 To start insertion mode press the 'i' key. In insertion mode you can move with the arrow keys, copy and paste, delete and type, similar to how you would in any other document editor you may have used. 
