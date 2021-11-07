@@ -6,7 +6,7 @@ On most Linux systems a program called BASH (which stands for Bourne Again SHell
 
 ## Important Commands
 
-Commands are executed by typing them out and hitting enter. In these tutorials, the ``$`` symbol means you should type in this line. If there is no ``$`` symbol it means this is the expected response by the computer.
+Commands are executed by typing them out and hitting enter. If you use the ubuntu install from tutorial 1 you will see each command line starts with a $ symbol. So for these tutorials we use the ``$`` symbol to show you should type in this line, but don't actually type in the $. If there is no ``$`` symbol it means this is the expected response by the computer.
 
 ### pwd
 
