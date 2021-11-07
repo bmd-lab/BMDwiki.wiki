@@ -17,7 +17,7 @@ pwd stands for “present working directory”. Executing this command will retu
 
 ### ls
 
-ls stands for “list”. Executing this command will return the full list of files and folders in the current directory. Folders a indicated with the "/" ending. 
+ls stands for “list”. Executing this command will return the full list of files and folders in the current directory. Folders are indicated with the "/" ending. 
 
 ``$ ls``  
 ``FolderA/ FolderB/ FolderC/ DocumentA``
