@@ -17,6 +17,15 @@ echo $i
 done
 ```
 
+In the above example the step size or 'increment' is assumed to be 1, but it's possible to specify a different value. In the following example the step size is defined as '2':
+
+```
+for i in {1..10..2}  
+do  
+echo $i  
+done
+```
+
 ## If condition
 
 Simple logic can be implemented in bash with the if statement. If the condition is wrong, the commands between else and fi are executed. In this case bash is checking if "foo" is the same as "foo", which it is.
