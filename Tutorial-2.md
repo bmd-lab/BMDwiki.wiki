@@ -102,9 +102,13 @@ For example, if there is FolderA, FolderB and FolderC in your directory and you 
 
 ### >
 
-The greater-than symbol is called "redirect" when used as with bash. It is used to store an output to a file rather than simply printed to the screen. For example, the following command will save the output of ``ls``  to a new file called list.txt"
+The greater-than symbol is called "redirect" when used with bash. It is used to store an output to a file rather than simply printed to the screen. For example, the following command will save the output of ``ls``  to a new file called list.txt"
 
 ``$ ls > list.txt``
+
+Be careful however, if you redirect to an existing file it will be overwritten. A safer and more commonly used method is using 2 > symbols to create an 'append' command. What this means is that the output will be added to the end of a file if it already exists, rather than deleting what was already there. Append is used in the following way:
+
+``$ ls >> list.txt``
 
 ### | 
 
