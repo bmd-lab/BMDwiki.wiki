@@ -53,7 +53,7 @@ In command mode you can do lots of useful stuff, for example typing ``u`` will u
 
 Command mode is also where you save by typing ':w', save and quit by typing ':wq', or quit without saving with ':q!' (executed as soon as you press the return key). 
 
-Once you're more comfortable with vim you can start using command mode to do powerful things. For example ":sort" sorts all lines of a file alphabetically and ":sort u"  sorts all lines \textit{and} removes any duplicate lines. I wont discuss any more examples here but trust me when I say that vim is worth the time and effort it takes to learn how to use it. 
+Once you're more comfortable with vim you can start using command mode to do powerful things. For example ":sort" sorts all lines of a file alphabetically and ":sort u"  sorts all lines *and* removes any duplicate lines. I wont discuss any more examples here but trust me when I say that vim is worth the time and effort it takes to learn how to use it. 
 
 ### Sed
 
