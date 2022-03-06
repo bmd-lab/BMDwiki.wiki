@@ -1,5 +1,8 @@
 # Options and extras
 
+In many of the earlier tutorialss we saw optional flags be used when calling a command. For example, with `cp -r`, the -r is used to engage the recursive mode of cp, so that it will work on folders rather than just files. 
+
+As you become more proficient with Linux you may want to do more specialised tasks, which will usually involve these kind of options. This tutorial is so you can have an idea about how they work, and how you might explore more advanced functionality in the future.
 ### -
 
 Most commands will have options that can be enabled by using a minus sign followed by a letter after the command. We saw examples of these options earlier where we need -r with cp to copy, or rm to remove a folder.
