@@ -123,7 +123,7 @@ do if [ $i -lt 0 ]
 then 
 echo "$i is a negative number" 
 else
-echo "$i"
+echo "$i is a positive number"
 fi 
 done
 ```
