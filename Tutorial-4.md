@@ -59,9 +59,9 @@ Be careful however, if you redirect to an existing file it will be overwritten. 
 
 ### | 
 
-The | symbol in bash is called "pipe". It is used to pass the output of one command to another command. For example, the following will use ``ls`` to list all files in the directory, then grep to return a matching string from the original output:
+The | symbol in bash is called "pipe". It is used to pass the output of one command to another command. For example, the following will use ``ls`` to list all files in the directory, then wc to count the number of outputs. In effect telling you how many files or folders there are:
 
-``$ ls | grep 'string'``
+``$ ls | wc -l``
 
 ##
 
