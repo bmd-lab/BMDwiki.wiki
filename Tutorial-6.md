@@ -47,7 +47,7 @@ To do this just requires adding the 'z' option to the earlier tar command. Unlik
 
 So far we've covered how to compress files, but what if you want to uncompress them?
 
-# Gunzip
+## Gunzip
 
 to decompress or extract a gz file, use the following command:
 
@@ -55,7 +55,7 @@ to decompress or extract a gz file, use the following command:
 
 Vim (the file editing software mentioned in [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-4) is capable of working with .gz files, without you needing to unzip them first.
 
-# Untar
+## Untar
 
 to decompress a tar or tarball file we use the same command as used for the compression but with an additional option flag:
 
