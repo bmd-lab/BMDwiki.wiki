@@ -130,5 +130,5 @@ done
 
 ##
 
-Congratulations you have finished the BMD bash tutorials! 
+Congratulations you have completed this introduction to automating tasks. You may now wish to continue to [Tutorial 6](https://github.com/bmd-lab/tutorials/wiki/Tutorial-6)
 
