@@ -62,3 +62,7 @@ Be careful however, if you redirect to an existing file it will be overwritten. 
 The | symbol in bash is called "pipe". It is used to pass the output of one command to another command. For example, the following will use ``ls`` to list all files in the directory, then grep to return a matching string from the original output:
 
 ``$ ls | grep 'string'``
+
+##
+
+Congratulations, you have learned how to find and deploy advanced options for any command! Now you can move on to [Tutorial 5](https://github.com/bmd-lab/tutorials/wiki/Tutorial-5)
