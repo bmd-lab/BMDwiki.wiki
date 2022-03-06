@@ -1,3 +1,46 @@
 # File compression
 
-Tarballs are common file format on a Linux operating systems. Tarballs are often use for distribution of software/media or backup purposes. This page shows how to tar a file in Linux using the Linux tar command line option.
+Working with data means people often need to upload or download large files. To save disk space and increase loading speeds files are usually bundled and compressed.  This tutorial details how to handle or create these kind of compressed files.
+
+## Gzip
+
+Gzip is one of the most popular forms of compression that allow you to reduce the size of a file without losing any of the original information
+
+The general syntax for the gzip command is as follows:
+
+``gzip filename``
+
+Gzip compresses only single files and creates a compressed file for each given file. By convention, the name of a file compressed with Gzip should end with either .gz or .z. If you want to keep the original file, use the -k option:
+
+``gzip -k filename``
+
+## tar
+
+In Linux “tar” stands for tape archive, which is what was used in the old days to deal with tape drives backup. Tar is the most widely used command to bundle a collection of files and directories into a highly compressed single file. 
+
+The below examplewill create a tar archive file EXAMPLE.tar for a directory EXAMPLE in the current working directory.
+
+``tar -cvf EXAMPLE.tar EXAMPLE/``
+
+notice how you can specify the name of the tar file - it doesn't have to have the same name as the original directory.
+
+The cvf options set for the tar command correspond to 
+
+    c – creates a new .tar archive file.
+    v – is the option for Verbose. This means the command should print more information to the screen showing its progress.
+    f – allows you to specify the filename of the archive.
+
+
+## tar and zip
+
+The tar command included with Linux distributions has integrated compression. It can create a .tar archive and then also compress it with gzip in a single command. The resulting .tar.gz file is called a "tar ball". Tarballs are often use for distribution of software/media or backup purposes
+
+To do this just requires adding the 'z' option to the earlier tar command. Unlike gzip which only works on files, creating a tar ball can be done with a file, a directory or multiple directories: 
+
+``tar -zcvf file.tar.gz /path/to/file``
+
+``tar -zcvf file.tar.gz /path/to/dir/``
+
+``tar -zcvf file.tar.gz dir1 dir2 dir3``
+
+##
