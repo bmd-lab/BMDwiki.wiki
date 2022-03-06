@@ -10,3 +10,4 @@ Welcome to the BMD tutorials! Please see below the list of tutorials currently a
  
 [Tutorial 5](https://github.com/bmd-lab/tutorials/wiki/tutorial-5) Automating tasks
 
+[Tutorial 6](https://github.com/bmd-lab/tutorials/wiki/tutorial-6) File compressions
