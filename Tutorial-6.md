@@ -14,7 +14,7 @@ Gzip compresses only single files and creates a compressed file for each given f
 
 ``gzip -k filename``
 
-## tar
+## Tar
 
 In Linux “tar” stands for tape archive, which is what was used in the old days to deal with tape drives backup. Tar is the most widely used command to bundle a collection of files and directories into a highly compressed single file. 
 
@@ -31,7 +31,7 @@ The cvf options set for the tar command correspond to
     f – allows you to specify the filename of the archive.
 
 
-## tar and zip
+## Tar and zip
 
 The tar command included with Linux distributions has integrated compression. It can create a .tar archive and then also compress it with gzip in a single command. The resulting .tar.gz file is called a "tar ball". Tarballs are often use for distribution of software/media or backup purposes
 
