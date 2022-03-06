@@ -1,4 +1,4 @@
-# Navigating the Shell
+# Navigating with shell
 
 The shell is a program that takes commands from the keyboard and gives them to the operating system to perform. In the old days, it was the only user interface available on a Unix-like system such as Linux. Nowadays, we have graphical user interfaces (GUIs) in addition to command line interfaces (CLIs) such as the shell.
 
@@ -10,7 +10,7 @@ Commands are executed by typing them out and hitting enter. If you use the ubunt
 
 ### pwd
 
-pwd stands for “present working directory”. Executing this command will return the current directory in which you are currently located.
+pwd as an acronym of “present working directory”. Executing this command will return the current directory in which you are currently located.
 
 ``$ pwd``  
 ``/User/home/``
@@ -69,52 +69,13 @@ To rename a file or directory, execute
 
 ``$ mv filename newfilename`` or ``$ mv directoryname newdirectoryname``
 
-## Options and Symbols
+### find
 
-### -
+find lets you search for a file or folder on your computer. The command syntax works like this:
 
-Most commands will have options that can be enabled by using a minus sign followed by a letter after the command. We saw examples of these options earlier where we need -r with cp to copy, or rm to remove a folder.
- 
-Using ls as an example, these are some useful options that can be activated:
+find [where to start searching from] [-options] [what to find]. Let's use the find command to locate the folder we made earlier called EXAMPLE.
 
-``-l`` option provides much more file information. Including ownership, file size and date last edited. 
-
-``-t`` option sorts by modification time with the newest first.
-
-``-r``  option reverses the order of the output.
-
-It is possible to use these options all together by typing:
-
-``$ ls -ltr``
-
-### ?
-
-The question mark is a single character wild card in bash. This means that any time it appears in conjunction with a command (e.g. in a filename or directory name), it can be replaced with any one character.
-
-For example, if there is FolderA, FolderB and FolderC in your directory and you type  ``ls Folder?/`` it will list the contents of all 3 folders.
-
-
-### *
-
-The asterisk is another wild card in bash. It can stand for any number of characters, including no characters.
-
-For example, if there is FolderA, FolderB and FolderC in your directory and you type ``ls Fol*/`` it will list the contents of all 3 folders.
-
-### >
-
-The greater-than symbol is called "redirect" when used with bash. It is used to store an output to a file rather than simply printed to the screen. For example, the following command will save the output of ``ls``  to a new file called list.txt"
-
-``$ ls > list.txt``
-
-Be careful however, if you redirect to an existing file it will be overwritten. A safer and more commonly used method is using 2 > symbols to create an 'append' command. What this means is that the output will be added to the end of a file if it already exists, rather than deleting what was already there. Append is used in the following way:
-
-``$ ls >> list.txt``
-
-### | 
-
-The | symbol in bash is called "pipe". It is used to pass the output of one command to another command. For example, the following will use ``ls`` to list all files in the directory, then grep to return a matching string from the original output:
-
-``$ ls | grep 'string'``
+``$ find . -name "EXAMPLE"`` 
 
 ##
 Congratulations, you have learned the basic commands used to navigate a computer in Bash! Now you can move on to [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3)
