@@ -43,6 +43,26 @@ To do this just requires adding the 'z' option to the earlier tar command. Unlik
 
 ``tar -zcvf file.tar.gz dir1 dir2 dir3``
 
+# File decompression
+
+So far we've covered how to compress files, but what if you want to uncompress them?
+
+# Gunzip
+
+to decompress or extract a gz file, use the following command:
+
+``gunzip  filename``
+
+Vim (the file editing software mentioned in [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-4) is capable of working with .gz files, without you needing to unzip them first.
+
+# Untar
+
+to decompress a tar or tarball file we use the same command as used for the compression but with an additional option flag:
+
+``tar -xcvf file.tar.gz filename``
+
+this time the -x option is used, which tells the tar command to extract.
+
 ##
 
 Congratulations you have finished all of the BMD tutorials!
