@@ -27,7 +27,7 @@ notice how you can specify the name of the tar file - it doesn't have to have th
 The cvf options set for the tar command correspond to 
 
     c – creates a new .tar archive file.
-    v – is the option for Verbose. This means the command should print more information to the screen showing its progress.
+    v – is the option for verbose. This means the command should print progress information to the screen.
     f – allows you to specify the filename of the archive.
 
 
@@ -44,3 +44,5 @@ To do this just requires adding the 'z' option to the earlier tar command. Unlik
 ``tar -zcvf file.tar.gz dir1 dir2 dir3``
 
 ##
+
+Congratulations you have finished all of the BMD tutorials!
