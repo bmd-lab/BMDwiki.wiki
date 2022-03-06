@@ -31,6 +31,14 @@ Grep or “global regular expression print” is a command that searches files f
 
 This command will return filename: line with searchstring. To search for a string with more than one word, just add quotes around the string: “I am looking for this search string”  
 
+### Wc
+
+wc stands for word count. As the name implies, it is mainly used for analysing files.
+
+``$ wc filename`` 
+
+By default it returns a four-column output. The first column shows the number of lines in the file, the second column shows the number of words, the third column shows the number of characters and fourth column is the file name.
+
 ## Editing files
 
 ### Vim
