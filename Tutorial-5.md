@@ -1,1 +1,134 @@
-hello
+# Automating tasks in the shell
+
+Bash can automate simple tasks in the command line. However, the easiest way to get to grips with coding in shell is to use vim to write bash files and then execute them (see [tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3)). 
+
+A bash file is any filename with the extension ``.sh``. To make a file executable on Linux type ``chmod +x <filename>.sh``.
+
+To execute the file make sure you are in the same directory as the shell script and type ``./<filename>.sh``
+
+## For loop 
+
+Iterating a task in bash can be done with a for loop. Bash commands between the do and done use something called a variable (in this case, "i"). Here, the variable i loops through the specified range from 1 to 10. The command ``echo`` simply prints the output to the screen so you can see the result.
+
+```
+for i in {1..10}  
+do  
+echo $i  
+done
+```
+
+In the above example the step size or 'increment' is assumed to be 1, but it's possible to specify a different value. In the following example the step size is defined as '2':
+
+```
+for i in {1..10..2}  
+do  
+echo $i  
+done
+```
+
+## If condition
+
+Simple logic can be implemented in bash with the if statement. If the condition is wrong, the commands between else and fi are executed. In this case bash is checking if "foo" is the same as "foo", which it is.
+
+```
+if [ "foo" = "foo" ]
+then
+echo "expressions are the same"
+fi
+```
+
+It's also possible to program a response if the condition is not true using "else":
+
+```
+if [ "foo1" = "foo2" ]
+then
+echo "expressions are the same"
+else
+echo "expressions are not the same"
+fi
+```
+
+### Comparison operators
+ 
+In the above examples the "=" sign is providing the equal condition to the if statement. It's possible to change the comparison to NOT equal by using the operator "!=". 
+When we compare numbers there are many more operators we can use. See if you can predict how bash will respond to the following examples:
+
+"-eq" is equal to
+
+```
+if [ 2 -eq 2 ]
+```
+
+"-ne" is not equal to
+
+```
+if [ 2 -ne 2 ]
+```
+
+"-gt" is greater than
+
+```
+if [ 2 -gt -2 ]
+```
+
+"-ge" is greater than or equal to
+
+```
+if [ 2 -ge 2 ]
+```
+
+"-lt" is less than
+
+```
+if [ 2 -lt -2 ]
+```
+
+"-le" is less than or equal to
+
+```
+if [ -2 -le 2 ]
+```
+
+"<" is less than (within double parentheses)
+
+```
+((-2 < 2))
+```
+
+"<=" is less than or equal to (within double parentheses)
+
+```
+((-2 <= 2))
+```
+
+">" is greater than (within double parentheses)
+
+```
+((-2 > 2))
+```
+
+">=" is greater than or equal to (within double parentheses)
+
+```
+((2 >= -2))
+```
+
+## For loop \& if condition
+
+For loops and if conditions can be combined to great effect. Here is an example of a for loop and if condition used together:
+
+```
+for i in {-5..5}
+do if [ $i -lt 0 ]
+then 
+echo "$i is a negative number" 
+else
+echo "$i"
+fi 
+done
+```
+
+##
+
+Congratulations you have finished the BMD bash tutorials! 
+
