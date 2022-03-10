@@ -1,67 +1,132 @@
-# File compression
+# Automating tasks in the shell
 
-Working with data means people often need to upload or download large files. To save disk space and increase loading speeds files are usually bundled and compressed.  This tutorial details how to handle or create these kind of compressed files.
+Bash can automate simple tasks in the command line. However, the easiest way to get to grips with coding in shell is to use vim to write bash files and then execute them (see [tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3)). 
 
-## Gzip
+A bash file is any filename with the extension ``.sh``. To make a file executable on Linux type ``chmod +x <filename>.sh``.
 
-Gzip is one of the most popular forms of compression that allow you to reduce the size of a file without losing any of the original information
+To execute the file make sure you are in the same directory as the shell script and type ``./<filename>.sh``
 
-The general syntax for the gzip command is as follows:
+## For loop 
 
-``gzip filename``
+Iterating a task in bash can be done with a for loop. Bash commands between the do and done use something called a variable (in this case, "i"). Here, the variable i loops through the specified range from 1 to 10. The command ``echo`` simply prints the output to the screen so you can see the result.
 
-Gzip compresses only single files and creates a compressed file for each given file. By convention, the name of a file compressed with Gzip should end with either .gz or .z. If you want to keep the original file, use the -k option:
+```
+for i in {1..10}  
+do  
+echo $i  
+done
+```
 
-``gzip -k filename``
+In the above example the step size or 'increment' is assumed to be 1, but it's possible to specify a different value. In the following example the step size is defined as '2':
 
-## Tar
+```
+for i in {1..10..2}  
+do  
+echo $i  
+done
+```
 
-In Linux “tar” stands for tape archive, which is what was used in the old days to deal with tape drives backup. Tar is the most widely used command to bundle a collection of files and directories into a highly compressed single file. 
+## If condition
 
-The below examplewill create a tar archive file EXAMPLE.tar for a directory EXAMPLE in the current working directory.
+Simple logic can be implemented in bash with the if statement. If the condition is wrong, the commands between else and fi are executed. In this case bash is checking if "foo" is the same as "foo", which it is.
 
-``tar -cvf EXAMPLE.tar EXAMPLE/``
+```
+if [ "foo" = "foo" ]
+then
+echo "expressions are the same"
+fi
+```
 
-notice how you can specify the name of the tar file - it doesn't have to have the same name as the original directory.
+It's also possible to program a response if the condition is not true using "else":
 
-The cvf options set for the tar command correspond to 
+```
+if [ "foo1" = "foo2" ]
+then
+echo "expressions are the same"
+else
+echo "expressions are not the same"
+fi
+```
 
-    c – creates a new .tar archive file.
-    v – is the option for verbose. This means the command should print progress information to the screen.
-    f – allows you to specify the filename of the archive.
+### Comparison operators
+ 
+In the above examples the "=" sign is providing the equal condition to the if statement. It's possible to change the comparison to NOT equal by using the operator "!=". 
+When we compare numbers there are many more operators we can use. See if you can predict how bash will respond to the following examples:
 
+"-eq" is equal to
 
-## Tar and zip
+```
+if [ 2 -eq 2 ]
+```
 
-The tar command included with Linux distributions has integrated compression. It can create a .tar archive and then also compress it with gzip in a single command. The resulting .tar.gz file is called a "tar ball". Tarballs are often use for distribution of software/media or backup purposes
+"-ne" is not equal to
 
-To do this just requires adding the 'z' option to the earlier tar command. Unlike gzip which only works on files, creating a tar ball can be done with a file, a directory or multiple directories: 
+```
+if [ 2 -ne 2 ]
+```
 
-``tar -zcvf file.tar.gz /path/to/file``
+"-gt" is greater than
 
-``tar -zcvf file.tar.gz /path/to/dir/``
+```
+if [ 2 -gt -2 ]
+```
 
-``tar -zcvf file.tar.gz dir1 dir2 dir3``
+"-ge" is greater than or equal to
 
-# File decompression
+```
+if [ 2 -ge 2 ]
+```
 
-So far we've covered how to compress files, but what if you want to uncompress them?
+"-lt" is less than
 
-## Gunzip
+```
+if [ 2 -lt -2 ]
+```
 
-to decompress or extract a gz file, use the following command:
+"-le" is less than or equal to
 
-``gunzip  filename``
+```
+if [ -2 -le 2 ]
+```
 
-Vim (the file editing software mentioned in [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-4) is capable of working with .gz files, without you needing to unzip them first.
+"<" is less than (within double parentheses)
 
-## Untar
+```
+((-2 < 2))
+```
 
-to decompress a tar or tarball file we use the same command as used for the compression but with an additional option flag:
+"<=" is less than or equal to (within double parentheses)
 
-``tar -xcvf file.tar.gz filename``
+```
+((-2 <= 2))
+```
 
-this time the -x option is used, which tells the tar command to extract.
+">" is greater than (within double parentheses)
+
+```
+((-2 > 2))
+```
+
+">=" is greater than or equal to (within double parentheses)
+
+```
+((2 >= -2))
+```
+
+## For loop \& if condition
+
+For loops and if conditions can be combined to great effect. Here is an example of a for loop and if condition used together:
+
+```
+for i in {-5..5}
+do if [ $i -lt 0 ]
+then 
+echo "$i is a negative number" 
+else
+echo "$i is a positive number"
+fi 
+done
+```
 
 ##
 
