@@ -1,68 +1,68 @@
-# Options and outputs
+# File compression
 
-## Options
+Working with data means people often need to upload or download large files. To save disk space and increase loading speeds files are usually bundled and compressed.  This tutorial details how to handle or create these kind of compressed files.
 
-In many of the earlier tutorialss we saw optional flags be used when calling a command. For example, with `cp -r`, the -r is used to engage the recursive mode of cp, so that it will work on folders rather than just files. 
+## Gzip
 
-As you become more proficient with Linux you may want to do more specialised tasks, which will usually involve these kind of options. This tutorial is so you can have an idea about how they work, and how you might explore more advanced functionality in the future.
+Gzip is one of the most popular forms of compression that allow you to reduce the size of a file without losing any of the original information
 
-### man
+The general syntax for the gzip command is as follows:
 
-The first thing you should know is that each command has it's own manual page. To access this information you should type man (short for manual) followed by the command you want to know more about. Try using man with ls as an example:
+``gzip filename``
 
-``man ls``
+Gzip compresses only single files and creates a compressed file for each given file. By convention, the name of a file compressed with Gzip should end with either .gz or .z. If you want to keep the original file, use the -k option:
 
-you will see a brief description of the command and then all of the options you can use with it and what they do. These options are usually accessed with a minus symbol.
+``gzip -k filename``
 
-### -
+## Tar
 
-Most commands will have options that can be enabled by using a minus sign followed by a letter after the command. 
- 
-Continuing with ls as an example, these are some useful options that can be activated:
+In Linux “tar” stands for tape archive, which is what was used in the old days to deal with tape drives backup. Tar is the most widely used command to bundle a collection of files and directories into a highly compressed single file. 
 
-``-l`` option provides much more file information. Including ownership, file size and date last edited. 
+The below examplewill create a tar archive file EXAMPLE.tar for a directory EXAMPLE in the current working directory.
 
-``-t`` option sorts by modification time with the newest first.
+``tar -cvf EXAMPLE.tar EXAMPLE/``
 
-``-r``  option reverses the order of the output.
+notice how you can specify the name of the tar file - it doesn't have to have the same name as the original directory.
 
-It is possible to use these options all together by typing:
+The cvf options set for the tar command correspond to 
 
-``$ ls -ltr``
-
-### ?
-
-The question mark is a single character wild card in bash. This means that any time it appears with a command (e.g. in a filename or directory name), it can be replaced with any one character.
-
-For example, if there is FolderA, FolderB and FolderC in your directory and you type  ``ls Folder?/`` it will list the contents of all 3 folders.
+    c – creates a new .tar archive file.
+    v – is the option for verbose. This means the command should print progress information to the screen.
+    f – allows you to specify the filename of the archive.
 
 
-### *
+## Tar and zip
 
-The asterisk is another wild card in bash. It can stand for any number of characters, including no characters.
+The tar command included with Linux distributions has integrated compression. It can create a .tar archive and then also compress it with gzip in a single command. The resulting .tar.gz file is called a "tar ball". Tarballs are often use for distribution of software/media or backup purposes
 
-For example, if there is FolderA, FolderB and FolderC in your directory and you type ``ls Fol*/`` it will list the contents of all 3 folders.
+To do this just requires adding the 'z' option to the earlier tar command. Unlike gzip which only works on files, creating a tar ball can be done with a file, a directory or multiple directories: 
 
-## Outputs
+``tar -zcvf file.tar.gz /path/to/file``
 
-When you execute a command it defaults to printing the result to the shell, which you see in front of you on the screen. But what if you want to keep or use this information?
+``tar -zcvf file.tar.gz /path/to/dir/``
 
-### >
+``tar -zcvf file.tar.gz dir1 dir2 dir3``
 
-The greater-than symbol is called "redirect" when used with bash. It is used to store an output to a file rather than simply printed to the screen. For example, the following command will save the output of ``ls``  to a new file called list.txt"
+# File decompression
 
-``$ ls > list.txt``
+So far we've covered how to compress files, but what if you want to uncompress them?
 
-Be careful however, if you redirect to an existing file it will be overwritten. A safer and more commonly used method is using 2 > symbols to create an 'append' command. What this means is that the output will be added to the end of a file if it already exists, rather than deleting what was already there. Append is used in the following way:
+## Gunzip
 
-``$ ls >> list.txt``
+to decompress or extract a gz file, use the following command:
 
-### | 
+``gunzip  filename``
 
-The | symbol in bash is called "pipe". It is used to pass the output of one command to another command. For example, the following will use ``ls`` to list all files in the directory, then wc to count the number of outputs. In effect telling you how many files or folders there are:
+Vim (the file editing software mentioned in [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-4) is capable of working with .gz files, without you needing to unzip them first.
 
-``$ ls | wc -l``
+## Untar
+
+to decompress a tar or tarball file we use the same command as used for the compression but with an additional option flag:
+
+``tar -xcvf file.tar.gz filename``
+
+this time the -x option is used, which tells the tar command to extract.
 
 ##
 
-Congratulations, you have learned how to find and deploy advanced options for any command! Now you can move on to [Tutorial 5](https://github.com/bmd-lab/tutorials/wiki/Tutorial-5)
+Congratulations, now you can move on to [Tutorial 5](https://github.com/bmd-lab/tutorials/wiki/Tutorial-5)
