@@ -1,6 +1,20 @@
+This tutorial covers a few things related to sending and receiving files with Linux. The main process of transferring files is covered in the SCP section, but it is also common to modify the files first. To save disk space and increase loading speeds files are often bundled together and compressed.  The second part of the tutorial details how to perform this compression yourself and how to uncompress a file that you may receive.
+
+# SCP
+
+ SCP is short for (Secure copy) and practically every Unix and Linux system includes the ssh command. It allows secure transferring of files between a local host and a remote host or between two remote hosts. In order for these examples to work you will need a valid username and password on another computer.
+
+## upload from your computer
+
+``scp file.txt username@to_host:/remote/directory/``
+
+## download to your computer
+
+``scp username@from_host:file.txt /local/directory/``
+
 # File compression
 
-Working with data means people often need to upload or download large files. To save disk space and increase loading speeds files are usually bundled and compressed.  This tutorial details how to handle or create these kind of compressed files.
+Working with data means people often need to upload or download large files. 
 
 ## Gzip
 
@@ -65,4 +79,4 @@ this time the -x option is used, which tells the tar command to extract.
 
 ##
 
-Congratulations, now you can move on to [Tutorial 5](https://github.com/bmd-lab/tutorials/wiki/Tutorial-5)
+Congratulations, you have learned how to send/receive and compress/decompress files. Now you can move on to [Tutorial 5](https://github.com/bmd-lab/tutorials/wiki/Tutorial-5)
