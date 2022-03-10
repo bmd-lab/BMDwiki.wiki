@@ -1,134 +1,70 @@
-# Automating tasks in the shell
+Congratulations you have finished all of the BMD tutorials!
+# Options and outputs
 
-Bash can automate simple tasks in the command line. However, the easiest way to get to grips with coding in shell is to use vim to write bash files and then execute them (see [tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3)). 
+## Options
 
-A bash file is any filename with the extension ``.sh``. To make a file executable on Linux type ``chmod +x <filename>.sh``.
+In many of the earlier tutorialss we saw optional flags be used when calling a command. For example, with `cp -r`, the -r is used to engage the recursive mode of cp, so that it will work on folders rather than just files. 
 
-To execute the file make sure you are in the same directory as the shell script and type ``./<filename>.sh``
+As you become more proficient with Linux you may want to do more specialised tasks, which will usually involve these kind of options. This tutorial is so you can have an idea about how they work, and how you might explore more advanced functionality in the future.
 
-## For loop 
+### man
 
-Iterating a task in bash can be done with a for loop. Bash commands between the do and done use something called a variable (in this case, "i"). Here, the variable i loops through the specified range from 1 to 10. The command ``echo`` simply prints the output to the screen so you can see the result.
+The first thing you should know is that each command has it's own manual page. To access this information you should type man (short for manual) followed by the command you want to know more about. Try using man with ls as an example:
 
-```
-for i in {1..10}  
-do  
-echo $i  
-done
-```
+``man ls``
 
-In the above example the step size or 'increment' is assumed to be 1, but it's possible to specify a different value. In the following example the step size is defined as '2':
+you will see a brief description of the command and then all of the options you can use with it and what they do. These options are usually accessed with a minus symbol.
 
-```
-for i in {1..10..2}  
-do  
-echo $i  
-done
-```
+### -
 
-## If condition
-
-Simple logic can be implemented in bash with the if statement. If the condition is wrong, the commands between else and fi are executed. In this case bash is checking if "foo" is the same as "foo", which it is.
-
-```
-if [ "foo" = "foo" ]
-then
-echo "expressions are the same"
-fi
-```
-
-It's also possible to program a response if the condition is not true using "else":
-
-```
-if [ "foo1" = "foo2" ]
-then
-echo "expressions are the same"
-else
-echo "expressions are not the same"
-fi
-```
-
-### Comparison operators
+Most commands will have options that can be enabled by using a minus sign followed by a letter after the command. 
  
-In the above examples the "=" sign is providing the equal condition to the if statement. It's possible to change the comparison to NOT equal by using the operator "!=". 
-When we compare numbers there are many more operators we can use. See if you can predict how bash will respond to the following examples:
+Continuing with ls as an example, these are some useful options that can be activated:
 
-"-eq" is equal to
+``-l`` option provides much more file information. Including ownership, file size and date last edited. 
 
-```
-if [ 2 -eq 2 ]
-```
+``-t`` option sorts by modification time with the newest first.
 
-"-ne" is not equal to
+``-r``  option reverses the order of the output.
 
-```
-if [ 2 -ne 2 ]
-```
+It is possible to use these options all together by typing:
 
-"-gt" is greater than
+``$ ls -ltr``
 
-```
-if [ 2 -gt -2 ]
-```
+### ?
 
-"-ge" is greater than or equal to
+The question mark is a single character wild card in bash. This means that any time it appears with a command (e.g. in a filename or directory name), it can be replaced with any one character.
 
-```
-if [ 2 -ge 2 ]
-```
+For example, if there is FolderA, FolderB and FolderC in your directory and you type  ``ls Folder?/`` it will list the contents of all 3 folders.
 
-"-lt" is less than
 
-```
-if [ 2 -lt -2 ]
-```
+### *
 
-"-le" is less than or equal to
+The asterisk is another wild card in bash. It can stand for any number of characters, including no characters.
 
-```
-if [ -2 -le 2 ]
-```
+For example, if there is FolderA, FolderB and FolderC in your directory and you type ``ls Fol*/`` it will list the contents of all 3 folders.
 
-"<" is less than (within double parentheses)
+## Outputs
 
-```
-((-2 < 2))
-```
+When you execute a command it defaults to printing the result to the shell, which you see in front of you on the screen. But what if you want to keep or use this information?
 
-"<=" is less than or equal to (within double parentheses)
+### >
 
-```
-((-2 <= 2))
-```
+The greater-than symbol is called "redirect" when used with bash. It is used to store an output to a file rather than simply printed to the screen. For example, the following command will save the output of ``ls``  to a new file called list.txt"
 
-">" is greater than (within double parentheses)
+``$ ls > list.txt``
 
-```
-((-2 > 2))
-```
+Be careful however, if you redirect to an existing file it will be overwritten. A safer and more commonly used method is using 2 > symbols to create an 'append' command. What this means is that the output will be added to the end of a file if it already exists, rather than deleting what was already there. Append is used in the following way:
 
-">=" is greater than or equal to (within double parentheses)
+``$ ls >> list.txt``
 
-```
-((2 >= -2))
-```
+### | 
 
-## For loop \& if condition
+The | symbol in bash is called "pipe". It is used to pass the output of one command to another command. For example, the following will use ``ls`` to list all files in the directory, then wc to count the number of outputs. In effect telling you how many files or folders there are:
 
-For loops and if conditions can be combined to great effect. Here is an example of a for loop and if condition used together:
-
-```
-for i in {-5..5}
-do if [ $i -lt 0 ]
-then 
-echo "$i is a negative number" 
-else
-echo "$i is a positive number"
-fi 
-done
-```
+``$ ls | wc -l``
 
 ##
 
-Congratulations you have completed this introduction to automating tasks. You may now wish to continue to [Tutorial 6](https://github.com/bmd-lab/tutorials/wiki/Tutorial-6)
+You may now wish to continue to [Tutorial 6](https://github.com/bmd-lab/tutorials/wiki/Tutorial-6)
 
