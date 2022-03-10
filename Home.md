@@ -6,8 +6,8 @@ Welcome to the BMD tutorials! Please see below the list of tutorials currently a
 
 [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/tutorial-3) Reading or editing files 
 
-[Tutorial 4](https://github.com/bmd-lab/tutorials/wiki/tutorial-4) Options and outputs
+[Tutorial 4](https://github.com/bmd-lab/tutorials/wiki/tutorial-4) Sending or receiving files
  
-[Tutorial 5](https://github.com/bmd-lab/tutorials/wiki/tutorial-5) Automating tasks
+[Tutorial 5](https://github.com/bmd-lab/tutorials/wiki/tutorial-5) Options and outputs
 
-[Tutorial 6](https://github.com/bmd-lab/tutorials/wiki/tutorial-6) File compressions
+[Tutorial 6](https://github.com/bmd-lab/tutorials/wiki/tutorial-6) Automating tasks
