@@ -1,9 +1,8 @@
-Congratulations you have finished all of the BMD tutorials!
 # Options and outputs
 
 ## Options
 
-In many of the earlier tutorialss we saw optional flags be used when calling a command. For example, with `cp -r`, the -r is used to engage the recursive mode of cp, so that it will work on folders rather than just files. 
+In many of the earlier tutorials we saw optional flags be used when calling a command. For example, with `cp -r`, the -r is used to engage the recursive mode of cp, so that it will work on folders rather than just files. 
 
 As you become more proficient with Linux you may want to do more specialised tasks, which will usually involve these kind of options. This tutorial is so you can have an idea about how they work, and how you might explore more advanced functionality in the future.
 
@@ -11,7 +10,7 @@ As you become more proficient with Linux you may want to do more specialised tas
 
 The first thing you should know is that each command has it's own manual page. To access this information you should type man (short for manual) followed by the command you want to know more about. Try using man with ls as an example:
 
-``man ls``
+``$ man ls``
 
 you will see a brief description of the command and then all of the options you can use with it and what they do. These options are usually accessed with a minus symbol.
 
@@ -66,5 +65,5 @@ The | symbol in bash is called "pipe". It is used to pass the output of one comm
 
 ##
 
-You may now wish to continue to [Tutorial 6](https://github.com/bmd-lab/tutorials/wiki/Tutorial-6)
+Congratulations, hopefully now you can now see how to alter command functions and manipulate outputs in ways that will be useful. You may now wish to continue to [Tutorial 6](https://github.com/bmd-lab/tutorials/wiki/Tutorial-6)
 
