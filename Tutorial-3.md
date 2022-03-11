@@ -57,7 +57,7 @@ To start insertion mode press the 'i' key. In insertion mode you can move with t
 
 Pressing the [ESC] key ends insertion mode and returns you back to command mode. 
 
-In command mode you can do lots of useful stuff, for example typing ``u`` will undo previous edits' typing /<string> will find a character string (for example if you want to find 007 in your file type ``/007``) and typing '<number>G' will take you to a specific line in your file (for example if you want to go to line 20 in your file type ``20G``).
+In command mode you can do lots of useful stuff, for example typing ``u`` will undo previous edits; typing /<string> will find a character string (for example if you want to find 007 in your file type ``/007``) and typing '<number>G' will take you to a specific line in your file (for example if you want to go to line 20 in your file type ``20G``).
 
 Command mode is also where you save by typing ':w', save and quit by typing ':wq', or quit without saving with ':q!' (executed as soon as you press the return key). 
 
