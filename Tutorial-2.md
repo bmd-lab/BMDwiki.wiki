@@ -77,5 +77,7 @@ find [where to start searching from] [-options] [what to find]. Let's use the fi
 
 ``$ find . -name "EXAMPLE"`` 
 
+Find will usually only look in folders beneath where you run the command, so the higher up in the directory tree you are the larger the area find will search through.
+
 ##
 Congratulations, you have learned the basic commands used to navigate a computer in Bash! Now you can move on to [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3)
