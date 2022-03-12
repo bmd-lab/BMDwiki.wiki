@@ -12,8 +12,7 @@ Iterating a task in bash can be done with a for loop. Bash commands between the 
 
 ```
 for i in {1..10}  
-do  
-echo $i  
+do echo $i  
 done
 ```
 
@@ -21,10 +20,15 @@ In the above example the step size or 'increment' is assumed to be 1, but it's p
 
 ```
 for i in {1..10..2}  
-do  
-echo $i  
+do echo $i  
 done
 ```
+
+A loop can be run directly from the command line using ; to indicate separate lines. So the first example can be accomplished by typing
+
+``$ for i in {1..10}; do echo $i; done ``
+
+However, working in this way quickly becomes confusing. What's more, you risk losing your progress because you don't have the code in saved files. For these reasons I still recommend using vim and creating .sh files. 
 
 ## If condition
 
