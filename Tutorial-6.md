@@ -132,6 +132,24 @@ fi
 done
 ```
 
+## Commenting
+
+An important aspect of good coding practice is commenting to explain what lines of your code do. The more complicated the code, the more necessary it is to comment well. 
+
+Commenting in bash is done with the character #. Anything written after this symbol will be ignored by the computer, allowing you to write anything you like. This only works within  a line however, each new line will need another # if you want to keep commenting. Using the previous example we can comment in the following way. 
+
+
+```
+for i in {-5..5}                # for a number between -5 and 5
+do if [ $i -lt 0 ]              # if that number is less than 0
+then 
+echo "$i is a negative number"  # say that the number is negative
+else
+echo "$i is a positive number"  # otherwise say the number is positive
+fi 
+done
+```
+
 ##
 
 Congratulations you have finished all of the BMD tutorials!
