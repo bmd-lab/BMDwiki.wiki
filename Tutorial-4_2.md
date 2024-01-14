@@ -1,6 +1,8 @@
-#Connecting to other computers
+# Connecting to other computers
 
-First we need to connect to the VPN. VPN for TAU is introduced here. https://computing.tau.ac.il/helpdesk/remote-access/communication/vpn
+To connect to computers on the Tel Aviv University network we first need to connect to the TAU Virtual Private Network or 'VPN'. The VPN for TAU is introduced here: https://computing.tau.ac.il/helpdesk/remote-access/communication/vpn
+
+Once you have installed and connected to the VPN successfully you can return to your Linux terminal.
 
 ssh stands for secure shell. You can connect to the cluster using the command 
 
