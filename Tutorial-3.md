@@ -37,7 +37,9 @@ wc stands for word count. As the name implies, it is mainly used for analysing f
 
 ``$ wc filename`` 
 
-By default it returns a four-column output. The first column shows the number of lines in the file, the second column shows the number of words, the third column shows the number of characters and fourth column is the file name.
+By default it returns a four-column output. The first column shows the number of lines in the file, the second column shows the number of words, the third column shows the number of characters and fourth column is the file name. Using the -l option directs wc to count just the lines.
+
+``$ wc -l filename`` 
 
 ## Editing files
 
