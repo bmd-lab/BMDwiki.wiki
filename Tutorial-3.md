@@ -67,9 +67,11 @@ Once you're more comfortable with vim you can start using command mode to do pow
 
 ### Sed
 
-Files can also be edited automatically from the command line using sed. Sed is short for "stream editor" and can be used in the following way.
+Files can also be edited automatically from the command line, that is to say without opening a text editor like vim does, using the sed command. Sed is short for "stream editor" and can be used to replace text in files in the following way.
 
 ``$ sed 's/oldstring/newstring/' filename > newfilename``
+
+Here "oldstring" is the text that exists in the file that you want to be replaced and "newstring" is the text that will overwrite "oldstring".
 
 ##
 
