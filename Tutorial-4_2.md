@@ -4,11 +4,11 @@ To connect to computers on the Tel Aviv University network we first need to conn
 
 Once you have installed and connected to the VPN successfully you can return to your Linux terminal.
 
-ssh stands for secure shell. You can connect to the cluster using the command 
+The command "ssh" is used to connect to another computer, it is shorthand for "secure shell". You can connect to the cluster using the following 
 
-"ssh <tau-username>@powerslurm-login.tau.ac.il"
+### "ssh <tau-username>@powerslurm-login.tau.ac.il"
 
-input your password for the first time
+you will be prompted to input your password. It will be the same as your TAU email and other university services.
 
 NOTE ctrl+C kills any running command.
 
