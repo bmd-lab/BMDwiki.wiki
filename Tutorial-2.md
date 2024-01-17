@@ -4,6 +4,8 @@ The shell is a program that takes commands from the keyboard and gives them to t
 
 On most Linux systems a program called BASH (which stands for Bourne Again SHell, an enhanced version of the original Unix shell program, sh, written by Steve Bourne) acts as the shell program. There are other shell programs available for Linux systems including ksh, tcsh and zsh... Bash is the most common however, so we focus on this for now.
 
+NOTE: if you ever run a command by mistake, or something is taking a suspiciously long time, pressing ctrl+C kills any running command.
+
 ## Important Commands
 
 Commands are executed by typing them out and hitting enter. If you use the ubuntu install from [tutorial 1](https://github.com/bmd-lab/tutorials/wiki/Tutorial-1)  you will see each command line starts with a $ symbol. So for these tutorials we use the ``$`` symbol to show you should type in this line, but don't actually write the $. If there is no ``$`` symbol it means this is the expected response by the computer.
