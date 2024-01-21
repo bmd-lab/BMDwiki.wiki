@@ -30,7 +30,7 @@ It is possible to use these options all together by typing:
 
 ``$ ls -ltr``
 
-## symbols
+## Symbols
 
 using - to access options for commands is a short hand symbol. There is no reason why a hyphen would enable options we just have to know that it does. There are several other symbols used with Linux you will need to learn. 
 
