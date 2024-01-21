@@ -1,4 +1,4 @@
-# Options and outputs
+# Options, symbols and outputs
 
 ## Options
 
@@ -13,6 +13,8 @@ The first thing you should know is that each command has it's own manual page. T
 ``$ man ls``
 
 you will see a brief description of the command and then all of the options you can use with it and what they do. These options are usually accessed with a minus symbol.
+
+## symbols
 
 ### -
 
@@ -30,18 +32,27 @@ It is possible to use these options all together by typing:
 
 ``$ ls -ltr``
 
+### . and ..
+
+A single full-stop or period in linux is used to denote the current location or "present working directory". Two full-stops or periods is used to indicate the directory above the current location. The current directory is often considered the default location for commands on Linux but not always so it is worth knowing. For example typing ``ls`` will give you the same answer as typing ``ls .``.
+
+The two periods are commonly used in navigating back to higher directories. For example ``cd ..`` will change director to the level above where you are currently located.
+
 ### ?
 
 The question mark is a single character wild card in bash. This means that any time it appears with a command (e.g. in a filename or directory name), it can be replaced with any one character.
 
 For example, if there is FolderA, FolderB and FolderC in your directory and you type  ``ls Folder?/`` it will list the contents of all 3 folders.
 
-
 ### *
 
 The asterisk is another wild card in bash. It can stand for any number of characters, including no characters.
 
 For example, if there is FolderA, FolderB and FolderC in your directory and you type ``ls Fol*/`` it will list the contents of all 3 folders.
+
+### ~ 
+
+The ``~`` is called "tilde" and is commonly located at the top left of the keyboard. It is used in Linux as short hand for the so called home directory- which is usually the highest level directory. For example if you have navigated deep in to your directory structure and quickly want to head back to your top level you can type ``cd ~``
 
 ## Outputs
 
