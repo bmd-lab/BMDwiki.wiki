@@ -14,8 +14,6 @@ The first thing you should know is that each command has it's own manual page. T
 
 you will see a brief description of the command and then all of the options you can use with it and what they do. These options are usually accessed with a minus symbol.
 
-## symbols
-
 ### -
 
 Most commands will have options that can be enabled by using a minus sign followed by a letter after the command. 
@@ -32,9 +30,13 @@ It is possible to use these options all together by typing:
 
 ``$ ls -ltr``
 
+## symbols
+
+using - to access options for commands is a short hand symbol. There is no reason why a hyphen would enable options we just have to know that it does. There are several other symbols used with Linux you will need to learn. 
+
 ### . and ..
 
-A single full-stop or period in linux is used to denote the current location or "present working directory". Two full-stops or periods is used to indicate the directory above the current location. The current directory is often considered the default location for commands on Linux but not always so it is worth knowing. For example typing ``ls`` will give you the same answer as typing ``ls .``.
+A single full-stop or period in Linux is used to denote the current location or "present working directory". Two full-stops or periods is used to indicate the directory above the current location. The current directory is often considered the default location for commands on Linux but not always so it is worth knowing. For example typing ``ls`` will give you the same answer as typing ``ls .``.
 
 The two periods are commonly used in navigating back to higher directories. For example ``cd ..`` will change director to the level above where you are currently located.
 
