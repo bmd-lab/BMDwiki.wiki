@@ -71,6 +71,9 @@ To rename a file or directory, execute
 
 ``$ mv filename newfilename`` or ``$ mv directoryname newdirectoryname``
 
+
+## Useful Commands
+
 ### find
 
 find lets you search for a file or folder on your computer. The command syntax works like this:
