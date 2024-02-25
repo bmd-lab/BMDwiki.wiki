@@ -8,7 +8,7 @@ Once you have installed and connected to the VPN successfully you can return to 
 
 The command "ssh" is used to connect to another computer, it is shorthand for "secure shell". You can connect to the cluster using the following 
 
-### "ssh <tau-username>@powerslurm-login.tau.ac.il"
+### "ssh (tau-username)@powerslurm-login.tau.ac.il"
 
 you will be prompted to input your password. It will be the same as your TAU email and other university services.
 
