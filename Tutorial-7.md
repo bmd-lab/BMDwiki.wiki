@@ -150,6 +150,18 @@ fi
 done
 ```
 
+# Running long scripts on the cluster
+
+Usually it is the case that you need to maintain the connection to the cluster to keep a script running. As you begin to run more advanced codes, you may find that the time they take an inconvenient amount of time to complete. This can become especially frustrating if a random drop in the VPN or wifi causes the code to halt and then has to be started again. 
+
+Luckily it is possible to set codes running on the cluster in the background, so that you may disconnect and leave them running. There are several ways to accomplish this but for the POWER server it is recommended to use the "screen" command.
+
+To start a new screen session type "screen" and press enter. This will start a new screen session with a blank shell. To detach from a screen session type Ctrl+A then Ctrl+D to return to your normal shell, which will keep the new screen session running in the background. To reattach a detached screen type ``$screen -r``
+
+You can have multiple screens running each with a session name. To reattach to a specific session type ``$screen -r [session name]``
+ 
+
+
 ##
 
 Congratulations you have finished all of the BMD tutorials!
