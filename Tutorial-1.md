@@ -9,7 +9,7 @@ The best way to learn is by practicing with a terminal that uses the language of
 
 ## Installation
 
-- With windows 10, start the Microsoft Store application.
+- With Windows 10, start the Microsoft Store application.
 
 - Search for Ubuntu (Ubuntu is a Linux distribution that is composed mostly of free and open-source software). Start the download by clicking "get".
 
