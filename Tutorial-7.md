@@ -156,9 +156,19 @@ Usually it is the case that you need to maintain the connection to the cluster t
 
 Luckily it is possible to set codes running on the cluster in the background, so that you may disconnect and leave them running. There are several ways to accomplish this but for the POWER server it is recommended to use the "screen" command.
 
-To start a new screen session type "screen" and press enter. This will start a new screen session with a blank shell. To detach from a screen session type Ctrl+A then Ctrl+D to return to your normal shell, which will keep the new screen session running in the background. To reattach a detached screen type ``$screen -r``
+To start a new screen session type "screen" and press enter. This will start a new screen session with a blank shell. To detach from a screen session type Ctrl+a then Ctrl+d to return to your normal shell, which will keep the new screen session running in the background. To reattach a detached screen type ``$screen -r``
 
-You can have multiple screens running each with a session name. To reattach to a specific session type ``$screen -r [session name]``
+You can have multiple screens running each with a session name. To identify the name of the session type
+
+ ``$ screen -ls``
+
+Once you know the session ID you can reattach to that specific session by typing ``$screen -r [session name]``. You can also close a session by typing
+
+``$ screen -XS <session-id> quit``
+
+The rationale for which is "-X" is the option to execute a command, "-S" indicates the session ID to execute on and "quit" terminates the session. For example: ``$ screen -XS 20411 quit``
+
+
  
 
 
