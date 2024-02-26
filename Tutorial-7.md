@@ -150,7 +150,7 @@ fi
 done
 ```
 
-# Running long scripts on the cluster
+# Running long scripts on the POWER cluster
 
 Usually it is the case that you need to maintain the connection to the cluster to keep a script running. As you begin to run more advanced codes, you may find that the time they take an inconvenient amount of time to complete. This can become especially frustrating if a random drop in the VPN or wifi causes the code to halt and then has to be started again. 
 
