@@ -121,6 +121,17 @@ module load intel/rocky8-oneAPI-2023;module load vasp/rocky8-intel-6.4.1; mpirun
 % EndExecutable
 ```
 
+Next you will see the file “EX01-3D_Si_vasp.sh”
+
+
+```
+#!/bin/sh
+
+while [ ! -f ./USPEX_IS_DONE ] ; do
+   date >> log
+   USPEX -r >> log
+   sleep 300
+done
 
 
 
