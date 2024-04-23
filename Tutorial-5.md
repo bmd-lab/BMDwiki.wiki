@@ -79,4 +79,4 @@ this time the -x option is used, which tells the tar command to extract.
 
 ##
 
-Congratulations, you have learned how to send/receive and compress/decompress files. Now you can move on to [Tutorial 5](https://github.com/bmd-lab/tutorials/wiki/Tutorial-5)
+Congratulations, you have learned how to send/receive and compress/decompress files. Now you can move on to [Tutorial 6](https://github.com/bmd-lab/tutorials/wiki/Tutorial-6)
