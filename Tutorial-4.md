@@ -20,4 +20,7 @@ To set up this link do as follows. On your own computer type "ssh-keygen -t rsa"
 
 Next you should push your key to the server with the command "ssh-copy-id user@somedomain"
 
+##
+
+Congratulations, you have learned how to connect to the TAU server! Now you can see how to send and receive files in [Tutorial 5](https://github.com/bmd-lab/tutorials/wiki/Tutorial-5)
 
