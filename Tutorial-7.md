@@ -171,4 +171,4 @@ The rationale for which is "-X" is the option to execute a command, "-S" indicat
 
 ##
 
-Congratulations you have finished all of the BMD tutorials!
+Congratulations, you have learned how to use the advanced options of Linux commands. Now you can move on to [Tutorial 8](https://github.com/bmd-lab/tutorials/wiki/Tutorial-8)!
