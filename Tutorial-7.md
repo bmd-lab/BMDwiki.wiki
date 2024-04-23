@@ -162,7 +162,15 @@ You can have multiple screens running each with a session name. To identify the 
 
  ``$ screen -ls``
 
-Once you know the session ID you can reattach to that specific session by typing ``$screen -r [session name]``. You can also close a session by typing
+Once you know the session ID you can reattach to that specific session by typing ``$screen -r [session name]``. 
+
+You can give a new screen a name with 
+
+``$ screen -S <name>``
+
+Or rename a screen that you are currently inside with Ctrl+A, then capital A. You will see the prompt “Set windows title to: <current name>”. Just use backspace to delete the current name and you can change it to what you want.
+
+You can close a session by typing
 
 ``$ screen -XS <session-id> quit``
 
