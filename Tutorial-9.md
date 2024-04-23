@@ -31,9 +31,22 @@ Mamba is a module that allows you have a virtual environment within your own acc
 ## Preparing a virtual python environment 
 
 ``mamba create --prefix /leeburton-data/<youraccountname>/envs/my_env python=3.8``
+
+Make sure to specify python version 3.8 otherwise USPEX won’t work. 
+
+Next type you can activate your environment by typing
+
 ``mamba activate /leeburton-data/<youraccountname>/envs/my_env``
 
-After activating the env, you can install python modules  pip, mamba and conda.
+After activating the env, you will see that the leftmost part of the command line has changed to reflect that you are in your environment. 
+
+Now you need to install the following python modules 
+
+``mamba install spglib``
+``mamba install ase``
+``mamba install numpy``
+``mamba install scipy``
+
 After you finish you can deactivate the env
 $mamba deactivate.
 
