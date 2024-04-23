@@ -26,6 +26,15 @@ The other line you need to add to the .bashrc file is:
 
 ``module load mamba``
 
+Mamba is a module that allows you have a virtual environment within your own account.
+
+``mamba create --prefix /leeburton-data/<youraccountname>/envs/my_env python=3.8``
+``mamba activate /leeburton-data/<youraccountname>/envs/my_env``
+
+After activating the env, you can install python modules  pip, mamba and conda.
+After you finish you can deactivate the env
+$mamba deactivate.
+
 
 A bash file is any filename with the extension ``.sh``. To make a file executable on Linux type ``chmod +x <filename>.sh``.
 
