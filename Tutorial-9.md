@@ -24,35 +24,40 @@ These lines specify where the system can find the executable files we will use t
 
 The other line you need to add to the .bashrc file is:
 
-``module load mamba``
+``$ module load mamba``
 
 Mamba is a module that allows you have a virtual environment within your own account.
 
 ## Preparing a virtual python environment 
 
-``mamba create --prefix /leeburton-data/<youraccountname>/envs/my_env python=3.8``
+``$ mamba create --prefix /leeburton-data/<youraccountname>/envs/my_env python=3.8``
 
 Make sure to specify python version 3.8 otherwise USPEX won’t work. 
 
 Next type you can activate your environment by typing
 
-``mamba activate /leeburton-data/<youraccountname>/envs/my_env``
+``$ mamba activate /leeburton-data/<youraccountname>/envs/my_env``
 
 After activating the env, you will see that the leftmost part of the command line has changed to reflect that you are in your environment. 
 
 Now you need to install the following python modules 
 
-``mamba install spglib``
+``$ mamba install spglib``
 
-``mamba install ase``
+``$ mamba install ase``
 
-``mamba install numpy``
+``$ mamba install numpy``
 
-``mamba install scipy``
+``$ mamba install scipy``
 
 After you finish you can deactivate the env
 
-``mamba deactivate``
+``$ mamba deactivate``
 
 
-Now let’s get ready to run USPEX. Firstly, remember we saw in  [Tutorial 8](https://github.com/bmd-lab/tutorials/wiki/Tutorial-8) that to run long jobs we should open a separate screen. 
+Now let’s get ready to run USPEX. Remember we saw in  [Tutorial 7](https://github.com/bmd-lab/tutorials/wiki/Tutorial-7) that to run long jobs we should open a separate screen. Do that by typing 
+
+``$ screen -S uspex``
+
+
+
