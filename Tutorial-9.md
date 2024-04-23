@@ -53,3 +53,6 @@ Now you need to install the following python modules
 After you finish you can deactivate the env
 
 ``mamba deactivate``
+
+
+Now let’s get ready to run USPEX. Firstly, remember we saw in  [Tutorial 8](https://github.com/bmd-lab/tutorials/wiki/Tutorial-8) that to run long jobs we should open a separate screen. 
