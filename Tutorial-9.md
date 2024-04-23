@@ -52,10 +52,3 @@ Now you need to install the following python modules
 
 After you finish you can deactivate the env
 $mamba deactivate.
-
-
-A bash file is any filename with the extension ``.sh``. To make a file executable on Linux type ``chmod +x <filename>.sh``.
-
-To execute the file make sure you are in the same directory as the shell script and type ``./<filename>.sh``
-
-## For loop 
