@@ -28,6 +28,8 @@ The other line you need to add to the .bashrc file is:
 
 Mamba is a module that allows you have a virtual environment within your own account.
 
+## Preparing a virtual python environment 
+
 ``mamba create --prefix /leeburton-data/<youraccountname>/envs/my_env python=3.8``
 ``mamba activate /leeburton-data/<youraccountname>/envs/my_env``
 
