@@ -54,10 +54,70 @@ After you finish you can deactivate the env
 
 ``$ mamba deactivate``
 
+## Running USPEX
 
 Now let’s get ready to run USPEX. Remember we saw in  [Tutorial 7](https://github.com/bmd-lab/tutorials/wiki/Tutorial-7) that to run long jobs we should open a separate screen. Do that by typing 
 
 ``$ screen -S uspex``
 
+Activate your new mamba environment (see above).
 
+CD to your working directory and make a new folder
+
+``$ mkdir uspex`` 
+
+Move into this folder and use USPEX to create an example set of files. You can check the USPEX website to see all possible options, but for using USPEX with VASP we want example set 01:
+
+``$ USPEX -c 01``
+
+This will create a set of files inside your current working directory. You should familiarise yourself with these files using the USPEX website and reading the file comments. 
+
+We need to personalise some of these files for our system before we can set USPEX running. Firstly open the file “submitJob_local.py” inside the Submission folder. You will see under “Step 1” the following text:
+
+```
+myrun_content = '''#!/bin/sh
+#SBATCH -p lenovo
+#SBATCH -t 06:00:00
+#SBATCH -N 1
+#SBATCH -n 8
+#SBATCH -J {}
+#SBATCH -o log.output
+#SBATCH -e log.error
+
+module load intel/mkl-11.2.3 vasp/vasp-5.4.4 mpi/impi-5.0.3
+env
+```
+
+This is the content that tells USPEX how to write the job file to submit to the queue. You should have your own working job script from running VASP but for now just change the text to the following:
+
+```
+myrun_content = '''#!/bin/sh -l
+#
+# filename: slurm_script
+#SBATCH -p power-leeburton
+#SBATCH --account=power-leeburton-users
+#SBATCH -J {} 
+#SBATCH --time=04:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=24
+#SBATCH --mem=120GB
+
+{}
+```
+
+Next open the “INPUT.txt” file and find the following text:
+
+```
+% commandExecutable
+mpirun vasp_std > log
+% EndExecutable
+```
+
+
+
+
+
+
+
+ 
 
