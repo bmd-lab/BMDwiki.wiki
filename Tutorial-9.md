@@ -12,12 +12,13 @@ The first thing to know is that there is a hidden file in your home directory th
 
 You need to add the following lines to the end of your bashrc file:
 
-
-``#### ------------- USPEX v.10.5.0 ------------- ####``
-``export MCRROOT=/leeburton-data/``
-``export PATH=/leeburton-data/application/archive/:$PATH``
-``export USPEXPATH=/leeburton-data/application/archive/src``
-``###----------------------------------------------``
+```
+#### ------------- USPEX v.10.5.0 ------------- ####
+export MCRROOT=/leeburton-data/
+export PATH=/leeburton-data/application/archive/:$PATH
+export USPEXPATH=/leeburton-data/application/archive/src
+### ------------------------------------------ ###
+```
 
 These lines specify where the system can find the executable files we will use to run USPEX. You can type them out manually each time but it’s much easier to write it out here once and then you don’t have to remember the full path each time.
 
