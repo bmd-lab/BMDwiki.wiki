@@ -78,5 +78,5 @@ The | symbol in bash is called "pipe". It is used to pass the output of one comm
 
 ##
 
-Congratulations, hopefully now you can now see how to alter command functions and manipulate outputs in ways that will be useful. You may now wish to continue to [Tutorial 6](https://github.com/bmd-lab/tutorials/wiki/Tutorial-6)
+Congratulations, hopefully now you can now see how to alter command functions and manipulate outputs in ways that will be useful. You may now wish to continue to [Tutorial 7](https://github.com/bmd-lab/tutorials/wiki/Tutorial-7)
 
