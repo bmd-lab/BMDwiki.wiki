@@ -43,8 +43,11 @@ After activating the env, you will see that the leftmost part of the command lin
 Now you need to install the following python modules 
 
 ``mamba install spglib``
+
 ``mamba install ase``
+
 ``mamba install numpy``
+
 ``mamba install scipy``
 
 After you finish you can deactivate the env
