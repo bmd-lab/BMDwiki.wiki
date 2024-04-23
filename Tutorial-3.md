@@ -75,4 +75,4 @@ Here "oldstring" is the text that exists in the file that you want to be replace
 
 ##
 
-Congratulations, you have learned how to edit files! Now you can see how to send and receive files in [Tutorial 4](https://github.com/bmd-lab/tutorials/wiki/Tutorial-4)
+Congratulations, you have learned how to edit files! Now you can see how to connect to Tel Aviv University Server in [Tutorial 4](https://github.com/bmd-lab/tutorials/wiki/Tutorial-4)
