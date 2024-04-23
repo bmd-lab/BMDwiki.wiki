@@ -113,8 +113,13 @@ mpirun vasp_std > log
 % EndExecutable
 ```
 
+Replace it with:
 
-
+```
+% commandExecutable
+module load intel/rocky8-oneAPI-2023;module load vasp/rocky8-intel-6.4.1; mpirun vasp_std > output
+% EndExecutable
+```
 
 
 
