@@ -51,4 +51,5 @@ Now you need to install the following python modules
 ``mamba install scipy``
 
 After you finish you can deactivate the env
-$mamba deactivate.
+
+``mamba deactivate``
