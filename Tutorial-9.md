@@ -121,7 +121,7 @@ module load intel/rocky8-oneAPI-2023;module load vasp/rocky8-intel-6.4.1; mpirun
 % EndExecutable
 ```
 
-Next you will see the file “EX01-3D_Si_vasp.sh”
+Next you will see the file “EX01-3D_Si_vasp.sh”. Based on our earlier experience you should be able to understand what this file does and how to run it by what you see
 
 
 ```
@@ -132,6 +132,21 @@ while [ ! -f ./USPEX_IS_DONE ] ; do
    USPEX -r >> log
    sleep 300
 done
+```
+
+Basically, USPEX works by creating input files for VASP, submitting the job to the queue and then deactivating to let  the jobs run. When it runs again it will see either that they are still in the queue and deactivate again or see that they finished and then process the outputs. Either way, USPEX requires activating multiple times over a prolonged timeframe in order to achieve a full USPEX run. This shell script is designed to take care of that for the user automatically. Once USPEX is completely finished it will create the file USPEX_IS_DONE, the shell script will notice this file and automatically deactivate itself- it is very useful!
+
+Now try to run EX01 by initiating the shell script:
+
+``$ ./EX01-3D_Si_vasp.sh``
+
+If all goes well you should see the output from USPEX running or at least be able to see jobs automatically get added to the queue from your account after a few minutes by typing ``squeue``.
+
+Now you can detach the current screen to leave the task running by typing Ctrl+a, Ctrl+d and safely exit the server with the USPEX job still running.
+
+##
+
+Congratulations! You have finished all of the BMD tutorials!
 
 
 
