@@ -146,6 +146,10 @@ Now you can detach the current screen to leave the task running by typing Ctrl+a
 
 ## Running USPEX for a New System
 
+Assuming everything until now ran successfully you can begin setting up your own calculation for a new system. For this you will need to know the elements and ratios of the chemical formula you want to discover. Once you do, you need to make sure that the POTCAR files for these elements are inside the ``Specific/`` folder where USPEX will run as separate files renamed to indicate the element of their content; for example ``POTCAR_Si`` or ``POTCAR_Na`` etc. To find these look in the shared folder of what you should consider to be your working directory i.e. ``/leeburton-data/shared/VASP``. There are both the LDA and PBE POTCARs here (see [Tutorial 8](https://github.com/bmd-lab/tutorials/wiki/Tutorial-8)) but for most cases you should use the PBE files. 
+
+
+
 ##
 
 Congratulations! You have finished all of the BMD tutorials!
