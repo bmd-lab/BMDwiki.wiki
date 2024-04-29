@@ -146,11 +146,65 @@ Now you can detach the current screen to leave the task running by typing Ctrl+a
 
 ## Running USPEX for a New System
 
-Assuming everything until now ran successfully you can begin setting up your own calculation for a new system. For this you will need to know the elements and ratios of the chemical formula you want to discover. Once you do, you need to make sure that the POTCAR files for these elements are inside the ``Specific/`` folder where USPEX will run as separate files renamed to indicate the element of their content; for example ``POTCAR_Si`` or ``POTCAR_Na`` etc. To find these look in the shared folder of what you should consider to be your working directory i.e. ``/leeburton-data/shared/VASP``. There are both the LDA and PBE POTCARs here (see [Tutorial 8](https://github.com/bmd-lab/tutorials/wiki/Tutorial-8)) but for most cases you should use the PBE files. 
+Assuming everything until now ran successfully you can begin setting up your own calculation for a new system. For this you will need to know the elements and ratios of the chemical formula you want to discover. Once you do, you need to make sure that the POTCAR files for these elements are inside the ``Specific/`` folder where USPEX will run as separate files renamed to indicate the element of their content; for example ``POTCAR_Si`` or ``POTCAR_Na`` etc. To find these look in the shared folder of what you should consider to be your working directory i.e. ``/leeburton-data/shared/VASP``. There are both the LDA and PBE POTCARs here (see [Tutorial 8](https://github.com/bmd-lab/tutorials/wiki/Tutorial-8)) but for most cases you should use the PBE files. The elements and ratios also need to be specified in the INPUT.txt in the following lines:
+
+```
+% atomType
+Si
+% EndAtomType
+
+% numSpecies
+8
+% EndNumSpecies
+```
+
+You can see the atomType is where you list your chemical symbols and the numSpecies is where you specify how many atoms you want of each. The usual rule for this is more atoms is better. So if you are looking to work with SiO2 dont just set the numSpecies as ``1 2`` set it something like this:
+
+```
+% atomType
+Si O
+% EndAtomType
+
+% numSpecies
+8 16
+% EndNumSpecies
+```
+
+In the INPUT.txt file you will also see the following lines:
+
+```
+% abinitioCode
+1 1 1 1 1 1
+% ENDabinit
+```
+
+This is saying that you intend to use VASP (denoted by the number 1) 6 times in sequence. This is a powerful feature because it means you can use multiple different code and feed them into each other. For most cases however you will just need to use VASP so the only feature you should concern yourself with is how many sequential runs of VASP do you need. 6 Seems like a little too much based on my experience so I advise you to use 4:
+
+```
+% abinitioCode
+1 1 1 1
+% ENDabinit
+```
+Now this should mean that along with the POTCARs in the Specific folder you also need four VASP INCAR files. These should increase in accuracy in order, the order of which is specified in the file name such that INCAR_2 will run after INCAR_1 and so forth. With the INCARs and the POTCARs present; the Specific directory can be considered complete. 
+
+Another directory you may wish to use is the ``Seed`` directory. Here you can place any known forms of the new compound you are trying to discover and USPEX will use this known system to "seed" the subsequent structure generations. Since we will mainly be looking for new systems with USPEX you don't have to worry too much about the ``Seed`` directory for now.
+
+Now that Seed, Specific and Submission folders are taken care of for now the last thing we need to consider are the remaining options in the INPUT.txt file. 
+
+Firstly we see the following options:
+
+```
+USPEX : calculationMethod (USPEX, VCNEB, META)
+300   : calculationType (dimension: 0-3; molecule: 0/1; varcomp: 0/1)
+1     : AutoFrac
+```
+
+The first line gives you the possible options of calculation method. Mainly we will stick to using USPEX for now but you can read more about the others if you wish. VCNEB is the Variable-cell nudged elastic band method and META is Evolutionary metadynamics. Descriptions of both of these can be found in the USPEX manual. 
+
+Next is the calculationType option where you have three digits, the first of which is to tell the system to work with 1, 2 or 3 dimensional degrees of freedom. If you are looking to generate new 2D semiconductors for example you may wish to come back to this and change the 300 input to 200. The second number in the sequence tells USPEX if you want to work with molecules or not - molecular crystals are an interesting and active area of research for many scientists. But for the forseeable future we will stick to setting the second digit to 0. The final digit is if we wish USPEX to allow flexible composition ratios, specifically if we don't know exactly that we are looking for SiO2, we just know that we want a compound composed of some ratio of silicon and oxygen, then we can change this digit to 1 and allow USPEX to search the composition for us automatically.
 
 
 
-##
 
 Congratulations! You have finished all of the BMD tutorials!
 
