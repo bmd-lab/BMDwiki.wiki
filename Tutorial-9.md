@@ -235,7 +235,7 @@ Next are the variation operators, i suggest leaving these as they are until you 
 0.00  : fracPerm 
 ```
 
-Finally there is the last setting we need to check:
+The next setting is the KPOINT resolution:
 
 ```
 % KresolStart
@@ -244,7 +244,28 @@ Finally there is the last setting we need to check:
 
 ```
 
-This is the KPOINT resolution of the sequential calculations for each structure. Since we specified that we wanted 4 VASP calculations to run there should be 4 numbers in this line. Similarly as was the case for the INCAR files, the resolution should be decreasing to show a smaller spacing between k-points in subsequent runs. 
+This is the distance between k-points in the Brillouin zone for each structure. Since we specified that we wanted 4 VASP calculations to run there should be 4 numbers in this line. Similarly as was the case for the INCAR files, the resolution should be decreasing to show a smaller spacing between k-points in subsequent runs. 
+
+Next we just want to specify the command executable so you can just copy the following:
+
+```
+% commandExecutable
+module load intel/rocky8-oneAPI-2023;module load vasp/rocky8-intel-6.4.1; mpirun vasp_std > output
+% EndExecutable
+```
+
+Then there is the option to tell USPEX where you want to run USPEX. It’s possible to set USPEX to run on your home computer and keep reaching out to the server with SSH but it’s easier and more reliable (in my experience) to do what we are doing now and running it on the server directly. This is referred to as “local submission” so we want to specify:
+
+```
+1       : whichCluster (0: no-job-script, 1: local submission, 2: remote submission)
+```
+
+And finally is where you specify how many jobs you want to be submitted to the queue at the same time. Since we are a group of many different people lets be considerate and limit ourselves to ten:
+
+```
+10      : numParallelCalcs
+```
+
 
 ##
 
