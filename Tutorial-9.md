@@ -201,10 +201,52 @@ USPEX : calculationMethod (USPEX, VCNEB, META)
 
 The first line gives you the possible options of calculation method. Mainly we will stick to using USPEX for now but you can read more about the others if you wish. VCNEB is the Variable-cell nudged elastic band method and META is Evolutionary metadynamics. Descriptions of both of these can be found in the USPEX manual. 
 
-Next is the calculationType option where you have three digits, the first of which is to tell the system to work with 1, 2 or 3 dimensional degrees of freedom. If you are looking to generate new 2D semiconductors for example you may wish to come back to this and change the 300 input to 200. The second number in the sequence tells USPEX if you want to work with molecules or not - molecular crystals are an interesting and active area of research for many scientists. But for the forseeable future we will stick to setting the second digit to 0. The final digit is if we wish USPEX to allow flexible composition ratios, specifically if we don't know exactly that we are looking for SiO2, we just know that we want a compound composed of some ratio of silicon and oxygen, then we can change this digit to 1 and allow USPEX to search the composition for us automatically.
+Next is the calculationType option where you have three digits, the first of which is to tell the system to work with 1, 2 or 3 dimensional degrees of freedom. If you are looking to generate new 2D semiconductors for example you may wish to come back to this and change the 300 input to 200. The second number in the sequence tells USPEX if you want to work with molecules or not - molecular crystals are an interesting and active area of research for many scientists. But for the forseeable future we will stick to setting the second digit to 0. The final digit is if we wish USPEX to allow flexible composition ratios, specifically if we don't know exactly that we are looking for SiO2, we just know that we want a compound composed of some ratio of silicon and oxygen, then we can change this digit to 1 and allow USPEX to search the composition for us automatically.Fin
 
+Finally, AutoFrac is the automatic evolution of percentages of variation operators, which speeds up the calculation by up to 2 times. This is done by encouraging operators which produce more diverse and lower-energy structures. The setting here is set to 1 which means it is turned on, and will take care of itself automatically, so we don't have to specify anything ourselves!
 
+Next are the settings for the evolutionary algorithm:
 
+```
+******************************************
+*               POPULATION               *
+******************************************
+20    : populationSize (how many individuals per generation)
+30    : initialPopSize
+25    : numGenerations (how many generations shall be calculated)
+8     : stopCrit
+0     : reoptOld
+0.6   : bestFrac
+```
+these should be fairly self-explanatory. For this case we specify an initial population of 30 generated structures, then 20 in each generation after that. There is a maximum number of 25 generations allowed for the simulation or the run will stop if the lowest energy structure is the same in 8 successive generations (defined by stopCrit). The other options we don't need to worry about changing. 
+
+At this point it can be useful to thing about how many calculations you're setting up to run here. there are 25 generations so 30 + 24*20 is potentially 510 structures. Each of these will be run by VASP 4 times (remember the abinitioCode settings above). So these settings represent over 2000 calculations.
+
+Next are the variation operators, i suggest leaving these as they are until you feel much more comfortable with the system you're looking for and the way uspex runs. 
+
+```
+******************************************
+*          VARIATION OPERATORS           *
+******************************************
+0.50  : fracGene (fraction of generation produced by heredity)
+0.30  : fracRand (fraction of generation produced randomly from space groups)
+0.20  : fracAtomsMut (fraction of the generation produced by softmutation)
+0.00  : fracLatMut (fraction of the generation produced by softmutation)
+0.00  : fracPerm 
+```
+
+Finally there is the last setting we need to check:
+
+```
+% KresolStart
+0.13 0.11 0.09 0.07 0.05 0.04
+% Kresolend
+
+```
+
+This is the KPOINT resolution of the sequential calculations for each structure. Since we specified that we wanted 4 VASP calculations to run there should be 4 numbers in this line. Similarly as was the case for the INCAR files, the resolution should be decreasing to show a smaller spacing between k-points in subsequent runs. 
+
+##
 
 Congratulations! You have finished all of the BMD tutorials!
 
