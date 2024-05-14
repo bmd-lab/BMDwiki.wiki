@@ -58,7 +58,7 @@ After you finish you can deactivate the env
 
 Now let’s get ready to run USPEX. Remember we saw in  [Tutorial 7](https://github.com/bmd-lab/tutorials/wiki/Tutorial-7) that to run long jobs we should open a separate screen. Do that by typing 
 
-``$ screen -S uspex``
+``$ tmux``
 
 Activate your new mamba environment (see above).
 
