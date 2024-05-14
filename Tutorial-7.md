@@ -172,11 +172,6 @@ To return to your detached session you can type the following:
 tmux attach-session -t session1
 ``
 
-
-
-
- to return to your normal shell, which will keep the new screen session running in the background. To reattach a detached screen type ``$ screen -r``
-
 You can have multiple screens running in a session. To list them type:
 
  ``$ tmux -ls``
