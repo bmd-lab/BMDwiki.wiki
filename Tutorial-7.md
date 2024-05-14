@@ -154,28 +154,32 @@ done
 
 Usually it is the case that you need to maintain the connection to the cluster to keep a script running. As you begin to run more advanced codes, you may find that the time they take an inconvenient amount of time to complete. This can become especially frustrating if a random drop in the VPN or wifi causes the code to halt and then has to be started again. 
 
-Luckily it is possible to set codes running on the cluster in the background, so that you may disconnect and leave them running. There are several ways to accomplish this but for the POWER server it is recommended to use the "screen" command.
+Luckily it is possible to set codes running on the cluster in the background, so that you may disconnect and leave them running. There are several ways to accomplish this but for the POWER server it is recommended to use the "tmux" command.
 
-To start a new screen session type "screen" and press enter. This will start a new screen session with a blank shell. To detach from a screen session type Ctrl+a then Ctrl+d to return to your normal shell, which will keep the new screen session running in the background. To reattach a detached screen type ``$ screen -r``
+To start a new screen session type "tmux" and press enter. This will start a new screen session with a blank shell. To close your session type Ctrl+b then x, you will be prompted to kill the window (y/n) so type y to close. To name a new session type 
 
-You can have multiple screens running each with a session name. To identify the name of the session type
+``
+tmux new -s session1
+``
 
- ``$ screen -ls``
+To create a new window in the current session, press Ctrl+B and then c. To hop between windows press Ctrl_B and then one of the following keys: n for the next window, p for the previous window, [0-9] to window numbered 0 to 9. 
 
-Once you know the session ID you can reattach to that specific session by typing ``$screen -r [session name]``. 
+If you press Ctrl+B and then d, you will detach from the session and it any commands will continue to run in the background.
 
-You can give a new screen a name with 
+To return to your detached session you can type the following:
 
-``$ screen -S <name>``
+`` 
+tmux attach-session -t session1
+``
 
-Or rename a screen that you are currently inside with Ctrl+A, then capital A. You will see the prompt “Set windows title to: <current name>”. Just use backspace to delete the current name and you can change it to what you want.
 
-You can close a session by typing
 
-``$ screen -XS <session-id> quit``
 
-The rationale for which is "-X" is the option to execute a command, "-S" indicates the session ID to execute on and "quit" terminates the session. For example: ``$ screen -XS 20411 quit``
+ to return to your normal shell, which will keep the new screen session running in the background. To reattach a detached screen type ``$ screen -r``
 
+You can have multiple screens running in a session. To list them type:
+
+ ``$ tmux -ls``
 
 ##
 
