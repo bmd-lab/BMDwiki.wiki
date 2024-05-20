@@ -174,7 +174,7 @@ tmux attach-session -t session1
 
 You can have multiple screens running in a session. To list them type:
 
- ``$ tmux -ls``
+ ``$ tmux ls``
 
 ##
 
