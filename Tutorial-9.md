@@ -142,7 +142,7 @@ Now try to run EX01 by initiating the shell script:
 
 If all goes well you should see the output from USPEX running or at least be able to see jobs automatically get added to the queue from your account after a few minutes by typing ``squeue``.
 
-Now you can detach the current screen to leave the task running by typing Ctrl+a, Ctrl+d and safely exit the server with the USPEX job still running. After a while, if all went well you should see the file USPEX_IS_DONE in your directory and no more jobs in the queue. Proceed to copy down the files to your own computer (see [Tutorial 5](https://github.com/bmd-lab/tutorials/wiki/Tutorial-5))and check the results.
+Now you can detach the current screen to leave the task running by typing Ctrl+b then d and safely exit the server with the USPEX job still running. After a while, if all went well you should see the file USPEX_IS_DONE in your directory and no more jobs in the queue. Proceed to copy down the files to your own computer (see [Tutorial 5](https://github.com/bmd-lab/tutorials/wiki/Tutorial-5))and check the results.
 
 ## Running USPEX for a New System
 
