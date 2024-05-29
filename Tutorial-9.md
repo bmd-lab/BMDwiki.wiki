@@ -9,7 +9,8 @@ USPEX draws on many other tools in order to predict structures successfully. Fir
 We will need to load the other tools into our profile. 
 
 The first thing to know is that there is a hidden file in your home directory that the system loads when you login. Here you can specify alias commands, paths to executable files and modules you would like loading automatically upon login. The name and location of this file is “~/.bashrc”.
-bash_pofile
+
+If you don't have this file, you can create it yourself. You would also need to create a file called ".bash_pofile" in the home directory. This file should contain the following lines:
 
 ```
 # .bash_profile
