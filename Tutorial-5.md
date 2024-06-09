@@ -67,7 +67,7 @@ to decompress or extract a gz file, use the following command:
 
 ``$ gunzip  filename``
 
-Vim (the file editing software mentioned in [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3) is capable of working with .gz files, without you needing to unzip them first.
+Vim (the file editing software mentioned in [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3)) is capable of working with .gz files, without you needing to unzip them first.
 
 ## Untar
 
