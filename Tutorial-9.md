@@ -41,7 +41,7 @@ These lines specify where the system can find the executable files we will use t
 
 The other line you need to add to the .bashrc file is:
 
-``$ module load mamba``
+``$ module load mamba > /dev/null``
 
 Mamba is a module that allows you have a virtual environment within your own account.
 
