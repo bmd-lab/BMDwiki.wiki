@@ -161,6 +161,40 @@ If all goes well you should see the output from USPEX running or at least be abl
 
 Now you can detach the current screen to leave the task running by typing Ctrl+b then d and safely exit the server with the USPEX job still running. After a while, if all went well you should see the file USPEX_IS_DONE in your directory and no more jobs in the queue. Proceed to copy down the files to your own computer (see [Tutorial 5](https://github.com/bmd-lab/tutorials/wiki/Tutorial-5))and check the results.
 
+
+## matching the results 
+
+After USPEX completes its calculations, we will want to check whether the resulting structure is a valuable result compared to the structure from the literature that appears in the material project. To do so we will use the Pymatgen library. The following script will allow us to do just that.
+
+```
+from pymatgen.core import Structure
+from pymatgen.analysis.structure_matcher import StructureMatcher
+
+# Replace 'path/to/your/structure1.cif' and 'path/to/your/structure2.cif' with your actual file paths
+structure1= r'path/to/your/structure1.cif'
+structure2=r'path/to/your/structure2.cif'
+
+
+
+structure1 = Structure.from_file(structure1)
+structure2 = Structure.from_file(structure2)
+
+# Define the tolerances
+ltol = 0.2    # Choose lattice parameter tolerance in percentage
+stol = 0.2   # Choose Site tolerance
+angle_tol = 5 # Choose angle tolerance in degrees
+
+# Use additional arguments for comparison
+matcher = StructureMatcher(ltol=ltol, stol=stol, angle_tol=angle_tol)
+#aditional optional arguments : primitive_cell=False, scale=False
+# Compare the structures
+are_same = matcher.fit(structure1, structure2)
+
+# Print the result
+print("The structures are the same." if are_same else "The structures are different.")
+
+```
+
 ## Running USPEX for a New System
 
 Assuming everything until now ran successfully you can begin setting up your own calculation for a new system. For this you will need to know the elements and ratios of the chemical formula you want to discover. Once you do, you need to make sure that the POTCAR files for these elements are inside the ``Specific/`` folder where USPEX will run as separate files renamed to indicate the element of their content; for example ``POTCAR_Si`` or ``POTCAR_Na`` etc. To find these look in the shared folder of what you should consider to be your working directory i.e. ``/leeburton-data/shared/VASP``. There are both the LDA and PBE POTCARs here (see [Tutorial 8](https://github.com/bmd-lab/tutorials/wiki/Tutorial-8)) but for most cases you should use the PBE files. The elements and ratios also need to be specified in the INPUT.txt in the following lines:
@@ -282,6 +316,8 @@ And finally is where you specify how many jobs you want to be submitted to the q
 ```
 10      : numParallelCalcs
 ```
+
+
 
 
 ##
