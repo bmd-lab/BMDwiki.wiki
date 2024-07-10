@@ -176,6 +176,8 @@ You can have multiple screens running in a session. To list them type:
 
  ``$ tmux ls``
 
+
+You can see more methods of using tmux at the [link](https://tmuxcheatsheet.com/) 
 ##
 
 Congratulations, you have learned how to use the advanced options of Linux commands. Now you can move on to [Tutorial 8](https://github.com/bmd-lab/tutorials/wiki/Tutorial-8)!
