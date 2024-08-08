@@ -20,7 +20,7 @@ After this is installed use Homebrew to install micromamba
 brew install micromamba
 ```
 
-after it completes succesfully you will be again instructed to add the relevant files to the path:
+after it completes successfully you will be again instructed to add the relevant files to the path:
 
 ```
 /opt/homebrew/opt/micromamba/bin/micromamba shell init -s zsh -p ~/micromamba
