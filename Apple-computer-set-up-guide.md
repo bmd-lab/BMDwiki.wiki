@@ -10,7 +10,7 @@ You will then be instructed to input a few additional lines to add the necessary
 
 Homebrew is a useful and easy-to-use package manager for adding, monitoring and updating software on your computer via the terminal. 
 
-Some useful commands for home-brew can be found here:
+Some useful commands for Homebrew can be found here:
 
 https://devhints.io/homebrew
 
