@@ -1,0 +1,31 @@
+This page contains lees thoughts on the optimum way on setting up an Apple device. 
+
+After personalizing your device as you like. Open the terminal and install Homebrew. To do this type:
+
+```
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+You will then be instructed to input a few additional lines to add the necessary destinations to your PATH.
+
+Homebrew is a useful and easy-to-use package manager for adding, monitoring and updating software on your computer via the terminal. 
+
+Some useful commands for home-brew can be found here:
+
+https://devhints.io/homebrew
+
+After this is installed use Homebrew to install micromamba
+
+```
+brew install micromamba
+```
+
+after it completes succesfully you will be again instructed to add the relevant files to the path:
+
+```
+/opt/homebrew/opt/micromamba/bin/micromamba shell init -s zsh -p ~/micromamba
+```
+
+on my computer this was done with the line above. Mamba is a python environment manager and will allow us to work with python safely in a contained environment. It is also the same software as used on the POWER cluster.
+
+
