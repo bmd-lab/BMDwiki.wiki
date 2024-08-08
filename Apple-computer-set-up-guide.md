@@ -1,4 +1,4 @@
-This page contains lees thoughts on the optimum way on setting up an Apple device. 
+This page contains lee's thoughts on the optimum way on setting up an Apple device. 
 
 After personalizing your device as you like. Open the terminal and install Homebrew. To do this type:
 
