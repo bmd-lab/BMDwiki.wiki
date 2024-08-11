@@ -10,9 +10,11 @@ You will then be instructed to input a few additional lines to add the necessary
 
 Homebrew is a useful and easy-to-use package manager for adding, monitoring and updating software on your computer via the terminal. 
 
-Some useful commands for Homebrew can be found here:
+Some useful commands for Homebrew can be found here: https://devhints.io/homebrew but for now install gfortran. This will come in handy for lots of things later:
 
-https://devhints.io/homebrew
+```
+brew install micromamba
+```
 
 After this is installed use Homebrew to install micromamba
 
