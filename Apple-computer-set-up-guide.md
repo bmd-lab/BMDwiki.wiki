@@ -28,4 +28,12 @@ after it completes successfully you will be again instructed to add the relevant
 
 on my computer this was done with the line above. Mamba is a python environment manager and will allow us to work with python safely in a contained environment. It is also the same software as used on the POWER cluster.
 
+Now we have micromamba on the Mac and mamba on the server. To simplify things I alias mamba to micromamba on the Mac, so that way I only ever need to use the mamba command for either location. To do this open the zprofile ``vim ~/.zprofile`` and add to the bottom of the file
+
+```
+alias mamba="micromamba"
+```
+
+
+
 
