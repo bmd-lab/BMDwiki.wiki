@@ -169,28 +169,29 @@ After USPEX completes its calculations, we will want to check whether the result
 ```
 from pymatgen.core import Structure
 from pymatgen.analysis.structure_matcher import StructureMatcher
-
+from pymatgen.io.vasp import Poscar
 # Replace 'path/to/your/structure1.cif' and 'path/to/your/structure2.cif' with your actual file paths
-structure1= r'path/to/your/structure1.cif'
-structure2=r'path/to/your/structure2.cif'
 
+poscar = Poscar.from_file(r'/Users/nadav/Documents/masters/uspex_results/Si_NaCl_PbTiO3_same_INCAR/NaCl/_final.vasp')
+structure2='/Users/nadav/Documents/masters/uspex_results/Si_NaCl_PbTiO3_same_INCAR/PbTiO3/TiPbO3.cif'
 
+structure1 = poscar.structure
 
-structure1 = Structure.from_file(structure1)
 structure2 = Structure.from_file(structure2)
 
 # Define the tolerances
-ltol = 0.2    # Choose lattice parameter tolerance in percentage
-stol = 0.2   # Choose Site tolerance
-angle_tol = 5 # Choose angle tolerance in degrees
+ltol = 0.2    # Lattice parameter tolerance in percentage
+stol =0.3   # Site tolerance
+angle_tol = 5 # Angle tolerance in degrees
 
 # Use additional arguments for comparison
 matcher = StructureMatcher(ltol=ltol, stol=stol, angle_tol=angle_tol)
-#aditional optional arguments : primitive_cell=False, scale=False
+#aditional arguments :, primitive_cell=False, scale=False
 # Compare the structures
 are_same = matcher.fit(structure1, structure2)
 
 # Print the result
+print(are_same)
 print("The structures are the same." if are_same else "The structures are different.")
 
 ```
