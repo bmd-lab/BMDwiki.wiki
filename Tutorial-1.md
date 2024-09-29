@@ -71,4 +71,4 @@ alias mamba="micromamba"
 
 ##
 
-Congratulations, you have installed Ubuntu on Windows! Now you can move on to [Tutorial 2](https://github.com/bmd-lab/tutorials/wiki/Tutorial-2)
+Congratulations, you should now have a terminal running Bash on your machine! Now you can move on to [Tutorial 2](https://github.com/bmd-lab/tutorials/wiki/Tutorial-2)
