@@ -7,7 +7,7 @@ The most common way to interact with Linux is via a terminal. Terminals, also kn
 
 The best way to learn is by practicing with a terminal that uses the language of Linux, which is Bash. If you have a Linux or Apple MacOS computer then you already have this kind of terminal installed but for Windows computers it is necessary to download a Linux software first.
 
-## Windows Installation
+## Windows Linux Installation
 
 - With Windows 10, start the Microsoft Store application.
 
