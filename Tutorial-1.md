@@ -5,9 +5,9 @@ These days there are 3 main operating systems for computers - Windows, MacOS and
 
 The most common way to interact with Linux is via a terminal. Terminals, also known as command lines or consoles, allow a user to accomplish tasks on a computer without a graphical user interface. Using a terminal allows us to send simple text commands to our computer to do things like navigate through a directory or copy a file, and form the basis for many more complex automations and programming skills.
 
-The best way to learn is by practicing with a terminal that uses the language of Linux, which is Bash. If you already have access to a Linux or Apple MacOS computer you can skip straight to [Tutorial 2](https://github.com/bmd-lab/tutorials/wiki/Tutorial-2) but for Windows computers it is necessary to download a Linux software first.
+The best way to learn is by practicing with a terminal that uses the language of Linux, which is Bash. If you have a Linux or Apple MacOS computer then you already have this kind of terminal installed but for Windows computers it is necessary to download a Linux software first.
 
-## Windowa Installation
+## Windows Installation
 
 - With Windows 10, start the Microsoft Store application.
 
