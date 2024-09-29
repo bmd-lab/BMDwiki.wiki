@@ -1,4 +1,5 @@
-# Running long scripts on the POWER cluster
+# POWER cluster
+## Running long scripts on the POWER cluster
 
 Usually it is the case that you need to maintain the connection to the cluster to keep a script running. As you begin to run more advanced codes, you may find that the time they take an inconvenient amount of time to complete. This can become especially frustrating if a random drop in the VPN or wifi causes the code to halt and then has to be started again. 
 
@@ -26,3 +27,29 @@ You can have multiple screens running in a session. To list them type:
 
 
 You can see more methods of using tmux at the [link](https://tmuxcheatsheet.com/) 
+
+## Running VASP on POWER
+
+the following is a job script for running VASP on the POWER cluster:
+
+```
+#!/bin/bash
+#
+# filename: slurm_script
+#SBATCH -p power-leeburton
+#SBATCH --account=power-leeburton-users
+
+# Set name of submitted job
+#SBATCH -J vasprun 
+##SBATCH --time=72:00:00
+
+#SBATCH --nodes=1
+#SBATCH --ntasks=48
+#SBATCH --mem=240GB
+
+#job
+module load intel/rocky8-oneAPI-2023
+module load vasp/rocky8-intel-6.4.1
+
+mpirun -n $SLURM_NTASKS vasp_std > output
+```
