@@ -29,9 +29,9 @@ The best way to learn is by practicing with a terminal that uses the language of
 
 - Your Linux prompt will be displayed. You can now navigate using Linux commands. 
 
-##Mac Set up
+## Mac Set up
 
-This sections contains Lee's thoughts on the optimum way on setting up an Apple device. 
+While you already have a terminal running bash as part of Apple OS, this sections contains Lee's thoughts on the optimum way on setting up an Apple device. 
 
 After personalizing your device as you like. Open the terminal and install Homebrew. To do this type:
 
