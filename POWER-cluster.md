@@ -53,3 +53,5 @@ module load vasp/rocky8-intel-6.4.1
 
 mpirun -n $SLURM_NTASKS vasp_std > output
 ```
+
+save this text as a file called `<something>.script` and submit it with `sbatch <something>.script`
