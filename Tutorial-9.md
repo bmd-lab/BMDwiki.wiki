@@ -1,6 +1,6 @@
 # The University Supercomputer
 
-# Connecting to other computers
+# Connecting to another computers
 To connect to a computer you need to know its address and also have an account that you can log into. We have a server hosted by TAU that we can access for calculations that are especially large or long.
 
 ## Connecting to the TAU cluster
