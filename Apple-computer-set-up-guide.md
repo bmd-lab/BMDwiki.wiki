@@ -13,7 +13,7 @@ Homebrew is a useful and easy-to-use package manager for adding, monitoring and 
 Some useful commands for Homebrew can be found here: https://devhints.io/homebrew but for now install gfortran. This will come in handy for lots of things later:
 
 ```
-brew install micromamba
+brew install gcc
 ```
 
 After this is installed use Homebrew to install micromamba
