@@ -1,4 +1,4 @@
-This page contains lee's thoughts on the optimum way on setting up an Apple device. 
+This page contains a set up guide assuming you are starting with an Apple (Mac) device.
 
 After personalizing your device as you like. Open the terminal and install Homebrew. To do this type:
 
