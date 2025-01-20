@@ -1,4 +1,4 @@
-VASP
+#VASP
 This tutorial will present you with the basics of vasp and the method in which we use it.
 
 before runing your calculations with vasp there are few files that we need to have in our directory in order for vasp to work.
