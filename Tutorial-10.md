@@ -36,6 +36,13 @@ Now we have micromamba on the Mac and mamba on the server. To simplify things I 
 alias mamba="micromamba"
 ```
 
+On the Power cluster if you activate your mamba environment you can install pymatgen by typing"
+
+
+```
+mamba install pymatgen
+```
+
 
 
 
