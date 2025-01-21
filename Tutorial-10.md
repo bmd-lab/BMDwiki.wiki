@@ -43,6 +43,7 @@ On the Power cluster if you activate your mamba environment you can install pyma
 mamba install pymatgen
 ```
 
+This may take some time.
 
 
 
