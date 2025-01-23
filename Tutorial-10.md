@@ -78,3 +78,5 @@ After you finish you can deactivate the env
 
 
 
+Congratulations, you have learned how to use work with the POWER cluster. Now you can move on to [Tutorial 10](https://github.com/bmd-lab/tutorials/wiki/Tutorial-10)!
+
