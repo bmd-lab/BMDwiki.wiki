@@ -13,4 +13,4 @@ This may take some time.
 
 ##
 
-
+Congratulations, you should now have pymatgen working on both your mac and the POWER cluster. Now you can move on to [Tutorial 12](https://github.com/bmd-lab/tutorials/wiki/Tutorial-12)!
