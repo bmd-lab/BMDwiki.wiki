@@ -1,4 +1,4 @@
-# Using Python
+# Python Virtual Environments
 
 This page contains a set up guide assuming you have an Apple (Mac) device and are connecting to the POWER cluster. It details how to configure a python virtual environment (PVE) on both machines.
 
