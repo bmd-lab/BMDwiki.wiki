@@ -1,4 +1,4 @@
-# Pymatgen
+# PyMatgen
 
 The Python Materials Genomics (PyMatGen) toolkit is one of the most useful python modules for our research area. Pymatgen is one of the primary tools used in building the [Materials Project](https://next-gen.materialsproject.org).  The PyMatGen website can be accessed [here](https://pymatgen.org/) and has exercises and tutorials of their own. On this page we will list some of the most useful and relevant for us. 
 
