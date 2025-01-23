@@ -1,6 +1,8 @@
 # Using Python
 
-This page contains a set up guide assuming you have an Apple (Mac) device and are connecting to the POWER cluster. It details how to configure a python virtual environment on both machines.
+This page contains a set up guide assuming you have an Apple (Mac) device and are connecting to the POWER cluster. It details how to configure a python virtual environment (PVE) on both machines.
+
+## PVE on your Mac
 
 After personalizing your device as you like. Open the terminal and install Homebrew. To do this type:
 
@@ -30,15 +32,19 @@ after it completes successfully you will be again instructed to add the relevant
 /opt/homebrew/opt/micromamba/bin/micromamba shell init -s zsh -p ~/micromamba
 ```
 
-on my computer this was done with the line above. Mamba is a python environment manager and will allow us to work with python safely in a contained environment. It is also the same software as used on the POWER cluster.
+on my computer this was done with the line above. Mamba is a python environment manager and will allow us to work with python safely in a contained environment. It is also the same software as used on the POWER cluster (see later).
 
-Now we have micromamba on the Mac and mamba on the server. To simplify things I alias mamba to micromamba on the Mac, so that way I only ever need to use the mamba command for either location. To do this open the zprofile ``vim ~/.zprofile`` and add to the bottom of the file
-
+To simplify things I alias mamba to micromamba on the Mac, so that way I only ever need to use the mamba command for either location. To do this open the zprofile ``vim ~/.zprofile`` and add to the bottom of the file. 
 ```
 alias mamba="micromamba"
 ```
 
-The other line you need to add to the .bashrc file is:
+Now we have micromamba on the Mac and can get mamba working on the server.
+
+## PVE on POWER
+
+
+First, open your .bashrc file and add the following line to the bottom:
 
 ``$ module load mamba > /dev/null``
 
