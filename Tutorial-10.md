@@ -58,7 +58,7 @@ Make sure to specify python version 3.8 otherwise USPEX won’t work (the next t
 
 Next type you can activate your environment by typing
 
-``$ mamba activate /leeburton-data/<youraccountname>/envs/my_env``
+``$ mamba activate /bmd/<youraccountname>/envs/my_env``
 
 After activating the env, you will see that the leftmost part of the command line has changed to reflect that you are in your environment. 
 
