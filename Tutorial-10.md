@@ -76,7 +76,7 @@ After you finish you can deactivate the env
 
 ``$ mamba deactivate``
 
+##
 
-
-Congratulations, you have learned how to use work with the POWER cluster. Now you can move on to [Tutorial 10](https://github.com/bmd-lab/tutorials/wiki/Tutorial-10)!
+Congratulations, you should now have working python virtual environments on your mac and the POWER cluster. Now you can move on to [Tutorial 10](https://github.com/bmd-lab/tutorials/wiki/Tutorial-11)!
 
