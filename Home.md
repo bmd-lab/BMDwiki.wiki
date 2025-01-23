@@ -13,5 +13,5 @@ Introductory tutorials for new students.
 | Tutorial 8- Vienna Ab initio Simulation Package (VASP)  | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-8) |
 | Tutorial 9- Working on the TAU supercomputer "POWER" | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-9) |
 | Tutorial 10- Python Virtual Environments with Mamba | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-10) |
-| Tutorial 10- Python Materials Genomics (PyMatGen) Toolkit | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-11) |
-| Tutorial 11- Universal Structure Predictor: Evolutionary Xtallography (USPEX) | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-12) |
+| Tutorial 11- Python Materials Genomics (PyMatGen) Toolkit | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-11) |
+| Tutorial 12- Universal Structure Predictor: Evolutionary Xtallography (USPEX) | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-12) |
