@@ -1,4 +1,4 @@
-This page contains a set up guide assuming you are starting with an Apple (Mac) device.
+This page contains a set up guide assuming you have an Apple (Mac) device and are connecting to the POWER cluster. It details how to configure a python virtual environment on both machines.
 
 After personalizing your device as you like. Open the terminal and install Homebrew. To do this type:
 
