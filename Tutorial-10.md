@@ -54,7 +54,7 @@ Mamba is a module that allows you to have a virtual environment within your own 
 
 ``$ mamba create --prefix /leeburton-data/<youraccountname>/envs/my_env python=3.8``
 
-Make sure to specify python version 3.8 otherwise USPEX won’t work. 
+Make sure to specify python version 3.8 otherwise USPEX won’t work (the next tutorial page). 
 
 Next type you can activate your environment by typing
 
@@ -76,8 +76,11 @@ After you finish you can deactivate the env
 
 ``$ mamba deactivate``
 
+## Pymatgen within Mamba
 
-On the Power cluster if you activate your mamba environment you can install pymatgen by typing"
+The Python Materials Genomics (PyMatGen) toolkit is one of the most useful 
+
+Now on your Mac or on the Power cluster if you activate your mamba environment you can install pymatgen by typing:
 
 
 ```
