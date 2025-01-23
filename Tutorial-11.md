@@ -39,37 +39,6 @@ export USPEXPATH=/leeburton-data/application/archive/src
 
 These lines specify where the system can find the executable files we will use to run USPEX. You can type them out manually each time but it’s much easier to write it out here once and then you don’t have to remember the full path each time.
 
-The other line you need to add to the .bashrc file is:
-
-``$ module load mamba > /dev/null``
-
-Mamba is a module that allows you to have a virtual environment within your own account.
-
-## Preparing a virtual python environment 
-
-``$ mamba create --prefix /leeburton-data/<youraccountname>/envs/my_env python=3.8``
-
-Make sure to specify python version 3.8 otherwise USPEX won’t work. 
-
-Next type you can activate your environment by typing
-
-``$ mamba activate /leeburton-data/<youraccountname>/envs/my_env``
-
-After activating the env, you will see that the leftmost part of the command line has changed to reflect that you are in your environment. 
-
-Now you need to install the following python modules 
-
-``$ mamba install spglib``
-
-``$ mamba install ase``
-
-``$ mamba install numpy``
-
-``$ mamba install scipy``
-
-After you finish you can deactivate the env
-
-``$ mamba deactivate``
 
 ## Running USPEX for an Example
 
@@ -77,7 +46,7 @@ Now let’s get ready to run USPEX. Remember we saw in  [Tutorial 7](https://git
 
 ``$ tmux``
 
-Activate your new mamba environment (see above).
+Activate your mamba environment.
 
 CD to your working directory and make a new folder
 
