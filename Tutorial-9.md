@@ -42,7 +42,7 @@ the following is a job script for running VASP on the POWER cluster:
 
 # Set name of submitted job
 #SBATCH -J vasprun 
-##SBATCH --time=72:00:00
+#SBATCH --time=72:00:00
 
 #SBATCH --nodes=1
 #SBATCH --ntasks=48
