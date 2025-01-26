@@ -17,6 +17,46 @@ This may take some time.
 
 One of the lead developers of PyMatGen has a youtube channel with explanations and tutorials you may be interested to see [here](https://www.youtube.com/channel/UCdEK1JopRvux_Jnwc8-2S5w)
 
+## Comparing Structures
+
+Matching your structure to existing ones is a good way to check your results.
+
+The following lines are used to compare both the structure and species of atoms of the given materials:
+
+```
+from pymatgen.core import Structure
+from pymatgen.analysis.structure_matcher import StructureMatcher
+
+structure1 = Structure.from_file("path/to/file/my_structure.cif")
+structure2 = Structure.from_file("path/to/file/target_structure.cif")
+
+matcher = StructureMatcher()
+
+print(matcher.fit(structure1, structure2))
+```
+
+The matcher returns a boolean value (True/False)
+
+You could also play with 
+
+### Framework comparator
+
+Framework comparator is used to compare two structures without regard to which species of atoms there are. 
+
+```
+from pymatgen.core import Structure
+from pymatgen.analysis.structure_matcher import StructureMatcher, FrameworkComparator
+
+diamond = Structure.from_file("path/to/file/diamond.cif")
+silicon = Structure.from_file("path/to/file/Si.cif")
+
+matcher = StructureMatcher(comparator=FrameworkComparator())
+
+print(matcher.fit(diamond, silicon))
+```
+
+In that case, the matcher should return "True" because diamond and silicon have the same structure prototype/framework. 
+
 ##
 
 Congratulations, you should now have pymatgen working on both your mac and the POWER cluster. Now you can move on to [Tutorial 12](https://github.com/bmd-lab/tutorials/wiki/Tutorial-12)!
