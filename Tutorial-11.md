@@ -38,9 +38,12 @@ print(matcher.fit(structure1, structure2))
 The matcher returns a boolean value (True/False)
 
 There are many input parameters to be played with. the main ones are:
+
+```
 ltol (float) – Fractional length tolerance. Default is 0.2.
 stol (float) – Site tolerance. Defined as the fraction of the average free length per atom := ( V / Nsites ) ** (1/3) Default is 0.3.
 angle_tol (float) – Angle tolerance in degrees. Default is 5 degrees.
+```
 
 Another input parameter is comparator. an example for a special kind of comparator is given below
 
