@@ -48,7 +48,7 @@ First, open your .bashrc file and add the following line to the bottom:
 
 ``$ module load mamba > /dev/null``
 
-Mamba is a module that allows you to have a virtual environment within your own account.
+Mamba is a module that allows you to have a virtual environment within your own account. Then type  ``$ source .bashrc" for the change you just made to take effect.
 
 ## Preparing a virtual python environment 
 
