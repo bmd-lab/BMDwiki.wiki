@@ -1,14 +1,14 @@
 # Navigating with linux
 
-The shell is a program that takes commands from the keyboard and gives them to the operating system to perform. In the old days, it was the only user interface available on a Unix-like system such as Linux. Nowadays, we have graphical user interfaces (GUIs) in addition to command line interfaces (CLIs) such as the shell.
+The shell is a program that takes commands from the keyboard and gives them to the operating system to perform. In the old days, it was the only user interface available on systems like Linux. Nowadays, we have graphical user interfaces (GUIs) in addition to command line interfaces (CLIs) such as the shell.
 
 On most Linux systems a program called BASH (which stands for Bourne Again SHell, an enhanced version of the original Unix shell program, sh, written by Steve Bourne) acts as the shell program. There are other shell programs available for Linux systems including ksh, tcsh and zsh... Bash is the most common however, so we focus on this for now.
 
-NOTE: if you ever run a command by mistake, or something is taking a suspiciously long time, pressing ctrl+C kills any running command.
+NOTE: if you ever run a command by mistake, or something is taking a suspiciously long time, pressing ctrl+C to kill any running command.
 
 ## Important Commands
 
-Commands are executed by typing them out and hitting enter. If you use the ubuntu install from [tutorial 1](https://github.com/bmd-lab/tutorials/wiki/Tutorial-1)  you will see each command line starts with a $ symbol. So for these tutorials we use the ``$`` symbol to show you should type in this line, but don't actually write the $. If there is no ``$`` symbol it means this is the expected response by the computer.
+Commands are executed by typing them out and hitting enter. If you use the Ubuntu install from [tutorial 1](https://github.com/bmd-lab/tutorials/wiki/Tutorial-1)  you will see each command line starts with a $ symbol. So for these tutorials we use the ``$`` symbol to show you should type in this line, but don't actually write the $. If there is no ``$`` symbol it means this is the expected response by the computer.
 
 ### pwd
 
@@ -26,7 +26,7 @@ ls stands for “list”. Executing this command will return the full list of fi
 
 ### mkdir
 
-Mkdir or “make directory” is a command used to create a folder of your choice. For example, to create the directory “EXAMPLE” in your current working directory, execute the command mkdir EXAMPLE.
+mkdir or “make directory” is a command used to create a folder of your choice. For example, to create the directory “EXAMPLE” in your current working directory, execute the command mkdir EXAMPLE.
 
 ``$ mkdir EXAMPLE``  
 ``$ ls``  
@@ -70,7 +70,6 @@ mv or “move” is a command that can move files or folders from one location t
 To rename a file or directory, execute 
 
 ``$ mv filename newfilename`` or ``$ mv directoryname newdirectoryname``
-
 
 ## Useful Commands
 
