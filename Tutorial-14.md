@@ -72,6 +72,11 @@ for newline in newlines:
                 relax_set.write_input(output_dir="./"+str(newline[0]))
 ```
 
+##
+
+Congratulations, you have completed all of the tutorials of BMD! Now all that's left to do is get to searching and discovering materials for your own project! We are happy to receive any feedback or suggestions by e-mail to leeburton@tau.ac.il
+
+
 
 
 
