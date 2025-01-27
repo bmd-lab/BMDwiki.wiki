@@ -2,15 +2,17 @@
 
 Let's test that your python install was succesful and perform some basic exercises to get used to python. 
 
-First, you should activate Mamba. This depends on what you called your environment in the previous section"
+First, you should activate Mamba. This depends on what you called your environment in the previous section
 
 ```
 mamba activate default
 ```
 
+Another option is to use a python interpreter, such as [PyCharm](https://www.jetbrains.com/pycharm/) (for which a free educational license is available via Tel-Aviv University [here](https://www.jetbrains.com/shop/eform/students)) 
+
 Then, these are some basic examples to introduce you to basic Python syntax.
 
-```
+```python
 # This program prints "Hello, World!"
 print("Hello, World!")
 ```
@@ -21,7 +23,7 @@ This is how to use the print() function to display output.
 
 This program takes user input and performs basic addition.
 
-```
+```python
 # Get two numbers from the user
 num1 = float(input("Enter the first number: "))
 num2 = float(input("Enter the second number: "))
@@ -37,7 +39,7 @@ This is how to use input() to take user input and shows how to perform basic dat
 
 This next program checks if a number is even or odd.
 
-```
+```python
 # Ask the user for a number
 number = int(input("Enter a number: "))
 
