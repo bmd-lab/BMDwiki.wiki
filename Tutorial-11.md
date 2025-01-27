@@ -114,7 +114,7 @@ print(my_car.start())     # Output: The Toyota Corolla is now starting!
 
 ## Imports
 
-In Python, "imports" allow you to use code written by others (or yourself in other files) in your current script, these are known as "modules".
+In Python, "imports" allow you to use code written by others (or yourself in other files) in your current script, these are known as "modules". Imports are written at the top of the file.
 
 A **module** in Python is a file that contains Python code (functions, classes, and variables). Modules help organize code into smaller, reusable, and more manageable pieces. Instead of writing everything in one script, you can break your code into multiple modules and import them as needed. this is known as "modular programing".
 
