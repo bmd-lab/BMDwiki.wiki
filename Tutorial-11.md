@@ -17,6 +17,17 @@ This may take some time.
 
 One of the lead developers of PyMatGen has a youtube channel with explanations and tutorials you may be interested to see [here](https://www.youtube.com/channel/UCdEK1JopRvux_Jnwc8-2S5w)
 
+Let's start with a basic example to check that pymatgen is working. The following code returns the "universal" Hermann Mauguin symmetry symbol for a given international symmetry number (in this case 10)
+
+```
+from pymatgen.symmetry.groups import SpaceGroup
+
+symmetrynumber = 10
+
+print(SpaceGroup.from_int_number(symmetrynumber).symbol)
+```
+
+
 ## Comparing Structures
 
 Matching your structure to existing ones is a good way to check your results.
