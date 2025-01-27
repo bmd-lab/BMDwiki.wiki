@@ -49,7 +49,6 @@ Assuming you used the previous code to retrieve some mp-ids for the materials pr
 from mp_api.client import MPRester
 from pymatgen.io.vasp.inputs import Poscar
 from pymatgen.io.vasp.sets import MPRelaxSet
-import os
 
 API_KEY = '<YOUR API KEY>'
 
@@ -59,7 +58,6 @@ with open('results.txt') as f:
 newlines=[line.split() for line in lines]
 
 newlines.sort(key=lambda x: int(x[1]))
-print(newlines[0][0])
 
 for newline in newlines:
         with MPRester(API_KEY) as mpr:
