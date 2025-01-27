@@ -27,6 +27,18 @@ symmetrynumber = 10
 print(SpaceGroup.from_int_number(symmetrynumber).symbol)
 ```
 
+If this works ok than we can try something a little more sophisticated and request the symbol for all symmetry numbers:
+
+```
+from pymatgen.symmetry.groups import SpaceGroup
+
+for sg_num in range(1, 231):
+    sg = SpaceGroup.from_int_number(sg_num)
+    sg_symbol = sg.symbol
+    print(SpaceGroup(sg_symbol))
+
+```
+
 
 ## Comparing Structures
 
