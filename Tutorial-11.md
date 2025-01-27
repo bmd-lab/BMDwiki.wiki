@@ -124,7 +124,7 @@ from pymatgen.core import Structure
 A good idea is to separate your code and have each function written in a different file, with the main program incorporating everything together. this is know as "modular programing". To import your own functions, you should use the following format:
 
 ```python
-form path/to/file import function
+form path.to.file import function
 ```
 
 Note: if the files are both in the same directory, no path is needed and the format should be:
