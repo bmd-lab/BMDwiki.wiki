@@ -39,6 +39,10 @@ This code will return all materials that match several criteria. Namely, materia
 
 The information that is returned in this case is just the materials ID, but you can ask for more if you want.
 
+The second section of the code will output the information to a file called results.txt.
+
+## Automatically Making VASP Files
+
 
 
 
