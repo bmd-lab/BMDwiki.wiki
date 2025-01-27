@@ -2,8 +2,13 @@
 
 Let's test that your python install was succesful and perform some basic exercises to get used to python. 
 
+First, you should activate Mamba. This depends on what you called your environment in the previous section"
 
-The classic first program introduces basic syntax.
+```
+mamba activate default
+```
+
+Then, these are some basic examples to introduce you to basic Python syntax.
 
 ```
 # This program prints "Hello, World!"
