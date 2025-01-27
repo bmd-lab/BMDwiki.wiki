@@ -20,8 +20,8 @@ with MPRester(API_KEY) as mpr:
     docs = mpr.summary.search(elements=["O"],
                               is_stable=True,
                               theoretical=False,
-                              #nsites=["1", "40"],
-                              fields=["material_id", "nsites"])
+                              nsites=["1", "40"],
+                              fields=["material_id"])
 
 
 with open('result.txt', 'w') as f:
@@ -30,7 +30,14 @@ with open('result.txt', 'w') as f:
 
 ```
 
+This code will return all materials that match several criteria. Namely, materials that: 
 
+\item contain the element oxygen
+\item is stable
+\item is reported from experiment
+\item has between 1 and 40 atoms in the unit cell
+
+The information that is returned in this case is just the materials ID, but you can ask for more if you want.
 
 
 
