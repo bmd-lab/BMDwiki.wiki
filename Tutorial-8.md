@@ -81,4 +81,4 @@ In our case, we use the PAW method for pseudopotentials and the PBE method to ap
 
 
 ##
-Congratulations, you have learned how to run VASP. Now you can learn how to use USPEX in [Tutorial 9](https://github.com/bmd-lab/tutorials/wiki/Tutorial-9)
+Congratulations, you have learned how to run VASP. Now you can learn how to use VASP on the POWER cluster in [Tutorial 9](https://github.com/bmd-lab/tutorials/wiki/Tutorial-9)
