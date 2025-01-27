@@ -43,7 +43,39 @@ The second section of the code will output the information to a file called resu
 
 ## Automatically Making VASP Files
 
+Assuming you used the previous code to retrieve some mp-ids for the materials project. The next script will read a list of those ids, pull the information from the materials project and set up a VASP input set that is ready to run!
 
+```
+
+from mp_api.client import MPRester
+from pymatgen.io.vasp.inputs import Poscar
+from pymatgen.io.vasp.sets import MPRelaxSet
+import os
+
+API_KEY = '<YOUR API KEY>'
+
+with open('stable_oxides_plus_sites.txt') as f:
+        lines = f.read().splitlines()
+
+newlines=[line.split() for line in lines]
+
+newlines.sort(key=lambda x: int(x[1]))
+print(newlines[0][0])
+
+for newline in newlines:
+        with MPRester(API_KEY) as mpr:
+                struct = mpr.get_structure_by_material_id(newline[0])
+                poscar = Poscar(structure=struct,comment=newline[0])
+                print(poscar)
+                try:
+                        os.makedirs(newline[0])
+                except:
+                        pass
+                relax_set = MPRelaxSet(structure=struct)
+                relax_set.write_input(output_dir="./"+str(newline[0]))
+
+
+```
 
 
 
