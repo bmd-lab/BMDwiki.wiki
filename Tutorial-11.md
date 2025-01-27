@@ -114,14 +114,43 @@ print(my_car.start())     # Output: The Toyota Corolla is now starting!
 
 ## Imports
 
-In Python, "imports" allow you to use code written by others (or yourself in other files) in your current script. For example, pymatgen is a library with pre-written code for materials science applications. To use it, we "import" its modules or specific classes and functions.
+In Python, "imports" allow you to use code written by others (or yourself in other files) in your current script, these are known as "modules".
 
-Example:
+A **module** in Python is a file that contains Python code (functions, classes, and variables). Modules help organize code into smaller, reusable, and more manageable pieces. Instead of writing everything in one script, you can break your code into multiple modules and import them as needed. this is known as "modular programing".
+
+### Why Use Modules?
+
+- **Reusability**: Write once, use anywhere by importing the module.
+- **Organization**: Keep your codebase clean and easier to navigate by dividing it into logical sections.
+- **Collaboration**: Multiple people can work on different modules without interfering with each other.
+
+
+### Types of Modules
+
+1. **Built-in Modules**: Python comes with several built-in modules that provide basic functionality. Examples include `math`, `os`, and `datetime`.
+
+2. **External Modules**: These are modules created by others and can be installed via a package manager like `pip`. Examples include `numpy`, `matplotlib`, and `pymatgen`.
+
+3. **User-Defined Modules**: These are modules you create yourself by saving Python code in a `.py` file.
+
+
+### Example: Using a Built-in Module
+
+Here’s how you can use Python’s built-in `math` module:
+
 ```python
-from pymatgen.core import Structure
+import math
+
+# Using functions from the math module
+number = 16
+square_root = math.sqrt(number)  # Calculates the square root of 16
+print(f"The square root of {number} is: {square_root}")
+
+pi_value = math.pi  # Access the constant value of pi
+print(f"The value of pi is: {pi_value}")
 ```
 
-A good idea is to separate your code and have each function written in a different file, with the main program incorporating everything together. this is know as "modular programing". To import your own functions, you should use the following format:
+To import your own functions, you should use the following format:
 
 ```python
 form path/to/file import function
