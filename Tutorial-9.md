@@ -37,13 +37,13 @@ the following is a job script for running VASP on the POWER cluster:
 #!/bin/bash
 #
 # filename: slurm_script
-#SBATCH --partition=power-leeburton
-#SBATCH --account=power-leeburton-users
+#SBATCH --partition=power-leeburton      # Set name of queue partition
+#SBATCH --account=power-leeburton-users  # Set name of user account
 #SBATCH --job-name=vasprun               # Set name of submitted job
-#SBATCH --time=72:00:00
-#SBATCH --nodes=1
-#SBATCH --ntasks=48
-#SBATCH --mem=240GB
+#SBATCH --time=72:00:00                  # Set maximum allowed time to run (format HH:MM:SS)
+#SBATCH --nodes=1                        # Set number of nodes
+#SBATCH --ntasks=48                      # Set name of tasks
+#SBATCH --mem=240GB                      # Set maximum allowed memory
 
 #job
 module load intel/rocky8-oneAPI-2023
