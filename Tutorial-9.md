@@ -37,13 +37,10 @@ the following is a job script for running VASP on the POWER cluster:
 #!/bin/bash
 #
 # filename: slurm_script
-#SBATCH -p power-leeburton
+#SBATCH --partition=power-leeburton
 #SBATCH --account=power-leeburton-users
-
-# Set name of submitted job
-#SBATCH -J vasprun 
+#SBATCH --job-name=vasprun               # Set name of submitted job
 #SBATCH --time=72:00:00
-
 #SBATCH --nodes=1
 #SBATCH --ntasks=48
 #SBATCH --mem=240GB
@@ -55,7 +52,55 @@ module load vasp/rocky8-intel-6.4.1
 mpirun -n $SLURM_NTASKS vasp_std > output
 ```
 
-save this text as a file called `<something>.script` and submit it with `sbatch <something>.script`
+save this text as a file called `<something>.script` and submit it with `sbatch <something>.script`. Here is an explanation of what you're seeing:
+
+    #!/bin/bash
+    This specifies the shell interpreter used for the script. In this case, it’s Bash.
+
+    --partition. Every group of the university has their own partition so this is the setting for ours.
+
+    --account specifies the account to charge for resource usage if multiple accounts are available. In theory we can have multiple but for now we share a group account.
+
+    ---job-name assigns a human-readable name to the job, making it easier to identify in the job queue. It can be useful if you want to keep an eye on multiple projects.
+
+    --time
+    Sets the maximum runtime for the job. If the job exceeds this limit, it will be terminated.
+
+    --nodes
+    Specifies the number of nodes (computers) to allocate for the job.
+
+    --ntasks
+    The number of tasks (or processes) that the job will run. Useful for parallel jobs.
+
+    --mem
+    Memory allocation per node. You can specify values like 8G (gigabytes) or 1024M (megabytes).
+
+There are additional options that are commonly used but we don't set here. For example:
+
+    --output
+    Specifies the file where the job’s standard output (stdout) will be written.
+
+    --error
+    Specifies the file where the job’s standard error (stderr) output will be written. 
+
+    --cpus-per-task
+    Specifies the number of CPU cores allocated to each task. This is important for multi-threaded applications.
+
+    --mail-type
+    Configures when email notifications are sent. Common values are:
+        BEGIN: When the job starts.
+        END: When the job completes.
+        FAIL: If the job fails.
+        ALL: All of the above.
+
+    --mail-user
+    Specifies the email address to receive job notifications.
+
+    --dependency
+    Delays the job until the specified job ID has finished. For example:
+        afterok:12345: Start after job 12345 successfully completes.
+        afterany:12345: Start after job 12345 completes (success or fail).
+
 
 ##
 
