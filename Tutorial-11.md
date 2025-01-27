@@ -161,3 +161,7 @@ Note: if the files are both in the same directory, no path is needed and the for
 ```python
 from filename import function
 ```
+
+##
+
+Congratulations, you now know the basic of python programming. Now you can move on to [Tutorial 12](https://github.com/bmd-lab/tutorials/wiki/Tutorial-12)!
