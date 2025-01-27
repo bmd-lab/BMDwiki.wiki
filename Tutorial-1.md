@@ -31,7 +31,7 @@ The best way to learn is by practicing with a terminal that uses the language of
 
 ## Mac and Linux devices
 
-Apple (Mac) and Linux devices already have a terminal running bash as part of the operating system.
+Apple (Mac) and Linux devices already have a terminal running bash as part of the operating system, so you are already free to move to the next tutorial.
 ##
 
 Congratulations, you should now have a terminal running Bash on your machine! Now you can move on to [Tutorial 2](https://github.com/bmd-lab/tutorials/wiki/Tutorial-2)
