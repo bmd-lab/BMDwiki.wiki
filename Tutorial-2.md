@@ -75,7 +75,7 @@ cp or “copy” is a command that can be used to copy files or folders from one
 
 ```bash
 $ cp filename targetdirectory
-```bash
+```
 
 To copy a directory from one location to another, use 
 
