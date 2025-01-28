@@ -14,8 +14,10 @@ Commands are executed by typing them out and hitting enter. If you use the Ubunt
 
 pwd as an acronym of “present working directory”. Executing this command will return the directory in which you are currently located.
 
-``$ pwd``  
-``/User/home/``
+```bash
+$ pwd  
+/User/home/
+```
 
 ### ls
 
