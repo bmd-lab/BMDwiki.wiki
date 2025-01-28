@@ -36,6 +36,7 @@ mkdir or “make directory” is a command used to create a folder of your choic
 $ mkdir EXAMPLE  
 $ ls
 EXAMPLE/
+```
 
 ### cd
 
