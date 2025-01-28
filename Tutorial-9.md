@@ -58,7 +58,7 @@ You should substitute "filename.py" with the name of your python file.
 
 The output of this jobs will be found in "output_file.out" (of course this could also be changed for your liking).
 
-## Running VASP on POWER
+## Running VASP on POWER with SLURM
 ### CPU
 the following is a job script for running VASP on the POWER cluster with CPUs:
 
