@@ -30,9 +30,9 @@ $ tmux ls
 
 You can see more methods of using tmux at the [link](https://tmuxcheatsheet.com/) 
 
-## Running Python on POWER (with SLURM)
+## The Queue System on the POWER Cluster (SLURM)
 
-If we want to submit long or resource intensive jobs use a SLURM queue to efficiently manage and schedule high-performance computing (HPC) resources for those workloads. SLURM ensures optimal resource utilization by allocating compute nodes based on job requirements, enabling fair and efficient sharing of resources across multiple users and projects. To submit to the queue you need a job file.
+If we want to submit long or resource intensive jobs, we use a SLURM queue to efficiently manage and schedule high-performance computing (HPC) resources for those workloads. SLURM ensures optimal resource utilization by allocating compute nodes based on job requirements, enabling fair and efficient sharing of resources across multiple users and projects. To submit to the queue you need a job file.
 
 the following is a job script for running python on the POWER cluster:
 
