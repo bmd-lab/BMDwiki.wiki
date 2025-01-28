@@ -10,7 +10,7 @@ To execute the file make sure you are in the same directory as the shell script 
 
 Iterating a task in bash can be done with a for loop. Bash commands between the do and done use something called a variable (in this case, "i"). Here, the variable i loops through the specified range from 1 to 10. The command ``echo`` simply prints the output to the screen so you can see the result.
 
-```
+```bash
 for i in {1..10}  
 do echo $i  
 done
@@ -18,7 +18,7 @@ done
 
 In the above example the step size or 'increment' is assumed to be 1, but it's possible to specify a different value. In the following example the step size is defined as '2':
 
-```
+```bash
 for i in {1..10..2}  
 do echo $i  
 done
@@ -26,7 +26,9 @@ done
 
 A loop can be run directly from the command line using ; to indicate separate lines. So the first example can be accomplished by typing
 
-``$ for i in {1..10}; do echo $i; done ``
+```bash
+$ for i in {1..10}; do echo $i; done 
+```
 
 However, working in this way quickly becomes confusing. What's more, you risk losing your progress because you don't have the code in saved files. For these reasons I still recommend using vim and creating .sh files. 
 
@@ -34,7 +36,7 @@ However, working in this way quickly becomes confusing. What's more, you risk lo
 
 Simple logic can be implemented in bash with the if statement. If the condition is wrong, the commands between else and fi are executed. In this case bash is checking if "foo" is the same as "foo", which it is.
 
-```
+```bash
 if [ "foo" = "foo" ]
 then
 echo "expressions are the same"
@@ -43,7 +45,7 @@ fi
 
 It's also possible to program a response if the condition is not true using "else":
 
-```
+```bash
 if [ "foo1" = "foo2" ]
 then
 echo "expressions are the same"
@@ -59,61 +61,61 @@ When we compare numbers there are many more operators we can use. See if you can
 
 "-eq" is equal to
 
-```
+```bash
 if [ 2 -eq 2 ]
 ```
 
 "-ne" is not equal to
 
-```
+```bash
 if [ 2 -ne 2 ]
 ```
 
 "-gt" is greater than
 
-```
+```bash
 if [ 2 -gt -2 ]
 ```
 
 "-ge" is greater than or equal to
 
-```
+```bash
 if [ 2 -ge 2 ]
 ```
 
 "-lt" is less than
 
-```
+```bash
 if [ 2 -lt -2 ]
 ```
 
 "-le" is less than or equal to
 
-```
+```bash
 if [ -2 -le 2 ]
 ```
 
 "<" is less than (within double parentheses)
 
-```
+```bash
 ((-2 < 2))
 ```
 
 "<=" is less than or equal to (within double parentheses)
 
-```
+```bash
 ((-2 <= 2))
 ```
 
 ">" is greater than (within double parentheses)
 
-```
+```bash
 ((-2 > 2))
 ```
 
 ">=" is greater than or equal to (within double parentheses)
 
-```
+```bash
 ((2 >= -2))
 ```
 
@@ -121,7 +123,7 @@ if [ -2 -le 2 ]
 
 For loops and if conditions can be combined to great effect. Here is an example of a for loop and if condition used together:
 
-```
+```bash
 for i in {-5..5}
 do if [ $i -lt 0 ]
 then 
@@ -139,7 +141,7 @@ An important aspect of good coding practice is commenting to explain what lines 
 Commenting in bash is done with the character #. Anything written after this symbol will be ignored by the computer, allowing you to write anything you like. This only works within  a line however, each new line will need another # if you want to keep commenting. Using the previous example we can comment in the following way. 
 
 
-```
+```bash
 for i in {-5..5}                # for a number between -5 and 5
 do if [ $i -lt 0 ]              # if that number is less than 0
 then 
