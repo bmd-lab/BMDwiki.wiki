@@ -1,6 +1,6 @@
 # Working on the TAU Supercomputer
 
-## Running long scripts on the POWER cluster
+## Running long scripts on the POWER cluster (with TMUX)
 
 Usually it is the case that you need to maintain the connection to the cluster to keep a script running. As you begin to run more advanced codes, you may find that the time they take an inconvenient amount of time to complete. This can become especially frustrating if a random drop in the VPN or wifi causes the code to halt and then has to be started again. 
 
@@ -8,9 +8,9 @@ Luckily it is possible to set codes running on the cluster in the background, so
 
 To start a new screen session type "tmux" and press enter. This will start a new screen session with a blank shell. To close your session type Ctrl+b then x, you will be prompted to kill the window (y/n) so type y to close. To name a new session type 
 
-``
+```bash
 tmux new -s myname
-``
+```
 
 To create a new window in the current session, press Ctrl+B and then c. To hop between windows press Ctrl_B and then one of the following keys: n for the next window, p for the previous window, [0-9] to window numbered 0 to 9. 
 
@@ -18,14 +18,15 @@ If you press Ctrl+B and then d, you will detach from the session and it any comm
 
 To return to your detached session you can type the following:
 
-`` 
+```bash
 tmux a -t myname
-``
+```
 
 You can have multiple screens running in a session. To list them type:
 
- ``$ tmux ls``
-
+```bash 
+$ tmux ls
+```
 
 You can see more methods of using tmux at the [link](https://tmuxcheatsheet.com/) 
 
