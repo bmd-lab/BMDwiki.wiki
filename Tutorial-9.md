@@ -36,7 +36,7 @@ If we want to submit long or resource intensive jobs, we use a SLURM queue to ef
 
 the following is a job script for running python on the POWER cluster:
 
-```
+```bash
 #!/bin/bash
 #
 # filename: slurm_script
@@ -107,7 +107,7 @@ There are additional options that are commonly used but we don't set here. For e
 ### CPU
 the following is a job script for running VASP on the POWER cluster with CPUs:
 
-```
+```bash
 #!/bin/bash
 #
 # filename: slurm_script
