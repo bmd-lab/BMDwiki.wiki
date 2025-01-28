@@ -10,7 +10,9 @@ As you become more proficient with Linux you may want to do more specialised tas
 
 The first thing you should know is that each command has it's own manual page. To access this information you should type man (short for manual) followed by the command you want to know more about. Try using man with ls as an example:
 
-``$ man ls``
+```bash
+$ man ls
+```bash
 
 you will see a brief description of the command and then all of the options you can use with it and what they do. These options are usually accessed with a minus symbol.
 
@@ -28,7 +30,9 @@ Continuing with ls as an example, these are some useful options that can be acti
 
 It is possible to use these options all together by typing:
 
-``$ ls -ltr``
+```bash
+$ ls -ltr
+```
 
 ## Symbols
 
@@ -64,17 +68,23 @@ When you execute a command it defaults to printing the result to the shell, whic
 
 The greater-than symbol is called "redirect" when used with bash. It is used to store an output to a file rather than simply printed to the screen. For example, the following command will save the output of ``ls``  to a new file called list.txt"
 
-``$ ls > list.txt``
+```bash
+$ ls > list.txt
+```
 
 Be careful however, if you redirect to an existing file it will be overwritten. A safer and more commonly used method is using 2 > symbols to create an 'append' command. What this means is that the output will be added to the end of a file if it already exists, rather than deleting what was already there. Append is used in the following way:
 
-``$ ls >> list.txt``
+```bash
+$ ls >> list.txt
+```
 
 ### | 
 
 The | symbol in bash is called "pipe". It is used to pass the output of one command to another command. For example, the following will use ``ls`` to list all files in the directory, then wc to count the number of outputs. In effect telling you how many files or folders there are:
 
-``$ ls | wc -l``
+```bash
+$ ls | wc -l
+```
 
 ##
 
