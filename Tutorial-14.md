@@ -11,7 +11,7 @@ To make any request to the Materials Project API, you must use your own API key.
 
 Here is a simple code to pull information from the Materials Project database:
 
-```
+```python
 from mp_api.client import MPRester
 
 API_KEY = '<YOUR API KEY>'
@@ -45,7 +45,7 @@ The second section of the code will output the information to a file called resu
 
 Assuming you used the previous code to retrieve some mp-ids for the materials project. The next script will read a list of those ids, pull the information from the materials project and set up a VASP input set that is ready to run!
 
-```
+```python
 from mp_api.client import MPRester
 from pymatgen.io.vasp.inputs import Poscar
 from pymatgen.io.vasp.sets import MPRelaxSet
