@@ -52,13 +52,9 @@ the following is a job script for running python on the POWER cluster:
 python filename.py > output_file.out
 ```
 
-It is running on our CPU at the cluster, with the name "pythonjob" (you can change that to whatever you'd like), the job would stop after 24 hours or one day, and it would run on one node with one CPU with 120GB of memory.
+You should substitute "filename.py" with the name of your python file. Save this text as a file called `job.script` and submit it with `sbatch job.script`. The output of this jobs will be found in "output_file.out" (of course this could also be changed for your liking). 
 
-You should substitute "filename.py" with the name of your python file.
-
-The output of this jobs will be found in "output_file.out" (of course this could also be changed for your liking).
-
-save this text as a file called `<something>.script` and submit it with `sbatch <something>.script`. Here is an explanation of what you're seeing:
+Here is an explanation of what you're seeing in the job.script:
 
     #!/bin/bash
     This specifies the shell interpreter used for the script. In this case, it’s Bash.
