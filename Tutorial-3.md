@@ -7,27 +7,37 @@ Now that you can navigate around your computer, you may want to see what is writ
 ### Cat
 Cat is short for “concatenate” and is used to print the contents of a file to the screen 
 
-``$ cat filename``
+```bash
+$ cat filename
+```
 
 ### Head
 Head is like cat but only shows the first 10 lines of a file. If you would like to show more lines, for example 15, you can use the option -n followed by your desired number like this: 
 
-``$ head -n 15 filename``
+```bash
+$ head -n 15 filename
+```
 
 ### Tail
 Tail is like head but for the final few lines of a file. Again, it shows 10 lines by default but can be changed the same way as head:
 
-``$ tail -n 15 filename``
+```bash
+$ tail -n 15 filename
+```
 
 If a file is in the process of being written you can follow the process with the -f option:
 
-``$ tail -f filename``
+```bash
+$ tail -f filename
+```
 
 ### Grep
 
 Grep or “global regular expression print” is a command that searches files for strings. To search a string, execute 
 
-``$ grep searchstring filename`` 
+```bash
+$ grep searchstring filename
+``` 
 
 This command will return filename: line with searchstring. To search for a string with more than one word, just add quotes around the string: “I am looking for this search string”  
 
@@ -35,11 +45,15 @@ This command will return filename: line with searchstring. To search for a strin
 
 wc stands for word count. As the name implies, it is mainly used for analysing files.
 
-``$ wc filename`` 
+```bash
+$ wc filename
+```
 
 By default it returns a four-column output. The first column shows the number of lines in the file, the second column shows the number of words, the third column shows the number of characters and fourth column is the file name. Using the -l option directs wc to count just the lines.
 
-``$ wc -l filename`` 
+```bash
+$ wc -l filename
+``` 
 
 ## Editing files
 
@@ -49,7 +63,9 @@ Vim is the improved version of Vi or “visual improved”- a Unix text editor.
 
 Vim is a command like cd, but when you use it to target a file you open it in a text editor in which you can see the content of the file. Again it is free and distributed with linux so you will find it almost everywhere.
 
-``$ vim filename``
+```bash
+$ vim filename
+```
 
 If the file already exists, vim will open it. If no file with the name currently exists, vim will create one and open it as a blank document.
 
@@ -69,7 +85,9 @@ Once you're more comfortable with vim you can start using command mode to do pow
 
 Files can also be edited automatically from the command line, that is to say without opening a text editor like vim does, using the sed command. Sed is short for "stream editor" and can be used to replace text in files in the following way.
 
-``$ sed 's/oldstring/newstring/' filename > newfilename``
+```bash
+$ sed 's/oldstring/newstring/' filename > newfilename
+```
 
 Here "oldstring" is the text that exists in the file that you want to be replaced and "newstring" is the text that will overwrite "oldstring".
 
