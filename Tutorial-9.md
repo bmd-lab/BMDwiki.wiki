@@ -58,29 +58,6 @@ You should substitute "filename.py" with the name of your python file.
 
 The output of this jobs will be found in "output_file.out" (of course this could also be changed for your liking).
 
-## Running VASP on POWER with SLURM
-### CPU
-the following is a job script for running VASP on the POWER cluster with CPUs:
-
-```
-#!/bin/bash
-#
-# filename: slurm_script
-#SBATCH --partition=power-leeburton      # Set name of queue partition
-#SBATCH --account=power-leeburton-users  # Set name of user account
-#SBATCH --job-name=vasprun               # Set name of submitted job
-#SBATCH --time=72:00:00                  # Set maximum allowed time to run (format HH:MM:SS)
-#SBATCH --nodes=1                        # Set number of nodes
-#SBATCH --ntasks=48                      # Set name of tasks
-#SBATCH --mem=240GB                      # Set maximum allowed memory
-
-#job
-module load intel/rocky8-oneAPI-2023
-module load vasp/rocky8-intel-6.4.1
-
-mpirun -n $SLURM_NTASKS vasp_std > output
-```
-
 save this text as a file called `<something>.script` and submit it with `sbatch <something>.script`. Here is an explanation of what you're seeing:
 
     #!/bin/bash
@@ -129,6 +106,29 @@ There are additional options that are commonly used but we don't set here. For e
     Delays the job until the specified job ID has finished. For example:
         afterok:12345: Start after job 12345 successfully completes.
         afterany:12345: Start after job 12345 completes (success or fail).
+
+## Running VASP on POWER with SLURM
+### CPU
+the following is a job script for running VASP on the POWER cluster with CPUs:
+
+```
+#!/bin/bash
+#
+# filename: slurm_script
+#SBATCH --partition=power-leeburton      # Set name of queue partition
+#SBATCH --account=power-leeburton-users  # Set name of user account
+#SBATCH --job-name=vasprun               # Set name of submitted job
+#SBATCH --time=72:00:00                  # Set maximum allowed time to run (format HH:MM:SS)
+#SBATCH --nodes=1                        # Set number of nodes
+#SBATCH --ntasks=48                      # Set name of tasks
+#SBATCH --mem=240GB                      # Set maximum allowed memory
+
+#job
+module load intel/rocky8-oneAPI-2023
+module load vasp/rocky8-intel-6.4.1
+
+mpirun -n $SLURM_NTASKS vasp_std > output
+```
 
 ### GPU
 In our machine, there are 4 GPUs, meaning that if we want each job to use a full GPU, we can only run 4 jobs in parallel—one job per GPU. However, there’s another way to submit job scripts using more than 4 jobs in parallel, and that’s by splitting the GPUs into MIGs (Multi-Instance GPUs).
