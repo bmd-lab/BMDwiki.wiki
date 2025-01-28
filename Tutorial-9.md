@@ -54,7 +54,9 @@ python filename.py > output_file.out
 
 It is running on our CPU at the cluster, with the name "pythonjob" (you can change that to whatever you'd like), the job would stop after 24 hours or one day, and it would run on one node with one CPU with 120GB of memory.
 
-the output of this jobs will be found in "output_file.out".
+You should substitute "filename.py" with the name of your python file.
+
+The output of this jobs will be found in "output_file.out" (of course this could also be changed for your liking).
 
 ## Running VASP on POWER
 
