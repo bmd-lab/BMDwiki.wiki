@@ -8,7 +8,9 @@ Once you have installed and connected to the VPN successfully you can return to 
 
 The command "ssh" is used to connect to another computer, it is shorthand for "secure shell". You can connect to the cluster using the following 
 
-### "ssh (tau-username)@powerslurm-login.tau.ac.il"
+```bash
+ssh (tau-username)@powerslurm-login.tau.ac.il
+```
 
 you will be prompted to input your password. It will be the same as your TAU email and other university services.
 
@@ -16,7 +18,13 @@ you will be prompted to input your password. It will be the same as your TAU ema
 
 Whenever we connect to a TAU computer we must connect to the VPN first. But, after that it is possible to link our accounts so that we don't need to input a password every time we want to connect.
 
-To set up this link do as follows. On your own computer type "ssh-keygen -t rsa". It will ask you for a filename for the key, but you can just press enter to keep the default. You will then be prompted to add a passphrase. In most cases this is not necessary so just hit enter again.
+To set up this link do as follows. On your own computer type 
+
+```bash
+ssh-keygen -t rsa
+```
+
+ It will ask you for a filename for the key, but you can just press enter to keep the default. You will then be prompted to add a passphrase. In most cases this is not necessary so just hit enter again.
 
 Next you should push your key to the server with the command "ssh-copy-id user@somedomain"
 
