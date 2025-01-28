@@ -6,11 +6,15 @@ This tutorial covers a few things related to sending and receiving files with Li
 
 ## upload from your computer
 
-``$ scp file.txt username@to_host:/remote/directory/``
+```bash
+$ scp file.txt username@to_host:/remote/directory/
+```
 
 ## download to your computer
 
-``$ scp username@from_host:file.txt /local/directory/``
+```bash
+$ scp username@from_host:file.txt /local/directory/
+```
 
 # File compression
 
@@ -22,11 +26,15 @@ Gzip is one of the most popular forms of compression that allow you to reduce th
 
 The general syntax for the gzip command is as follows:
 
-``$ gzip filename``
+```bash
+$ gzip filename
+```
 
 Gzip compresses only single files and creates a compressed file for each given file. By convention, the name of a file compressed with Gzip should end with either .gz or .z. If you want to keep the original file, use the -k option:
 
-``$ gzip -k filename``
+```bash
+$ gzip -k filename
+```
 
 ## Tar
 
@@ -34,7 +42,9 @@ In Linux “tar” stands for tape archive, which is what was used in the old da
 
 The below example will create a tar archive file EXAMPLE.tar for a directory EXAMPLE in the current working directory.
 
-``$ tar -cvf EXAMPLE.tar EXAMPLE/``
+```bash
+$ tar -cvf EXAMPLE.tar EXAMPLE/
+```
 
 notice how you can specify the name of the tar file - it doesn't have to have the same name as the original directory.
 
@@ -51,11 +61,17 @@ Tar can create a .tar archive and then also compress it with gzip in a single co
 
 To do this just requires adding the 'z' option to the earlier tar command. Unlike gzip which only works on files, creating a tar ball can be done with a file, a directory or multiple directories: 
 
-``$ tar -zcvf file.tar.gz /path/to/file``
+```bash
+$ tar -zcvf file.tar.gz /path/to/file
+```
 
-``$ tar -zcvf file.tar.gz /path/to/dir/``
+```bash
+$ tar -zcvf file.tar.gz /path/to/dir/
+```
 
-``$ tar -zcvf file.tar.gz dir1 dir2 dir3``
+```bash
+$ tar -zcvf file.tar.gz dir1 dir2 dir3
+```
 
 # File decompression
 
@@ -65,7 +81,9 @@ So far we've covered how to compress files, but what if you want to uncompress t
 
 to decompress or extract a gz file, use the following command:
 
-``$ gunzip  filename``
+```bash
+$ gunzip  filename
+```
 
 Vim (the file editing software mentioned in [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3)) is capable of working with .gz files, without you needing to unzip them first.
 
@@ -73,7 +91,9 @@ Vim (the file editing software mentioned in [Tutorial 3](https://github.com/bmd-
 
 to decompress a tar or tarball file we use the same command as used for the compression but with an additional option flag:
 
-``$ tar -xcvf file.tar.gz filename``
+```bash
+$ tar -xcvf file.tar.gz filename
+```
 
 this time the -x option is used, which tells the tar command to extract.
 
