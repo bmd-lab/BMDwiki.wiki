@@ -34,20 +34,17 @@ You can see more methods of using tmux at the [link](https://tmuxcheatsheet.com/
 
 the following is a job script for running python on the POWER cluster:
 
-```bash
+```
 #!/bin/bash
 #
 # filename: slurm_script
-#SBATCH -p power-leeburton
-#SBATCH --account=power-leeburton-users
-
-# Set name of submitted job
-#SBATCH -J pythonjob 
-#SBATCH --time=24:00:00 
-
-#SBATCH --nodes=1 ## how 
-#SBATCH --ntasks=1
-#SBATCH --mem=120GB
+#SBATCH --partition=power-leeburton      # Set name of queue partition
+#SBATCH --account=power-leeburton-users  # Set name of user account
+#SBATCH --job-name=vasprun               # Set name of submitted job 
+#SBATCH --time=24:00:00                  # Set maximum allowed time to run (format HH:MM:SS)
+#SBATCH --nodes=1                        # Set number of nodes
+#SBATCH --ntasks=1                       # Set name of tasks
+#SBATCH --mem=120GB                      # Set maximum allowed memory
 
 #job
 python filename.py > output_file.out
@@ -185,3 +182,4 @@ In essence, you need to change the line from being commented out (with ##) to be
 ##
 
 Congratulations, you have learned how to use work with the POWER cluster. Now you can move on to [Tutorial 10](https://github.com/bmd-lab/tutorials/wiki/Tutorial-10)!
+
