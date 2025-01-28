@@ -12,7 +12,7 @@ The first thing you should know is that each command has it's own manual page. T
 
 ```bash
 $ man ls
-```bash
+```
 
 you will see a brief description of the command and then all of the options you can use with it and what they do. These options are usually accessed with a minus symbol.
 
