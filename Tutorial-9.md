@@ -60,8 +60,8 @@ You should substitute "filename.py" with the name of your python file.
 The output of this jobs will be found in "output_file.out" (of course this could also be changed for your liking).
 
 ## Running VASP on POWER
-
-the following is a job script for running VASP on the POWER cluster:
+### CPU
+the following is a job script for running VASP on the POWER cluster with CPU:
 
 ```
 #!/bin/bash
@@ -131,6 +131,56 @@ There are additional options that are commonly used but we don't set here. For e
         afterok:12345: Start after job 12345 successfully completes.
         afterany:12345: Start after job 12345 completes (success or fail).
 
+### GPU
+In our machine, there are 4 GPUs, meaning that if we want each job to use a full GPU, we can only run 4 jobs in parallel—one job per GPU. However, there’s another way to submit job scripts using more than 4 jobs in parallel, and that’s by splitting the GPUs into MIGs (Multi-Instance GPUs).
+
+When you split a GPU into MIGs, you effectively create smaller, virtual GPUs within each physical GPU. This allows you to run multiple smaller jobs on a single GPU. Each MIG partition behaves like an independent GPU with its own memory and compute resources, enabling you to run more jobs in parallel. 
+
+This way, even though there are only 4 physical GPUs, by using MIGs, you can run many more jobs concurrently—up to the number of MIG instances available on each GPU. It’s important to note that the performance of each job might be slightly lower compared to using a full GPU, but this trade-off allows for more efficient resource utilization when running many parallel jobs.
+
+Before we can split a GPU, it must first be configured for splitting by the HPC team. We can split between 1 and 4 GPUs, but currently, only 2 GPUs are configured for this purpose. Each of these two GPUs is divided into 7 MIGs, and because of this, each MIG is allocated 10 GB of memory. This memory allocation for 7 MIGs per GPU is fixed (by the [NVIDIA manual](https://docs.nvidia.com/datacenter/tesla/pdf/NVIDIA_MIG_User_Guide.pdf)). If you wish to change this allocation or the number of MIG's per GPU, it would require assistance from the HPC team.
+
+The following is a job script for running VASP on the POWER cluster using GPU:
+```bash
+#!/bin/bash
+#
+# filename: slurm_script
+#SBATCH --partition=power-leeburton-gpu      # Set name of queue partition
+#SBATCH --account=power-leeburton-users      # Set name of user account
+#SBATCH --job-name=vasprun                   # Set name of submitted job
+#SBATCH --time=04:00:00                      # Set maximum allowed time to run (format HH:MM:SS)
+#SBATCH --ntasks=1                           # Set number of tasks
+##SBATCH --gres=gpu:1                        # Set this flag if you want to use full GPU with allocation (1 GPU)
+##SBATCH --gres=gpu:1g.10gb:1                # Set this flag if you want to use split GPU into MIG with allocation (1 GPU with 10 GB memory)
+#SBATCH --cpus-per-task=2                    # Set number of CPUs per task
+#SBATCH --mem=16GB                           # Set memory allocation for the job
+
+# Job setup
+module load vasp/vasp.6.4.1-hpc_sdk          
+echo $CUDA_VISIBLE_DEVICES                   
+
+export PATH=/powerapps/share/rocky9/openmpi-5.0.6/bin:$PATH
+export LD_LIBRARY_PATH=/powerapps/share/rocky9/openmpi-5.0.6/lib:$LD_LIBRARY_PATH
+
+export NCCL_P2P_LEVEL=PXB
+export OMP_NUM_THREADS=1
+export OMP_STACKSIZE=512m
+export OMP_PLACES=cores
+export OMP_PROC_BIND=close
+
+mpirun -n $SLURM_NTASKS vasp_std > output
+```
+It’s important to understand that before using this script, you need to decide whether you want to work with a split GPU or a full GPU. Once you’ve made your decision, simply enable the correct flag for the cluster. For example, if you want to use a split GPU, change the following line:
+
+```bash
+##SBATCH --gres=gpu:1g.10gb:1
+```
+to:
+
+```bash
+#SBATCH --gres=gpu:1g.10gb:1
+```
+In essence, you need to change the line from being commented out (with ##) to being active by uncommenting it (with one #).
 
 ##
 
