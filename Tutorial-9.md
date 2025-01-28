@@ -29,6 +29,33 @@ You can have multiple screens running in a session. To list them type:
 
 You can see more methods of using tmux at the [link](https://tmuxcheatsheet.com/) 
 
+## Running Python on POWER
+
+the following is a job script for running python on the POWER cluster:
+
+```bash
+#!/bin/bash
+#
+# filename: slurm_script
+#SBATCH -p power-leeburton
+#SBATCH --account=power-leeburton-users
+
+# Set name of submitted job
+#SBATCH -J pythonjob 
+#SBATCH --time=24:00:00 
+
+#SBATCH --nodes=1 ## how 
+#SBATCH --ntasks=1
+#SBATCH --mem=120GB
+
+#job
+python filename.py > output_file.out
+```
+
+It is running on our CPU at the cluster, with the name "pythonjob" (you can change that to whatever you'd like), the job would stop after 24 hours or one day, and it would run on one node with one CPU with 120GB of memory.
+
+the output of this jobs will be found in "output_file.out".
+
 ## Running VASP on POWER
 
 the following is a job script for running VASP on the POWER cluster:
