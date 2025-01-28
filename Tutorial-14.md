@@ -26,7 +26,7 @@ with MPRester(API_KEY) as mpr:
 
 with open('result.txt', 'w') as f:
         for doc in docs:
-                f.write("%s %s\n" % (doc.material_id, doc.nsites))
+                f.write("%s\n" % (doc.material_id))
 
 ```
 
