@@ -61,9 +61,9 @@ Here is an explanation of what you're seeing in the job.script:
 
     --partition. Every group of the university has their own partition so this is the setting for ours.
 
-    --account specifies the account to charge for resource usage if multiple accounts are available. In theory we can have multiple but for now we share a group account.
+    --account specifies the account you are using if multiple accounts are available. For now we share a group account.
 
-    ---job-name assigns a human-readable name to the job, making it easier to identify in the job queue. It can be useful if you want to keep an eye on multiple projects.
+    ---job-name assigns a human-readable name to the job, making it easier to identify in the job queue. 
 
     --time
     Sets the maximum runtime for the job. If the job exceeds this limit, it will be terminated.
