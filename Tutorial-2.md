@@ -23,43 +23,64 @@ $ pwd
 
 ls stands for “list”. Executing this command will return the full list of files and folders in the current directory. Folders are indicated with the "/" ending. 
 
-``$ ls``  
-``FolderA/ FolderB/ FolderC/ DocumentA``
+```bash
+$ ls  
+FolderA/ FolderB/ FolderC/ DocumentA
+```
 
 ### mkdir
 
 mkdir or “make directory” is a command used to create a folder of your choice. For example, to create the directory “EXAMPLE” in your current working directory, execute the command mkdir EXAMPLE.
 
-``$ mkdir EXAMPLE``  
-``$ ls``  
-``EXAMPLE/``
+```bash
+$ mkdir EXAMPLE  
+$ ls
+EXAMPLE/
 
 ### cd
 
 cd stands for “change directory”. We can execute cd command by typing cd NEW_DIRECTORY. “NEW_DIRECTORY” can be a full directory path or just the path relative to your current location. For example, simply replacing “NEW_DIRECTORY” with the name of the folder under your current path can change your current directory to the target folder. Changing to “../” makes directory go up to the higher directory; “-” goes to the previous directory; “~” goes to the default home directory and “/”  goes to the root directory. Let's cd to the EXAMPLE directory we just made with mkdir and then back again:
 
-``$ pwd``  
-``/User/home/``  
-``$ cd /User/home/EXAMPLE``  
-``$ pwd``  
-``/User/home/EXAMPLE``  
-``$ cd ../``  
-``$ pwd``  
-``/User/home/``   
+```bash
+$ pwd  
+/User/home/  
+$ cd /User/home/EXAMPLE  
+$ pwd
+/User/home/EXAMPLE  
+$ cd ../ 
+$ pwd
+/User/home/   
+```
 
 ### rm 
 
-rm or “remove” is a command that can be used to both remove files and directories. For example, to remove a file in your current working directory, execute ``rm filename``. To remove a directory and all files within said directory, use ``rm -r directoryname`` to recursively remove every file inside and the directory itself.
+rm or “remove” is a command that can be used to both remove files and directories. For example, to remove a file in your current working directory, execute 
+
+```bash
+rm filename 
+```
+
+To remove a directory and all files within said directory, use 
+
+```bash
+rm -r directoryname
+``` 
+
+to recursively remove every file inside and the directory itself.
 
 ### cp 
 
 cp or “copy” is a command that can be used to copy files or folders from one location to another. For example, to copy a single file from your current working directory to the target directory, execute:
 
-``$ cp filename targetdirectory`` 
+```bash
+$ cp filename targetdirectory
+```bash
 
 To copy a directory from one location to another, use 
 
-``$ cp -r directory targetdirectory`` 
+```bash
+$ cp -r directory targetdirectory
+```
 
 to recursively copy the directory and all files within it.
 
@@ -67,11 +88,20 @@ to recursively copy the directory and all files within it.
 
 mv or “move” is a command that can move files or folders from one location to another and rename files. Like cp, to move files or folders, execute 
 
-``$ mv filenameOrDirectory targetdirectory`` 
+```bash
+$ mv filenameOrDirectory targetdirectory
+```
 
 To rename a file or directory, execute 
 
-``$ mv filename newfilename`` or ``$ mv directoryname newdirectoryname``
+```bash
+$ mv filename newfilename
+```
+ or 
+
+```bash
+$ mv directoryname newdirectoryname
+```
 
 ## Useful Commands
 
@@ -81,7 +111,9 @@ find lets you search for a file or folder on your computer. The command syntax w
 
 find [where to start searching from] [-options] [what to find]. Let's use the find command to locate the folder we made earlier called EXAMPLE.
 
-``$ find . -name "EXAMPLE"`` 
+```bash
+$ find . -name "EXAMPLE"
+```
 
 Find will usually only look in folders beneath where you run the command, so the higher up in the directory tree you are the larger the area find will search through.
 
