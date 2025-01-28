@@ -12,7 +12,7 @@ The first thing to know is that there is a hidden file in your home directory th
 
 If you don't have this file, you can create it yourself. You would also need to create a file called ".bash_pofile" in the home directory. This file should contain the following lines:
 
-```
+```bash
 # .bash_profile
 
 # Get the aliases and functions
@@ -29,7 +29,7 @@ export PATH
 
 You need to add the following lines to the end of your bashrc file:
 
-```
+```bash
 #### ------------- USPEX v.10.5.0 ------------- ####
 export MCRROOT=/leeburton-data/
 export PATH=/leeburton-data/application/archive/:$PATH
@@ -44,23 +44,29 @@ These lines specify where the system can find the executable files we will use t
 
 Now let’s get ready to run USPEX. Remember we saw in  [Tutorial 7](https://github.com/bmd-lab/tutorials/wiki/Tutorial-7) that to run long jobs we should open a separate screen. Do that by typing 
 
-``$ tmux``
+```bash
+$ tmux
+```
 
 Activate your mamba environment.
 
 CD to your working directory and make a new folder
 
-``$ mkdir uspex`` 
+```bash
+$ mkdir uspex
+``` 
 
 Move into this folder and use USPEX to create an example set of files. You can check the USPEX website to see all possible options, but for using USPEX with VASP we want example set 01:
 
-``$ USPEX -c 01``
+```bash
+$ USPEX -c 01
+```
 
 This will create a set of files inside your current working directory. You should familiarise yourself with these files using the USPEX website and reading the file comments. 
 
 We need to personalise some of these files for our system before we can set USPEX running. Firstly open the file “submitJob_local.py” inside the Submission folder. You will see under “Step 1” the following text:
 
-```
+```bash
 myrun_content = '''#!/bin/sh
 #SBATCH -p lenovo
 #SBATCH -t 06:00:00
@@ -76,7 +82,7 @@ env
 
 This is the content that tells USPEX how to write the job file to submit to the queue. You should have your own working job script from running VASP but for now just change the text to the following:
 
-```
+```bash
 myrun_content = '''#!/bin/sh -l
 #
 # filename: slurm_script
@@ -93,7 +99,7 @@ myrun_content = '''#!/bin/sh -l
 
 Next open the “INPUT.txt” file and find the following text:
 
-```
+```bash
 % commandExecutable
 mpirun vasp_std > log
 % EndExecutable
@@ -101,7 +107,7 @@ mpirun vasp_std > log
 
 Replace it with:
 
-```
+```bash
 % commandExecutable
 module load intel/rocky8-oneAPI-2023;module load vasp/rocky8-intel-6.4.1; mpirun vasp_std > output
 % EndExecutable
@@ -110,7 +116,7 @@ module load intel/rocky8-oneAPI-2023;module load vasp/rocky8-intel-6.4.1; mpirun
 Next you will see the file “EX01-3D_Si_vasp.sh”. Based on our earlier experience you should be able to understand what this file does and how to run it by what you see
 
 
-```
+```bash
 #!/bin/sh
 
 while [ ! -f ./USPEX_IS_DONE ] ; do
@@ -124,7 +130,9 @@ Basically, USPEX works by creating input files for VASP, submitting the job to t
 
 Now try to run EX01 by initiating the shell script:
 
-``$ ./EX01-3D_Si_vasp.sh``
+```bash
+$ ./EX01-3D_Si_vasp.sh
+```
 
 If all goes well you should see the output from USPEX running or at least be able to see jobs automatically get added to the queue from your account after a few minutes by typing ``squeue``.
 
@@ -135,7 +143,7 @@ Now you can detach the current screen to leave the task running by typing Ctrl+b
 
 After USPEX completes its calculations, we will want to check whether the resulting structure is a valuable result compared to the structure from the literature that appears in the material project. To do so we will use the Pymatgen library. The following script will allow us to do just that.
 
-```
+```python
 from pymatgen.core import Structure
 from pymatgen.analysis.structure_matcher import StructureMatcher
 from pymatgen.io.vasp import Poscar
