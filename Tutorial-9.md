@@ -48,6 +48,8 @@ the following is a job script for running python on the POWER cluster:
 #SBATCH --ntasks=1                       # Set name of tasks
 #SBATCH --mem=120GB                      # Set maximum allowed memory
 
+ulimit -s 81920
+
 #job
 python filename.py > output_file.out
 ```
@@ -119,6 +121,8 @@ the following is a job script for running VASP on the POWER cluster with CPUs:
 #SBATCH --ntasks=48                      # Set name of tasks
 #SBATCH --mem=240GB                      # Set maximum allowed memory
 
+ulimit -s 81920
+
 #job
 module load intel/rocky8-oneAPI-2023
 module load vasp/rocky8-intel-6.4.1
@@ -149,6 +153,8 @@ The following is a job script for running VASP on the POWER cluster using GPU:
 ##SBATCH --gres=gpu:1g.10gb:1                # Set this flag if you want to use split GPU into MIG with allocation (1 GPU with 10 GB memory)
 #SBATCH --cpus-per-task=2                    # Set number of CPUs per task
 #SBATCH --mem=16GB                           # Set memory allocation for the job
+
+ulimit -s 81920
 
 # Job setup
 module load vasp/vasp.6.4.1-hpc_sdk          
