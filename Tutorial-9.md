@@ -58,22 +58,21 @@ You should substitute "filename.py" with the name of your python file. Save this
 
 Here is an explanation of what you're seeing in the job.script:
 
-#!/bin/bash   This specifies the shell interpreter used for the script. In this case, it’s Bash.
+#!/bin/bash: this specifies the shell interpreter used for the script. In this case, it’s Bash.
 
---partition. Every group of the university has their own partition so this is the setting for ours.
+--partition: every group of the university has their own partition so this is the setting for ours.
 
---account specifies the account you are using if multiple accounts are available. For now we share a group account.
+--account: specifies the account you are using if multiple accounts are available. For now we share a group account.
 
----job-name assigns a human-readable name to the job, making it easier to identify in the job queue. 
+---job-name: assigns a human-readable name to the job, making it easier to identify in the job queue. 
 
---time Sets the maximum runtime for the job. If the job exceeds this limit, it will be terminated.
+--time: sets the maximum runtime for the job. If the job exceeds this limit, it will be terminated. You can only ask for up to 10 days.
 
---nodes Specifies the number of nodes (computers) to allocate for the job.
+--nodes: specifies the number of nodes (computers) to allocate for the job.
 
---ntasks The number of tasks (or processes) that the job will run. Useful for parallel jobs.
+--ntasks: the number of tasks (or processes) that the job will run. Useful for parallel jobs.
 
---mem
-Memory allocation per node. You can specify values like 8G (gigabytes) or 1024M (megabytes).
+--mem: memory allocation per node. You can specify values like 8G (gigabytes) or 1024M (megabytes).
 
 There are additional options that are commonly used but we don't set here. For example:
 
