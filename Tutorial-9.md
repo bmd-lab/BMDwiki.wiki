@@ -68,9 +68,9 @@ Here is an explanation of what you're seeing in the job.script:
 
 --time: sets the maximum runtime for the job. If the job exceeds this limit, it will be terminated. You can only ask for up to 10 days.
 
---nodes: specifies the number of nodes (computers) to allocate for the job.
+--nodes: specifies the number of nodes (collection of cpus) to allocate for the job.
 
---ntasks: the number of tasks (or processes) that the job will run. Useful for parallel jobs.
+--ntasks: the number of tasks (or cpus) that the job will run. Useful for parallel jobs.
 
 --mem: memory allocation per node. You can specify values like 8G (gigabytes) or 1024M (megabytes).
 
