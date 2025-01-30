@@ -100,11 +100,9 @@ diff file1 file2
 ```
 
 and compares file1 and file2 and outputs the lines that differ.
-The output typically uses:
-< (in file1 but not in file2)
-> (in file2 but not in file1)
-c (change), d (delete), a (add) to indicate modifications.
-You can use diff -u file1 file2 for a unified format, showing context around changes.
+The output typically uses: `< (in file1 but not in file2)` and `> (in file2 but not in file1)`
+
+You can use `diff -u file1 file2` for a unified format, showing context around changes.
 
 ##
 
