@@ -55,6 +55,19 @@ By default it returns a four-column output. The first column shows the number of
 $ wc -l filename
 ``` 
 
+### Diff
+
+The diff command in Linux is used to compare the contents of two files line by line and display the differences. It helps identify changes between versions of text files. It is used like this
+
+```bash
+diff file1 file2 
+```
+
+and compares file1 and file2 and outputs the lines that differ.
+The output typically uses: `< (in file1 but not in file2)` and `> (in file2 but not in file1)`
+
+You can use `diff -u file1 file2` for a unified format, showing context around changes.
+
 ## Editing files
 
 ### Vim
@@ -75,7 +88,7 @@ To start insertion mode press the 'i' key. In insertion mode you can move with t
 
 Pressing the [ESC] key ends insertion mode and returns you back to command mode. 
 
-In command mode you can do lots of useful stuff, for example typing ``u`` will undo previous edits; typing /<string> will find a character string (for example if you want to find 007 in your file type ``/007``) and typing '<number>G' will take you to a specific line in your file (for example if you want to go to line 20 in your file type ``20G``).
+In command mode you can do many of useful operations, for example typing ``u`` will undo previous edits; typing /<string> will find a character string (for example if you want to find 007 in your file type ``/007``) and typing '<number>G' will take you to a specific line in your file (for example if you want to go to line 20 in your file type ``20G``).
 
 Command mode is also where you save by typing ':w', save and quit by typing ':wq', or quit without saving with ':q!' (executed as soon as you press the return key). 
 
@@ -91,18 +104,6 @@ $ sed 's/oldstring/newstring/' filename > newfilename
 
 Here "oldstring" is the text that exists in the file that you want to be replaced and "newstring" is the text that will overwrite "oldstring".
 
-### Diff
-
-The diff command in Linux is used to compare the contents of two files line by line and display the differences. It helps identify changes between versions of text files. It is used like this
-
-```bash
-diff file1 file2 
-```
-
-and compares file1 and file2 and outputs the lines that differ.
-The output typically uses: `< (in file1 but not in file2)` and `> (in file2 but not in file1)`
-
-You can use `diff -u file1 file2` for a unified format, showing context around changes.
 
 ##
 
