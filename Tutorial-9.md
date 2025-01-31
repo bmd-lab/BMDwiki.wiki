@@ -113,8 +113,8 @@ the following is a job script for running VASP on the POWER cluster with CPUs:
 #SBATCH --job-name=vasprun               # Set name of submitted job
 #SBATCH --time=72:00:00                  # Set maximum allowed time to run (format HH:MM:SS)
 #SBATCH --nodes=1                        # Set number of nodes
-#SBATCH --ntasks=48                      # Set name of tasks
-#SBATCH --mem=240GB                      # Set maximum allowed memory
+#SBATCH --ntasks=24                      # Set name of tasks
+#SBATCH --mem=120GB                      # Set maximum allowed memory
 
 ulimit -s 81920
 
