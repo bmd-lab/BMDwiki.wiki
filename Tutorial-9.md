@@ -46,7 +46,7 @@ the following is a job script for running python on the POWER cluster:
 #SBATCH --time=24:00:00                  # Set maximum allowed time to run (format HH:MM:SS)
 #SBATCH --nodes=1                        # Set number of nodes
 #SBATCH --ntasks=1                       # Set name of tasks
-#SBATCH --mem=120GB                      # Set maximum allowed memory
+#SBATCH --mem=40GB                      # Set maximum allowed memory
 
 ulimit -s 81920
 
