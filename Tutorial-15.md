@@ -16,13 +16,13 @@ for f in */
                 if [ $(squeue | grep "lee" | wc -l) -lt 20 ]
                 then
                         echo "there are fewer than 20 jobs in the queue. Submitting..."
-                        sbatch dvory.script
+                        sbatch job.script
                         sleep 60
                 else
                         echo "queue is full, waiting to submit"
                         sleep 180
                         echo "slept"
-                        sbatch dvory.script
+                        sbatch job.script
                 fi
         fi
         cd -
