@@ -2,7 +2,7 @@
 
 If you want to run more than a hundred or so calculations you enter the realm of high-throughput computing. Up to this amount the queue can handle your submissions but when we talk about 200 or 300 or even thousands of calculations you have to be a little more considerate of the system and other users. 
 
-Here is an example of a submitter script. Assuming you prepare all the necessary files for calculations in separate folders beneath the directory you are in now (see tutorial )you can run the following code as a file in a TMUX session (see tutorial )
+Here is an example of a submitter script. Assuming you prepare all the necessary files for calculations in separate folders beneath the directory you are in now (see tutorial [14](https://github.com/bmd-lab/tutorials/wiki/tutorial-14)) you can run the following code as a file in a TMUX session (see tutorial )
 
 ```bash
 #!/bin/bash
