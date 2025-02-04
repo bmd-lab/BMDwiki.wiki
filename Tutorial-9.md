@@ -144,8 +144,8 @@ The following is a job script for running VASP on the POWER cluster using GPU:
 #SBATCH --job-name=vasprun                   # Set name of submitted job
 #SBATCH --time=04:00:00                      # Set maximum allowed time to run (format HH:MM:SS)
 #SBATCH --ntasks=1                           # Set number of tasks
-##SBATCH --gres=gpu:1                        # Set this flag if you want to use full GPU with allocation (1 GPU)
-##SBATCH --gres=gpu:1g.10gb:1                # Set this flag if you want to use split GPU into MIG with allocation (1 GPU with 10 GB memory)
+##SBATCH --gres=gpu:1                        # Set this flag if you want to use full GPU with allocation (1 GPU),2 GPU's available 
+##SBATCH --gres=gpu:1g.10gb:1                # Set this flag if you want to use split GPU into MIG with allocation 14 MIG's available (1 GPU with 10 GB memory)
 #SBATCH --cpus-per-task=2                    # Set number of CPUs per task
 #SBATCH --mem=16GB                           # Set memory allocation for the job
 
