@@ -6,6 +6,8 @@ Usually it is the case that you need to maintain the connection to the cluster t
 
 Luckily, it is possible to set codes running on the cluster in the background, so that you may disconnect and leave them running. There are several ways to accomplish this but for the POWER server it is recommended to use the "tmux" command.
 
+Tmux is short for terminal multiplexer, and as the name suggests allows you to operate multiple terminals. 
+
 To start a new screen session type "tmux" and press enter. This will start a new screen session with a blank shell. To close your session type Ctrl+b then x, you will be prompted to kill the window (y/n) so type y to close. To name a new session type 
 
 ```bash
