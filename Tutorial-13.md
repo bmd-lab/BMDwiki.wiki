@@ -295,8 +295,75 @@ And finally is where you specify how many jobs you want to be submitted to the q
 10      : numParallelCalcs
 ```
 
-## BMD's u
+## BMD's USPEX INCAR's
 
+As mentioned in the previous chapter, when working with USPEX, multiple INCAR files are used. These form a sequence with progressively stricter constraints. This approach prevents randomly generated structures from breaking apart and leading to unconverged calculations.
+
+The process begins with looser parameters, allowing the structure to relax without excessive stress. Once an initial relaxed structure is obtained, stricter conditions are gradually applied step by step. This ensures a smooth convergence, ultimately leading to the final INCAR file, which produces the final total energy output.
+
+We always aim to use as few INCAR files as possible to save computation time. However, a balance must be maintained to ensure that reducing their number does not compromise the accuracy of the results.
+
+In our group, we use four INCAR files, which have been found to produce reliable results. These are:
+### INCAR 1
+```
+PREC = LOW
+EDIFF = 2e-3
+IBRION = 2
+ISIF = 4
+NSW = 85
+ISMEAR = 1 ; SIGMA = 0.10
+POTIM = 0.020
+ISTART = 0
+EDIFFG = -2e-1
+LCHARG = FALSE
+LWAVE = FALSE
+NPAR=4
+```
+### INCAR 2
+```
+PREC = Normal
+EDIFF = 1e-3
+IBRION = 1
+ISIF = 4
+NSW = 85
+ISMEAR = 1 ; SIGMA = 0.09
+POTIM = 0.25
+LCHARG = FALSE
+LWAVE = FALSE
+#Crude optimisation
+EDIFFG = 1e-2
+NPAR=4
+```
+### INCAR 3
+```
+PREC = Normal
+ENCUT = 400.0
+EDIFF = 1e-5
+IBRION = 2
+ISIF = 3
+NSW = 100
+ISMEAR = 1 ; SIGMA = 0.060
+POTIM = 0.020
+ISTART = 0
+LCHARG = FALSE
+LWAVE = FALSE
+NPAR=4
+```
+### INCAR 4
+```
+PREC = Normal
+ENCUT = 450.0
+EDIFF = 3e-6
+IBRION = 2
+ISIF = 3
+NSW = 100
+ISMEAR = 1 ; SIGMA = 0.060
+POTIM = 0.020
+ISTART = 0
+LCHARG = FALSE
+LWAVE = FALSE
+NPAR=4
+```
 
 ##
 
