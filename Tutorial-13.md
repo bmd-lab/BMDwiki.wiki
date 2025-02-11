@@ -304,7 +304,7 @@ The process begins with looser parameters, allowing the structure to relax witho
 We always aim to use as few INCAR files as possible to save computation time. However, a balance must be maintained to ensure that reducing their number does not compromise the accuracy of the results.
 
 In our group, we use four INCAR files, which have been found to produce reliable results. These are:
-### INCAR 1
+### INCAR_1
 ```
 PREC = LOW
 EDIFF = 2e-3
@@ -319,7 +319,7 @@ LCHARG = FALSE
 LWAVE = FALSE
 NPAR=4
 ```
-### INCAR 2
+### INCAR_2
 ```
 PREC = Normal
 EDIFF = 1e-3
@@ -334,7 +334,7 @@ LWAVE = FALSE
 EDIFFG = 1e-2
 NPAR=4
 ```
-### INCAR 3
+### INCAR_3
 ```
 PREC = Normal
 ENCUT = 400.0
@@ -349,7 +349,7 @@ LCHARG = FALSE
 LWAVE = FALSE
 NPAR=4
 ```
-### INCAR 4
+### INCAR_4
 ```
 PREC = Normal
 ENCUT = 450.0
@@ -364,7 +364,7 @@ LCHARG = FALSE
 LWAVE = FALSE
 NPAR=4
 ```
-
+When examining these INCAR files, you can see through different flags how each file applies progressively stricter constraints compared to the previous one.
 ##
 
 Congratulations! You have finished all of the BMD tutorials!
