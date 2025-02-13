@@ -129,7 +129,7 @@ mpirun -n $SLURM_NTASKS vasp_std > output
 
 If you are trying to run an especially big calculation (around 1000 atoms for example) the following scripts seem to work well:
 
-```
+```bash
 #!/bin/bash
 #
 # filename: slurm_script
