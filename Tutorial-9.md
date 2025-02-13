@@ -136,10 +136,12 @@ If you are trying to run an especially big calculation (around 1000 atoms for ex
 #SBATCH -p power-leeburton
 #SBATCH --account=power-leeburton-users
 #SBATCH -J bigslab
-#SBATCH --time=72:00:00
+#SBATCH --time=99:00:00
 #SBATCH --nodes=2
 #SBATCH --ntasks=96
 #SBATCH --mem=920GB
+
+ulimit -s 81920
 
 #job
 module load intel/rocky8-oneAPI-2023
