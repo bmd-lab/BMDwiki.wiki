@@ -127,6 +127,30 @@ module load vasp/rocky8-intel-6.4.1
 mpirun -n $SLURM_NTASKS vasp_std > output
 ```
 
+If you are trying to run an especially big calculation (around 1000 atoms for example) the following scripts seem to work well:
+
+```
+#!/bin/bash
+#
+# filename: slurm_script
+#SBATCH -p power-leeburton
+#SBATCH --account=power-leeburton-users
+#SBATCH -J bigslab
+#SBATCH --time=72:00:00
+#SBATCH --nodes=2
+#SBATCH --ntasks=96
+#SBATCH --mem=920GB
+
+#job
+module load intel/rocky8-oneAPI-2023
+module load vasp/rocky8-intel-6.4.1
+
+mpirun -n $SLURM_NTASKS vasp_std > output
+```
+
+
+
+
 ### GPU
 In our machine, there are 4 GPUs, meaning that if we want each job to use a full GPU, we can only run 4 jobs in parallel—one job per GPU. However, there’s another way to submit job scripts using more than 4 jobs in parallel, and that’s by splitting the GPUs into MIGs (Multi-Instance GPUs).
 
