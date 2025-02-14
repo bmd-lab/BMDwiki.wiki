@@ -365,6 +365,136 @@ LWAVE = FALSE
 NPAR=4
 ```
 When examining these INCAR files, you can see through different flags how each file applies progressively stricter constraints compared to the previous one.
+
+
+## Generate new USPEX folders
+  
+The process of creating a new material USPEX calculation requires editing mandatory generic USPEX files. This task can be tedious, and errors may occur during manual copying and pasting. To avoid mistakes and ensure that the group uses a consistent USPEX setup, we developed a Python script to automate the process.
+```
+#! /bin/python
+
+import os
+import shutil
+import re
+
+def split_and_format_filename(filename):
+    """
+    Splits a compound name by uppercase letters (excluding numbers), retains lowercase letters,
+    and removes numbers. The result is a formatted string representing the compound name.
+    
+    Args:
+        filename (str): The compound name to format.
+        
+    Returns:
+        str: Formatted compound content.
+    """
+    formatted_content = ""
+    segment = ""
+    for char in filename:
+        if char.isdigit():
+            continue  # Skip numbers
+        if char.isupper():
+            if segment:
+                formatted_content += segment + " "
+            segment = char
+        else:
+            segment += char
+    if segment:
+        formatted_content += segment + " "
+    return formatted_content.strip()
+
+def extract_and_format_numbers(filename, multiplier):
+    """
+    Extracts numbers from a compound name, multiplies each by the given multiplier, and formats them.
+    
+    Args:
+        filename (str): The compound name to extract numbers from.
+        multiplier (int): The multiplier to apply to each extracted number.
+        
+    Returns:
+        str: A space-separated string of formatted numbers.
+    """
+    numbers = re.findall(r'[A-Z][a-z]*([0-9]*)', filename)
+    formatted_numbers = []
+    for number in numbers:
+        if number == '':
+            number = 1
+        else:
+            number = int(number)
+        formatted_numbers.append(str(number * multiplier))
+    return " ".join(formatted_numbers)
+
+def create_directories_and_edit_input(input_file, source_dir, multiplier):
+    """
+    Creates directories for each compound listed in the input file, copies contents from a source directory,
+    and edits INPUT.txt files by inserting formatted data based on the compound name.
+    
+    Args:
+        input_file (str): Path to the file containing compound names.
+        source_dir (str): Path to the source directory to copy.
+        multiplier (int): Multiplier for modifying extracted numbers.
+    """
+    if not os.path.isfile(input_file):
+        print(f"Input file '{input_file}' does not exist.")
+        return
+    if not os.path.isdir(source_dir):
+        print(f"Source directory '{source_dir}' does not exist.")
+        return
+    
+    with open(input_file, 'r') as file:
+        for compound in file:
+            compound = compound.strip()
+            os.makedirs(compound, exist_ok=True)
+            shutil.copytree(source_dir, compound, dirs_exist_ok=True)
+
+            content_to_insert = split_and_format_filename(compound)
+            numbers_to_insert = extract_and_format_numbers(compound, multiplier)
+
+            # Copy POTCAR files for each element
+            for element in content_to_insert.split():
+                source_folder = os.path.join('/bmd/shared/vasp/recommended-potpawPBE64/', 'POTCAR_' + element)
+                shutil.copy(source_folder, os.path.join(compound, 'Specific'))
+            
+            # Edit INPUT.txt
+            input_file_path = os.path.join(compound, 'INPUT.txt')
+            with open(input_file_path, 'r') as f:
+                lines = f.readlines()
+
+            start_atom_type_index = lines.index('% atomType\n') + 1
+            start_num_species_index = lines.index('% numSpecies\n') + 2
+
+            lines.insert(start_atom_type_index, content_to_insert + "\n")
+            lines.insert(start_num_species_index, numbers_to_insert + "\n")
+
+            with open(input_file_path, 'w') as f:
+                f.writelines(lines)
+
+    print("Directories created, contents copied, and INPUT.txt edited successfully.")
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) < 4:
+        print("Usage: python create_directories_and_edit_input.py <input_file> <source_dir> <multiplier>")
+        sys.exit(1)
+    
+    input_file = sys.argv[1]
+    source_dir = sys.argv[2]
+    multiplier = int(sys.argv[3])
+
+    create_directories_and_edit_input(input_file, source_dir, multiplier)
+```
+This script can be found in the shared BMD directory on the cluster:
+```
+/bmd/shared/python_func/
+``` 
+To run this script, enter the following command in the command line:
+```
+python <path_to_file>/create_directories_and_edit_input.py compounds.txt ./source_dir 2
+
+```
+
+
+
 ##
 
 Congratulations! You have finished all of the BMD tutorials!
