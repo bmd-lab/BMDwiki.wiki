@@ -452,7 +452,7 @@ def create_directories_and_edit_input(input_file, source_dir, multiplier):
 
             # Copy POTCAR files for each element
             for element in content_to_insert.split():
-                source_folder = os.path.join('/bmd/shared/vasp/recommended-potpawPBE64/', 'POTCAR_' + element)
+                source_folder = os.path.join('/bmd/shared/vasp/recommended-potpawPBE64/', 'POTCAR_' + element) # This line should be changed if you are not on the BMD cluster 
                 shutil.copy(source_folder, os.path.join(compound, 'Specific'))
             
             # Edit INPUT.txt
@@ -489,11 +489,20 @@ This script can be found in the shared BMD directory on the cluster:
 ``` 
 To run this script, enter the following command in the command line:
 ```
-python <path_to_file>/create_directories_and_edit_input.py compounds.txt ./source_dir 2
+python <path_to_file>/create_directories_and_edit_input.py <input_file>, <uspex_template_path>, <multiplier>
 
 ```
-
-
+* ```input_file``` – A file containing a list of chemical formulas for the compounds you wish to run USPEX calculations for. Each line in the file should contain a single chemical formula, formatted as follows:
+```
+Formula_1
+Formula_2
+Formula_3
+```
+* ```uspex_template_dir``` - A directory containing all the necessary USPEX files required for the calculation. You can create a new template and save it in the dedicated BMD shared directory or use the existing templates available in: 
+``` 
+/bmd/shared/uspex-templates/ 
+```
+* ```multiplier``` – An integer representing the factor by which you wish to multiply the number of species in the unit cell. By default, the number of species is determined by the chemical formula. For example, in Al₂O₃ (Alumina), the unit cell consists of 2 aluminum and 3 oxygen atoms. If the multiplier is set to 4, the number of species under the corresponding flag will be 8 aluminum and 12 oxygen atoms. Using the minimal amount of species can sometimes lead to inaccuracies. By forcing USPEX to calculate a supercell instead of the smallest unit cell, the simulation accounts for long-range symmetry effects and periodic interactions, leading to more accurate results.
 
 ##
 
