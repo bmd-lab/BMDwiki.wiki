@@ -13,3 +13,6 @@ These criticisms improve the paper, which will be submitted again, but this time
 these effects combat each other to create a natural balance where the work gets better even as it moves down the list of "best" journals.
 
 No matter what do not give up on a project. As long as your results are scientifically valid (which they will be for us to get to the stage of submitting for publication) then they will be accepted somewhere.
+
+The places we will typically look to publish are as follows:
+
