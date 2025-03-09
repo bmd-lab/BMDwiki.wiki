@@ -16,7 +16,7 @@ No matter what do not give up on a project. As long as your results are scientif
 
 The places we will typically look to publish are as follows:
 
-| The Royal Society of Chemistry (UK based, Non-profit) ||
+## The Royal Society of Chemistry (UK based, Non-profit) ##
 | Journal Title |   Impact Factor   |                                             
 | ---- | --- |
 | Journal of Materials Chemistry C | 5.7 |
