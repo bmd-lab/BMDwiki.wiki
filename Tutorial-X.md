@@ -16,7 +16,7 @@ No matter what do not give up on a project. As long as your results are scientif
 
 The places we will typically look to publish are as follows:
 
-## The Royal Society of Chemistry (UK based, non-profit) ##
+## The Royal Society of Chemistry (RSC - UK based - non-profit) ##
 | Journal Title |   Impact Factor   |                                             
 | ---- | --- |
 | Journal of Materials Chemistry C | 5.7 |
@@ -30,9 +30,7 @@ The places we will typically look to publish are as follows:
 | Digital Discovery | 6.2 |
 
 
-## Institute of Physics (UK based, non-profit) ##
-
-## The Royal Society of Chemistry (UK based, non-profit) ##
+## The Institute of Physics (IOP - UK based - non-profit) ##
 | Journal Title |   Impact Factor   |                                             
 | ---- | --- |
 | 2D Materials | 4.5 |
@@ -40,3 +38,17 @@ The places we will typically look to publish are as follows:
 | Journal of Physics: Condensed Matter | 2.3 |
 | Materials Futures | 12.0 |
 | Semiconductor Science and Technology | 1.9 |
+
+## The American Chemical Society (ACS - US based - non-profit) ##
+| Journal Title |   Impact Factor   |                                             
+| ---- | --- |
+| ACS Applied Electronic Materials| 4.4 |
+| ACS Applied Energy Materials | 5.5 |
+| ACS Energy Letters | 19.5 |
+| ACS Materials Letters | 9.9 |
+| Chemistry of Materials | 7.2 |
+| Inorganic Chemistry | 4.3 |
+| Journal of the American Chemical Society | 14.5 |
+| Journal of Chemical Theory and Computation | 5.7 |
+| The Journal of Physical Chemistry C | 3.3 |
+| The Journal of Physical Chemistry Letters | 4.9 |
