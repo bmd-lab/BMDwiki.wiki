@@ -16,3 +16,19 @@ No matter what do not give up on a project. As long as your results are scientif
 
 The places we will typically look to publish are as follows:
 
+The Royal Society of Chemistry (UK based, Non-profit).
+
+|Journal Title |   Impact Factor   |                                             
+| ---- | --- |
+| Journal of Materials Chemistry C | 5.7 |
+| Materials Advances | 5.2 |
+| Materials Horizons | 12.2 |
+| Physical Chemistry Chemical Physics | 2.9 |
+| Sustainable Energy & Fuels | 5.0 |
+| RSC Advances | 3.9 | 
+| Inorganic Chemistry Frontiers |  6.1 |
+| Energy & Environmental Science | 32.4 |
+| Digital Discovery | 6.2 |
+
+
+
