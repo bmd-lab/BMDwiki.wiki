@@ -52,3 +52,12 @@ The places we will typically look to publish are as follows:
 | Journal of Chemical Theory and Computation | 5.7 |
 | The Journal of Physical Chemistry C | 3.3 |
 | The Journal of Physical Chemistry Letters | 4.9 |
+
+## The American Physical Society (APS - US based - non-profit) ##
+| Journal Title |   Impact Factor   |                                             
+| ---- | --- |
+| Physical Review Letters | 8.1 |
+| Physical Review X | 11.6 |
+| Physical Review X Energy | -.- |
+| Physical Review B | 3.2 |
+| Physical Review Materials | 3.1 |
