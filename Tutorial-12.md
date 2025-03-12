@@ -89,4 +89,4 @@ In that case, the matcher should return "True" because diamond and silicon have 
 
 ##
 
-Congratulations, you should now have pymatgen working on both your mac and the POWER cluster. Now you can move on to [Tutorial 12](https://github.com/bmd-lab/tutorials/wiki/Tutorial-12)!
+Congratulations, you should now have pymatgen working on both your mac and the POWER cluster. Now you can move on to [Tutorial 12](https://github.com/bmd-lab/tutorials/wiki/Tutorial-13)!
