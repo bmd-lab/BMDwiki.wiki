@@ -80,14 +80,45 @@ for f in */; do
                 continue
             fi
 
-            # Check if d E is decreasing over time
+            # Define moving average window size
+            window_size=3  # Adjust as needed
+
+            # Function to compute moving average over a window
+            compute_moving_avg() {
+                local -n arr=$1
+                local win_size=$2
+                local num_values=${#arr[@]}
+                local moving_avg=()
+
+                for ((i = 0; i <= num_values - win_size; i++)); do
+                    sum=0
+                    for ((j = 0; j < win_size; j++)); do
+                        sum=$(echo "$sum + ${arr[i+j]}" | bc -l)
+                    done
+                    avg=$(echo "$sum / $win_size" | bc -l)
+                    moving_avg+=("$avg")
+                done
+
+                echo "${moving_avg[@]}"
+            }
+
+            # Compute moving averages
+            moving_avg_values=($(compute_moving_avg dE_values $window_size))
+
+            # Check if moving average is decreasing
             converging=true
-            for ((i = 1; i < ${#dE_values[@]}; i++)); do
-                if (( $(echo "${dE_values[i]} > ${dE_values[i-1]}" | bc -l) )); then
+            for ((i = 1; i < ${#moving_avg_values[@]}; i++)); do
+                if (( $(echo "${moving_avg_values[i]} > ${moving_avg_values[i-1]}" | bc -l) )); then
                     converging=false
                     break
                 fi
             done
+
+            if $converging; then
+                echo "$f is converging (based on moving average)"
+            else
+                echo "$f is NOT converging"
+            fi
 
             if $converging; then
                 echo "$f reached NSW but is converging - restarting job"
