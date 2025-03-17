@@ -41,7 +41,7 @@ The code will check if the VASP calculation in a folder is finished and if so re
 
 Here is an example of a script to check if calculations are done and move them if so.
 
-```
+```bash
 #!/bin/bash
 
 mkdir -p done  # Ensure "done" directory exists
