@@ -31,4 +31,5 @@ Model, schema and document are considered interchangable.
 Workflow and pipeline are considered interchangable. 
 
 Job flow is a language to construct work flows. 
-Job flow Remote is to execute them 
+Job flow Remote is to execute them.
+It is comprised of User, Runner and Worker.
