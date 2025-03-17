@@ -2,7 +2,7 @@
 
 Eventually, we should aim to share our findings with the research community and world at large. The primary vehicle for achieving this communication to the community is by publishing papers. 
 
-The formats of research articles vary depending on the journal to which we submit. It can be frustrating because if the paper is rejected it might need entirely reformatting before submitting to the next journal. However, regardless of which journal we submit to, you should have a master-draft article containing the following sections: Abstract, Introduction, Methods, Results, Discussion, Conclusion.
+The formats of research articles vary depending on the journal to which we submit. It can be frustrating because if the paper is rejected it might need entirely reformatting before submitting to the next journal. However, regardless to which journal we submit, you should have a master-draft article containing the following sections: Abstract, Introduction, Methods, Results, Discussion, Conclusion.
 
 Each article is written and submitted with a cover letter explaining why the study deserves to be published and why it was submitted to that journal in particular. The paper will then either be rejected based on the editors opinion or sent for peer-review.
 
@@ -14,7 +14,7 @@ Usually a paper is submitted to the highest impact factor journal that seems pla
 These criticisms improve the paper, which will be submitted again, but this time to a lower impact journal and so on and so on. Overall
 these effects combat each other to create a natural balance where the work gets better even as it moves down the list of "best" journals.
 
-No matter what do not give up on a project. As long as your results are scientifically valid (which they will be for us to get to the stage of submitting for publication) then they will be accepted somewhere.
+No matter what, do not give up on a project. As long as your results are scientifically valid (which they will be for us to get to the stage of submitting for publication) then they will be accepted somewhere.
 
 The places we will typically look to publish are as follows:
 
@@ -30,7 +30,6 @@ The places we will typically look to publish are as follows:
 | Inorganic Chemistry Frontiers |  6.1 |
 | Energy & Environmental Science | 32.4 |
 | Digital Discovery | 6.2 |
-
 
 ## The Institute of Physics (IOP - UK based - non-profit) ##
 | Journal Title |   Impact Factor   |                                             
@@ -70,8 +69,7 @@ The places we will typically look to publish are as follows:
 | Science | 50.3 |
 | Science Advances| 13.7 |
 
-Where possible we should submit with non-profit publishers. These organisations feedback their profits into the community, via scholarships, conferences etc.
-However there are for-profit publishers that we can aim to submit to in the case of exceptional circumstance.
+Where possible we should submit with non-profit publishers. These organisations feed their profits back into the community, via bursaries, scholarships, conferences etc. However there are for-profit publishers that we can aim to submit to in the case of exceptional circumstances:
 
 ## Springer (UK based - for-profit) ##
 | Journal Title |   Impact Factor   |                                             
@@ -93,4 +91,4 @@ However there are for-profit publishers that we can aim to submit to in the case
 | ---- | --- |
 | Advanced Materials  | 27.4 |
 
-As you can see there are many many options for getting work published.
+As you can see there are many, many options for getting work published so you don't have to worry about not getting published or about getting one or two rejections.
