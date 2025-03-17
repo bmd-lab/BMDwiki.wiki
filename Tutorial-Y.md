@@ -1,6 +1,8 @@
 # Workflows
 
-A worflow is a series of processes that must be performed to recieve a desired output. These are also called pipelines. In order to be truly high-throughput we need automated workflows.
+A job is an individual unit of computing. 
+
+A worflow is a series of jobs that must be performed to recieve a desired output. These are also called pipelines. In order to be truly high-throughput we need automated workflows.
 
 There are many workflow management tools available. Aiida, Joblib, AFlow, ASE etc.
 
