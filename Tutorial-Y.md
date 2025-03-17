@@ -29,3 +29,6 @@ PyDantic used for validation and serialisation through type annotations.
 
 Model, schema and document are considered interchangable. 
 Workflow and pipeline are considered interchangable. 
+
+Job flow is a language to construct work flows. 
+Job flow Remote is to execute them 
