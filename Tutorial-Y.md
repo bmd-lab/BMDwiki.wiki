@@ -15,4 +15,10 @@ Workflows are executed by Workflow Engines. Workflow libraries are available tha
 Pymatgen is a transformation, processing or preparation tool. 
 Custodian is an error correction in realtime tool.
 
+A job can be any process. But it must return some kind of serialisable output object. (such as int, float, bool. list dict).
+
+MSONable types too, the underlying datastructure of pymatgen. 
+
 Jobs are defiined using decorators.
+
+JSON is JavaScript Object Notation. Designed to be both human and machine readable. 
