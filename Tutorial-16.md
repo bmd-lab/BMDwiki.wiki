@@ -21,53 +21,54 @@ The places we will typically look to publish are as follows:
 ## The Royal Society of Chemistry (RSC - UK based - non-profit) ##
 | Journal Title |   Impact Factor   |                                             
 | ---- | --- |
-| Journal of Materials Chemistry C | 5.7 |
-| Materials Advances | 5.2 |
-| Materials Horizons | 12.2 |
 | Physical Chemistry Chemical Physics | 2.9 |
-| Sustainable Energy & Fuels | 5.0 |
 | RSC Advances | 3.9 | 
+| Sustainable Energy & Fuels | 5.0 |
+| Materials Advances | 5.2 |
+| Journal of Materials Chemistry C | 5.7 |
 | Inorganic Chemistry Frontiers |  6.1 |
-| Energy & Environmental Science | 32.4 |
 | Digital Discovery | 6.2 |
+| Materials Horizons | 12.2 |
+| Energy & Environmental Science | 32.4 |
+
 
 ## The Institute of Physics (IOP - UK based - non-profit) ##
 | Journal Title |   Impact Factor   |                                             
 | ---- | --- |
+| Semiconductor Science and Technology | 1.9 |
+| Journal of Physics: Condensed Matter | 2.3 |
 | 2D Materials | 4.5 |
 | Journal of Physics: Materials | 4.9 |
-| Journal of Physics: Condensed Matter | 2.3 |
 | Materials Futures | 12.0 |
-| Semiconductor Science and Technology | 1.9 |
+
 
 ## The American Chemical Society (ACS - US based - non-profit) ##
 | Journal Title |   Impact Factor   |                                             
 | ---- | --- |
-| ACS Applied Electronic Materials| 4.4 |
-| ACS Applied Energy Materials | 5.5 |
-| ACS Energy Letters | 19.5 |
-| ACS Materials Letters | 9.9 |
-| Chemistry of Materials | 7.2 |
-| Inorganic Chemistry | 4.3 |
-| Journal of the American Chemical Society | 14.5 |
-| Journal of Chemical Theory and Computation | 5.7 |
 | The Journal of Physical Chemistry C | 3.3 |
+| Inorganic Chemistry | 4.3 |
+| ACS Applied Electronic Materials| 4.4 |
 | The Journal of Physical Chemistry Letters | 4.9 |
+| ACS Applied Energy Materials | 5.5 |
+| Journal of Chemical Theory and Computation | 5.7 |
+| Chemistry of Materials | 7.2 |
+| ACS Materials Letters | 9.9 |
+| Journal of the American Chemical Society | 14.5 |
+| ACS Energy Letters | 19.5 |
 
 ## The American Physical Society (APS - US based - non-profit) ##
 | Journal Title |   Impact Factor   |                                             
 | ---- | --- |
+| Physical Review Materials | 3.1 |
+| Physical Review B | 3.2 |
 | Physical Review Letters | 8.1 |
 | Physical Review X | 11.6 |
-| Physical Review X Energy | -.- |
-| Physical Review B | 3.2 |
-| Physical Review Materials | 3.1 |
 
 ## American Association for the Advancement of Science(AAAS - US based - non-profit) ##
 | Journal Title |   Impact Factor   |                                             
 | ---- | --- |
-| Science | 50.3 |
 | Science Advances| 13.7 |
+| Science | 50.3 |
 
 Where possible we should submit with non-profit publishers. These organisations feed their profits back into the community, via bursaries, scholarships, conferences etc. However there are for-profit publishers that we can aim to submit to in the case of exceptional circumstances:
 
@@ -78,8 +79,9 @@ Where possible we should submit with non-profit publishers. These organisations 
 | NPJ Computational Materials | 9.4 |
 | Nature Communications | 14.7 |
 | Nature Materials | 37.2 |
-| Nature Reviews Materials | 79.8 |
 | Nature | 50.5 |
+| Nature Reviews Materials | 79.8 |
+
 
 ## Wiley(US based - for-profit) ##
 | Journal Title |   Impact Factor   |                                             
