@@ -86,9 +86,4 @@ Where possible we should submit with non-profit publishers. These organisations 
 | ---- | --- |
 | Advanced Materials  | 27.4 |
 
-## Wiley(US based - for-profit) ##
-| Journal Title |   Impact Factor   |                                             
-| ---- | --- |
-| Advanced Materials  | 27.4 |
-
 As you can see there are many, many options for getting work published so you don't have to worry about not getting published or about getting one or two rejections.
