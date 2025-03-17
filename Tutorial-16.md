@@ -1,4 +1,4 @@
-# Publishing
+# Publishing results
 
 Eventually, we should aim to share our findings with the research community and world at large. The primary vehicle for achieving this communication to the community is by publishing papers. 
 
