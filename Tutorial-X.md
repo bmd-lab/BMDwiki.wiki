@@ -1,3 +1,5 @@
+# Publishing
+
 Eventually, we should aim to share our findings with the research community and world at large. The primary vehicle for achieving this communication to the community is by publishing papers. 
 
 The formats of research articles vary depending on the journal to which we submit. It can be frustrating because if the paper is rejected it might need entirely reformatting before submitting to the next journal. However, regardless of which journal we submit to, you should have a master-draft article containing the following sections: Abstract, Introduction, Methods, Results, Discussion, Conclusion.
@@ -61,3 +63,34 @@ The places we will typically look to publish are as follows:
 | Physical Review X Energy | -.- |
 | Physical Review B | 3.2 |
 | Physical Review Materials | 3.1 |
+
+## American Association for the Advancement of Science(AAAS - US based - non-profit) ##
+| Journal Title |   Impact Factor   |                                             
+| ---- | --- |
+| Science | 50.3 |
+| Science Advances| 13.7 |
+
+Where possible we should submit with non-profit publishers. These organisations feedback their profits into the community, via scholarships, conferences etc.
+However there are for-profit publishers that we can aim to submit to in the case of exceptional circumstance.
+
+## Springer (UK based - for-profit) ##
+| Journal Title |   Impact Factor   |                                             
+| ---- | --- |
+| Journal of Materials Science | 3.5 |
+| NPJ Computational Materials | 9.4 |
+| Nature Communications | 14.7 |
+| Nature Materials | 37.2 |
+| Nature Reviews Materials | 79.8 |
+| Nature | 50.5 |
+
+## Wiley(US based - for-profit) ##
+| Journal Title |   Impact Factor   |                                             
+| ---- | --- |
+| Advanced Materials  | 27.4 |
+
+## Wiley(US based - for-profit) ##
+| Journal Title |   Impact Factor   |                                             
+| ---- | --- |
+| Advanced Materials  | 27.4 |
+
+As you can see there are many many options for getting work published.
