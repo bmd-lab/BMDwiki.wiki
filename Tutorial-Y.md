@@ -24,3 +24,8 @@ Jobs are defiined using decorators.
 JSON is JavaScript Object Notation. Designed to be both human and machine readable. 
 
 PyDantic used for validation and serialisation through type annotations. 
+
+"TaskDocuments" are Pydantic models with a function that initialises them from a directory or similar. 
+
+Model, schema and document are considered interchangable. 
+Workflow and pipeline are considered interchangable. 
