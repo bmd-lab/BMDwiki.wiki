@@ -59,8 +59,8 @@ for f in */; do
         continue
     fi
 
-    # Extract NSW value from INCAR
-    NSW=$(grep -oP '(?<=NSW\s*=\s*)\d+' "$INCAR")
+    # Extract NSW value from INCAR (handles whitespace better)
+    NSW=$(grep -E '^\s*NSW\s*=' "$INCAR" | awk -F '=' '{gsub(/ /,"",$2); print $2}')
 
     if [[ -z "$NSW" ]]; then
         echo "Skipping $f: Could not determine NSW from INCAR"
@@ -108,7 +108,7 @@ for f in */; do
             # Check if moving average is decreasing
             converging=true
             for ((i = 1; i < ${#moving_avg_values[@]}; i++)); do
-                if (( $(echo "${moving_avg_values[i]} > ${moving_avg_values[i-1]}" | bc -l) )); then
+                if (( $(echo "${moving_avg_values[i]} > ${moving_avg_values[i-1]}" | bc) )); then
                     converging=false
                     break
                 fi
@@ -124,22 +124,30 @@ for f in */; do
                 echo "$f reached NSW but is converging - restarting job"
 
                 # Move into the directory, restart the job, then return to original location
-                cd "$f" || { echo "Failed to cd into $f"; continue; }
-                if [[ -f "CONTCAR" ]]; then
-                    cp CONTCAR POSCAR
-                    echo "Copied CONTCAR to POSCAR"
-                else
-                    echo "Warning: CONTCAR not found in $f"
-                fi
+                if cd "$f"; then
+                    if [[ -f "CONTCAR" ]]; then
+                        cp CONTCAR POSCAR
+                        echo "Copied CONTCAR to POSCAR"
+                    else
+                        echo "Warning: CONTCAR not found in $f"
+                    fi
 
-                if [[ -f "$JOB_SCRIPT" ]]; then
-                    sbatch "$JOB_SCRIPT"
-                    echo "Resubmitted job in $f"
-                else
-                    echo "Warning: Job script not found in $f, skipping sbatch"
-                fi
+                    if command -v sbatch &>/dev/null; then
+                        if [[ -f "$JOB_SCRIPT" ]]; then
+                            sbatch "$JOB_SCRIPT"
+                            echo "Resubmitted job in $f"
+                        else
+                            echo "Warning: Job script not found in $f, skipping sbatch"
+                        fi
+                    else
+                        echo "Error: SLURM is not available. Job not submitted."
+                    fi
 
-                cd - > /dev/null  # Return to the original directory
+                    cd - > /dev/null  # Return to the original directory
+                else
+                    echo "Failed to enter $f"
+                    continue
+                fi
             else
                 echo "$f reached NSW and is NOT converging"
             fi
