@@ -299,6 +299,7 @@ You can use the following documentation as your guide or look into SQS in [pymat
 # Tolerance for stopping criteria based on correlation function match.
 
 ```
+Congratulations, you should now have SQS working on the POWER cluster. Now you can move on to [Tutorial 14](https://github.com/bmd-lab/tutorials/wiki/Tutorial-13)!
 
 
 [^1]: A. Zunger, S.-H. Wei, L. G. Ferreira, and J. E. Bernard, *Phys. Rev. Lett.* **65**, 353 (1990).
