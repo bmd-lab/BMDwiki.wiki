@@ -129,7 +129,9 @@ python -u /bmd/shared/python_func/generate-binary-sqs.py \
 
 * `ELEMENT_A` must already be in your POSCAR.
 
-* Internally builds: `{ ELEMENT_A: { ELEMENT_A: c, ELEMENT_B: 1 - c } }`
+*  It means: “I want the sites currently occupied by `ELEMENT_A` to be randomly filled with a mix of `ELEMENT_A` and `ELEMENT_B`.”
+
+
 
 ```bash
 --compositions VALUE  or  MIN MAX STEP
@@ -137,6 +139,8 @@ python -u /bmd/shared/python_func/generate-binary-sqs.py \
 * Required.
 
 * Accepts a single value (fixed composition) or a sweep range.
+
+* It means: “I want the sites currently occupied by `ELEMENT_A` to be randomly filled with a mix of `ELEMENT_A(compositions)` and `ELEMENT_B(1-compositions)`.”
 
 * Examples:
     *  `--compositions 0.825`
