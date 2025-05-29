@@ -2,13 +2,11 @@
 
 
 Disordered materials and alloys have atoms that are mixed randomly, not arranged in a perfect repeating pattern. That means there’s no long-range periodic order like in crystals. Instead of knowing exactly where each atom is, we can only describe the overall statistics, how often each type of atom shows up, and where it's likely to be.
+To simulate this kind of randomness, experimentalists often use fractional occupancies, where a single site is shared between different elements according to the composition, for example 50% Cu and 50% Mn at the same site.
 
-To simulate this kind of randomness, people often use fractional occupancies, where a single site is shared between different elements according to the composition, for example, 50% Cu and 50% Mn at the same site.
+Ab initio software like VASP work with structures where each atom is placed at a specific, well-defined position. These software tools also often require that the structure has periodic boundaries. However, many real materials, such as disordered alloys, do not follow this kind of perfect order.
 
-
-Simulation tools like VASP work with structures where each atom is placed at a specific, well-defined position. These tools also require that the structure have periodic boundary conditions. However, many real materials, such as disordered alloys, do not follow this kind of perfect order.
-
-The Special Quasirandom Structures (SQS) method, introduced by Alex Zunger in 1990 [^1], solves this problem by creating a larger repeating structure (called a supercell) that mimics the randomness of a disordered atomic arrangement. This allows us to model disordered materials in a way that still fits within the rules of standard simulation methods like VASP.
+The Special Quasirandom Structures (SQS) method, introduced by Alex Zunger in 1990 [^1], solves this problem by creating a larger repeating structure (called a supercell) that mimics the randomness of a disordered atomic arrangement. This allows us to model disordered materials in a way that still fits within the rules of ab initio simulation methods like VASP.
 
 SQS begins with a known crystal structure, called a framework structure, where site positions are fixed. Instead of changing where sites are located, SQS changes which atom types (species) are placed at each site. It tries many different combinations, shuffling the atom types around the fixed sites.
 
@@ -21,16 +19,14 @@ The SQS method is based on the idea of **correlation functions**, which help mea
 In a binary alloy (with two elements, like A and B), correlation functions look at things like:
 
 - How often you see A-A pairs, B-B pairs, or A-B pairs
-- How these pairs show up across different neighbor distances (1st, 2nd, 3rd, etc.)
+- How these pairs show up across different distances (1st, 2nd, 3rd neighbours etc.)
 - Groupings of 3 or 4 atoms (called clusters) and how often they occur
 
-By comparing these statistics to those of a truly random alloy, SQS picks the maximum disorder atomic arrangement, while using a periodic finite supercell that simulation tools like VASP can use.
+By comparing these statistics to those of a truly random alloy, SQS can return the periodic, finite supercell with the maximum disorder atomic arrangement that simulation tools like VASP can use.
 
 ## SQS Implementation with ATAT
 
 We use the [Alloy Theoretic Automated Toolkit (ATAT)](https://www.brown.edu/Departments/Engineering/Labs/avdw/atat/) to perform SQS calculations. ATAT uses a Monte Carlo algorithm to efficiently search for atomic arrangements that match the statistics of a random alloy, without having to test every possible configuration.
-
-### How the Monte Carlo Algorithm Works
 
 Here’s a simplified overview of the steps ATAT follows:
 
@@ -41,7 +37,7 @@ Here’s a simplified overview of the steps ATAT follows:
 5. Accept or reject the swap based on how much it improves the match to the target random structure.  
 6. Repeat steps 3–5 many times, gradually finding a better arrangement.
 
-This Monte Carlo approach helps ATAT quickly find an atomic configuration that gives a maximum disorder configuration.
+This Monte Carlo approach helps ATAT find an atomic configuration that gives a maximum disorder configuration.
 
 ## Setting Up ATAT on the Cluster
 
@@ -81,15 +77,14 @@ You should see something like:
 ```bash
 /bmd/shared/atat/bin/mcsqs
 ```
-This means your shell can find the ATAT tools and you're good to go.
-
+This means your shell can find the ATAT tools and you're good to move on to the next step.
 
 ## Setting Up an SQS Calculation
 
 To get started with SQS generation, make sure you have these two things in your working directory:
 
 1. A `POSCAR` file — your desired framework structure.
-2. A job script that kicks off the calculation.
+2. A job script to submit to the queue that runs the calculation.
 
 ---
 
