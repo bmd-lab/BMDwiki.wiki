@@ -21,3 +21,5 @@ VATAT
 - Zuckerman STEM Fellowship. Specifically for Israeli PhD students to do a post doc in the US: [link](https://zuckermanstem.org/ourprograms/postdoc-program/)
 
 - Rothschild Fellowship. Specifically for postdocs in Israel (I think??): [link](https://www.yadhanadiv.org.il/rothschild-fellows#)
+
+- Marie Curie Fellowship. Specifically for postdocs to move within the EU: [link](https://marie-sklodowska-curie-actions.ec.europa.eu/actions/postdoctoral-fellowships)
