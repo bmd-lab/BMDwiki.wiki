@@ -6,7 +6,7 @@ The nature of university research  means we should always be on the lookout for 
 
 - The Fullbright program. Specifically to fund either Israeli's to study or work in the US or Americans to study or work in Israel: [link](https://www.fulbright.org.il/)
 
-The Azraeli foundation. Specifically for study or work in Israel: [link](https://azrielifoundation.org/fellows/) 
+ - The Azraeli foundation. Specifically for study or work in Israel: [link](https://azrielifoundation.org/fellows/) 
 
 VATAT
 
