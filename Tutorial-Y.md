@@ -33,3 +33,8 @@ Workflow and pipeline are considered interchangable.
 Job flow is a language to construct work flows. 
 Job flow Remote is to execute them.
 It is comprised of User, Runner and Worker.
+
+
+## On POWER
+
+To begin this kind of workflow on POWER system, we have our own database server. On this server is the software MongoDB that can be accessed by the command "mongosh" short for Mongo Shell. Unfortunately this can't be installed on the log in node so once you are on POWER you will need to set up passwordless access to our compute node. Currently these are compute-0-422 (132.66.112.243) 
