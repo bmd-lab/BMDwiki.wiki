@@ -134,3 +134,97 @@ Step 2: Connecting to a remote HPC using Fabric and Paramiko
 Step 3: Submitting VASP jobs via SLURM
 
 Step 4: Parsing and storing results with Atomate2
+
+# 🔗 Atomate2 + VASP Setup on Windows (Step 2: Remote Connection via SSH)
+
+In this step, you'll connect from your Windows machine to a remote HPC cluster using Python code inside a Jupyter notebook. This is useful for scripting file transfers and job submissions using tools like `Fabric`.
+
+---
+
+## ✅ Prerequisites
+
+- You have completed **Step 1** and are inside your `atomate2_env` Conda environment.
+- You can connect to your HPC manually via `ssh your_username@your_hpc_hostname` from a terminal.
+- You have an SSH private key located at: `C:\Users\<YourUsername>\.ssh\id_rsa`
+- You are connected to your HPC's network (e.g. via VPN)
+
+---
+
+## 🔧 Step 1: Install SSH Libraries
+
+Use the following command in Anaconda Prompt to install `fabric` and its dependency `paramiko`:
+
+```bash
+conda install -c conda-forge fabric paramiko
+```
+
+💻 Step 2: Test SSH Connection from Python
+Open your Jupyter Notebook and paste this into a new cell (adjust username and host as needed):
+
+python
+Copy
+Edit
+from fabric import Connection
+import os
+
+# Adjust this to your HPC login node
+hpc_host = "your_hpc_hostname"  # e.g., "powerslurm-login"
+username = "your_username"      # e.g., "lalbu"
+
+# Path to your SSH private key
+key_path = os.path.expanduser("~/.ssh/id_rsa")
+
+# Create the SSH connection
+conn = Connection(
+    host=hpc_host,
+    user=username,
+    connect_kwargs={"key_filename": key_path}
+)
+
+# Test connection by running 'hostname' on the remote machine
+result = conn.run("hostname", hide=True)
+print("✅ Connected to remote host:", result.stdout.strip())
+If successful, you’ll see output like:
+
+pgsql
+Copy
+Edit
+✅ Connected to remote host: powerslurm-login
+If not, double-check the following:
+
+You're connected to VPN (if your HPC requires it)
+
+key_path is correct and your private key has no passphrase (or use an agent)
+
+The hostname and username are accurate
+
+📁 Step 3: Upload a File (Optional)
+To test file upload from your local machine to the HPC:
+
+python
+Copy
+Edit
+conn.put("POSCAR", remote="~/POSCAR")
+print("✅ POSCAR uploaded to remote home directory.")
+🛑 Known Issues
+If you get Permission denied (publickey), check your SSH key and permissions.
+
+If you get kernel crashes, make sure you are not using paramiko.RSAKey.from_private_key(...) directly. Let fabric handle the key via key_filename.
+
+✅ Status Check
+At this point, you've:
+
+Established SSH connectivity to your HPC from a Jupyter notebook
+
+Verified execution of remote shell commands
+
+(Optionally) Uploaded files using Python
+
+You’re now ready to move on to submitting VASP jobs and automating workflows.
+
+⏭️ Next Steps
+Coming soon:
+
+Step 3: Submitting VASP jobs via SLURM
+
+Step 4: Automating result parsing and storage using Atomate2
