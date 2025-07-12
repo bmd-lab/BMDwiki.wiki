@@ -83,9 +83,54 @@ Install spglib for symmetry analysis
 
 Ensure compatible versions of numpy, scipy, and Intel MKL are included
 
-v🧪 Step 3: Launch Jupyter Notebook
+🧪 Step 3: Launch Jupyter Notebook
 Still in your activated environment, launch Jupyter Notebook:
 
 ```bash
 jupyter notebook
 ```
+
+A browser window should open with the Jupyter interface.
+
+Create a new notebook and paste the following into the first cell:
+
+```python
+from pymatgen.core.structure import Structure
+
+# Create and write a silicon POSCAR file locally
+structure = Structure.from_spacegroup("Fd-3m",
+    lattice=[[3.84, 0, 0], [0, 3.84, 0], [0, 0, 3.84]],
+    species=["Si", "Si"],
+    coords=[[0, 0, 0], [0.25, 0.25, 0.25]]
+)
+
+structure.to(filename="POSCAR", fmt="poscar")
+print("✅ POSCAR written locally.")
+```
+
+If successful, you should see the output:
+
+✅ POSCAR written locally.
+A new file named POSCAR will appear in the same directory as the notebook.
+
+✅ Status Check
+At this point, you've successfully:
+
+Created a working Conda environment for Atomate2
+
+Installed all required dependencies with no kernel crashes
+
+Verified that pymatgen and spglib run correctly on Windows
+
+Generated a VASP-compatible POSCAR file locally
+
+You are now ready to move on to working with remote clusters, submitting jobs, and using the full Atomate2 workflow.
+
+⏭️ Next Steps
+Coming soon:
+
+Step 2: Connecting to a remote HPC using Fabric and Paramiko
+
+Step 3: Submitting VASP jobs via SLURM
+
+Step 4: Parsing and storing results with Atomate2
