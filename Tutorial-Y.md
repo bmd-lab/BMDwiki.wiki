@@ -38,3 +38,54 @@ It is comprised of User, Runner and Worker.
 ## On POWER
 
 To begin this kind of workflow on POWER system, we have our own database server. On this server is the software MongoDB that can be accessed by the command "mongosh" short for Mongo Shell. Unfortunately this can't be installed on the log in node so once you are on POWER you will need to set up passwordless access to our compute node. Currently these are compute-0-422 (132.66.112.243) 
+
+## On a windows machine with Jupyter 
+
+# 🧪 Atomate2 + VASP Setup on Windows (Step 1: Local Environment & POSCAR Generation)
+
+This guide walks you through setting up a working Atomate2-compatible environment on **Windows**, using **Anaconda**, and generating your first VASP input file (a `POSCAR`) using `pymatgen`.  
+
+✅ By the end of this step, you'll be able to create crystal structures locally and write them to disk, with no kernel crashes.
+
+---
+
+## ✅ Prerequisites
+
+- Windows 10 or 11
+- [Anaconda Distribution](https://www.anaconda.com/products/distribution)
+- Optional: [Git Bash](https://gitforwindows.org/) or WSL for UNIX-style tools
+- Access to a remote HPC cluster (via VPN and SSH keys)
+- Basic knowledge of Python and Jupyter Notebooks
+
+---
+
+## 📦 Step 1: Create a Conda Environment
+
+Open **Anaconda Prompt**, then create and activate your environment:
+
+```bash
+conda create -n atomate2_env python=3.10 -y
+conda activate atomate2_env
+```
+
+🔧 Step 2: Install Required Packages
+Install all scientific libraries using the conda-forge channel. This ensures consistent binaries and avoids DLL issues (especially those involving Intel MKL):
+
+```bash
+conda install -c conda-forge pymatgen numpy scipy spglib mkl
+```
+
+This command will:
+
+Install pymatgen for materials structure manipulation
+
+Install spglib for symmetry analysis
+
+Ensure compatible versions of numpy, scipy, and Intel MKL are included
+
+v🧪 Step 3: Launch Jupyter Notebook
+Still in your activated environment, launch Jupyter Notebook:
+
+```bash
+jupyter notebook
+```
