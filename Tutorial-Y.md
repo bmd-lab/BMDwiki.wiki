@@ -161,9 +161,7 @@ conda install -c conda-forge fabric paramiko
 💻 Step 2: Test SSH Connection from Python
 Open your Jupyter Notebook and paste this into a new cell (adjust username and host as needed):
 
-python
-Copy
-Edit
+```python
 from fabric import Connection
 import os
 
@@ -180,16 +178,17 @@ conn = Connection(
     user=username,
     connect_kwargs={"key_filename": key_path}
 )
+```
 
 # Test connection by running 'hostname' on the remote machine
 result = conn.run("hostname", hide=True)
 print("✅ Connected to remote host:", result.stdout.strip())
 If successful, you’ll see output like:
 
-pgsql
-Copy
-Edit
+```pgsql
 ✅ Connected to remote host: powerslurm-login
+```
+
 If not, double-check the following:
 
 You're connected to VPN (if your HPC requires it)
@@ -201,12 +200,11 @@ The hostname and username are accurate
 📁 Step 3: Upload a File (Optional)
 To test file upload from your local machine to the HPC:
 
-python
-Copy
-Edit
+```python
 conn.put("POSCAR", remote="~/POSCAR")
 print("✅ POSCAR uploaded to remote home directory.")
 🛑 Known Issues
+```
 If you get Permission denied (publickey), check your SSH key and permissions.
 
 If you get kernel crashes, make sure you are not using paramiko.RSAKey.from_private_key(...) directly. Let fabric handle the key via key_filename.
