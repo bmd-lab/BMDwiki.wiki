@@ -226,3 +226,113 @@ Coming soon:
 Step 3: Submitting VASP jobs via SLURM
 
 Step 4: Automating result parsing and storage using Atomate2
+
+# ⚙️ Atomate2 + VASP Setup on Windows (Step 3: Submitting VASP Jobs via SLURM)
+
+In this step, you'll prepare and submit a VASP relaxation job to your HPC cluster using a SLURM batch script, all managed through Python and Fabric.
+
+---
+
+## ✅ Prerequisites
+
+Before starting this step, make sure:
+
+- You’ve completed [Step 2](./Step-2:-Remote-Connection-via-SSH)
+- You can connect to your HPC via Fabric from your Jupyter notebook
+- You have access to VASP on your cluster (via a module system or absolute path)
+- You have a working SSH connection with file transfer capability
+- A valid `POSCAR` file exists locally
+
+---
+
+## 📂 Step 1: Prepare VASP Input Files
+
+You need the following files for a basic VASP job:
+
+- `POSCAR` (structure)
+- `INCAR` (calculation settings)
+- `KPOINTS` (k-point mesh)
+- `POTCAR` (pseudopotentials — usually manually copied or generated)
+
+You can create these in Python or upload them from your local machine.
+
+For example, to upload files:
+
+```python
+conn.put("POSCAR", remote="~/vasp_job/POSCAR")
+conn.put("INCAR", remote="~/vasp_job/INCAR")
+conn.put("KPOINTS", remote="~/vasp_job/KPOINTS")
+conn.put("POTCAR", remote="~/vasp_job/POTCAR")
+print("✅ All VASP input files uploaded.")
+```
+
+📝 Step 2: Generate a SLURM Batch Script
+Create a run.slurm script locally or remotely using the following template:
+
+```python
+slurm_script = """#!/bin/bash
+#SBATCH --job-name=vasp_relax
+#SBATCH --output=vasp.out
+#SBATCH --error=vasp.err
+#SBATCH --ntasks=16
+#SBATCH --time=01:00:00
+#SBATCH --partition=standard
+
+module load vasp  # or use the full path to your VASP binary
+
+srun vasp_std > vasp.log
+"""
+
+# Write it to file and upload
+with open("run.slurm", "w") as f:
+    f.write(slurm_script)
+
+conn.put("run.slurm", remote="~/vasp_job/run.slurm")
+print("✅ SLURM batch script uploaded.")
+```
+
+Customize the SLURM options according to your cluster configuration.
+
+🚀 Step 3: Submit the SLURM Job
+```python
+conn.run("cd ~/vasp_job && sbatch run.slurm")
+print("✅ SLURM job submitted.")
+You can also check the job queue using:
+
+```python
+conn.run("squeue -u your_username")
+```
+
+Replace your_username with your actual HPC login name.
+
+🔍 Step 4: Monitor Job Output
+Once the job is running or finished, you can fetch the output:
+
+```python
+conn.get("~/vasp_job/vasp.out", local="vasp.out")
+conn.get("~/vasp_job/vasp.err", local="vasp.err")
+conn.get("~/vasp_job/vasp.log", local="vasp.log")
+print("✅ Output files downloaded for inspection.")
+```
+
+If you're running a larger workflow, you can also automate parsing with pymatgen or Atomate2 in later steps.
+
+✅ Status Check
+At this point, you’ve:
+
+Uploaded VASP input files to your cluster
+
+Created a run.slurm batch file for SLURM
+
+Submitted a job from Python via SSH
+
+Optionally retrieved output files to your local machine
+
+You’re now ready to parse the results and store them in a structured database or MongoDB.
+
+⏭️ Next Steps
+Coming soon:
+
+Step 4: Parsing and storing VASP results with Atomate2
+
+Optional: Using make-relax-job.py and parse-and-store.py automation scripts
