@@ -1,37 +1,71 @@
-# Installing Linux
+# 🐧 Installing Linux on Windows
 
-## Introduction
-These days there are 3 main operating systems for computers - Windows, MacOS and Linux. Windows and MacOS both require a paid license to use but Linux is free. Because linux is free, it is very often used in computers all over the world for science and research. 
+## 👋 Introduction
 
-The most common way to interact with Linux is via a terminal. Terminals, also known as command lines or consoles, allow a user to accomplish tasks on a computer without a graphical user interface. Using a terminal allows us to send simple text commands to our computer to do things like navigate through a directory or copy a file, and form the basis for many more complex automations and programming skills.
+There are three main operating systems in use today:
 
-The best way to learn is by practicing with a terminal that uses the language of Linux, which is Bash. If you have a Linux or Apple MacOS computer then you already have this kind of terminal installed but for Windows computers it is necessary to download a Linux software first.
+- 🪟 **Windows**
+- 🍎 **MacOS**
+- 🐧 **Linux**
 
-## Windows Linux Installation
+While Windows and MacOS typically require a paid license, **Linux is completely free** and widely used in science, research, and development.
 
-- With Windows 10, start the Microsoft Store application.
+🧑‍💻 The most common way to interact with Linux is via the **terminal** (also known as the command line or console). It allows you to:
 
-- Search for Ubuntu (Ubuntu is a Linux distribution that is composed mostly of free and open-source software). Start the download by clicking "get".
+- Navigate folders 🗂️  
+- Copy and move files 📄  
+- Run programs 💻  
+- Automate tasks using **scripts** 🤖
 
-- Enable the Windows subsystem for linux by going to the control panel. In the top right select view by: category. 
+To gain hands-on experience, you'll want access to a **Bash terminal**, the language of Linux. 🧪
 
-- On the Programs and Features screen, click Turn Windows features on or off. A new pop up window will open.
+✅ If you're using **MacOS** or **Linux**, you're ready to go — they already include a terminal with Bash.
 
-- Then, on the Windows Features pop up screen, locate Windows Subsystem for Linux and check the checkbox beside it. To install the feature, click OK.
+🚫 If you're on **Windows**, don’t worry — you can easily install a Linux environment using the **Windows Subsystem for Linux (WSL)**.
 
-- You will be prompted to restart your pc.
+---
 
-- Go to Microsoft Store again, this time on the Ubuntu page it should say "launch" instead of "get".
+## 🪟 Setting Up Linux on Windows
 
-- Once launched, you will be asked to select a username. Type a username and press enter. You will then be asked to enter a password. 
+Follow these steps to install Linux (Ubuntu) on your Windows 10+ system:
 
-- On the password prompt, enter a password and press enter. Then re-enter the same password and press enter again. 
+1. 🛍️ **Open the Microsoft Store**
+   - Search for `Ubuntu` (a popular Linux distribution).
+   - Click **Get** to begin downloading it.
 
-- Your Linux prompt will be displayed. You can now navigate using Linux commands. 
+2. ⚙️ **Enable the Windows Subsystem for Linux (WSL)**
+   - Open **Control Panel**.
+   - In the top right, set **View by: Category**.
+   - Go to **Programs** → **Turn Windows features on or off**.
+   - In the popup, check ✅ **Windows Subsystem for Linux**.
+   - Click **OK**, then **restart your PC** 🔁 when prompted.
 
-## Mac and Linux devices
+3. 🚀 **Launch Ubuntu**
+   - Open the **Microsoft Store** again.
+   - On the Ubuntu page, it should now say **Launch** instead of **Get**.
+   - Click **Launch** to open the terminal.
 
-Apple (Mac) and Linux devices already have a terminal running bash as part of the operating system, so you are already free to move to the next tutorial.
-##
+4. 👤 **Set Up Your Linux Account**
+   - Choose a **username** (type it and press `Enter`).
+   - Set a **password** (you won’t see the characters as you type — this is normal).
+   - Re-enter the password to confirm.
 
-Congratulations, you should now have a terminal running Bash on your machine! Now you can move on to [Tutorial 2](https://github.com/bmd-lab/tutorials/wiki/Tutorial-2)
+5. ✅ **You're Done!**
+   - You’ll now see a Linux-style terminal prompt.
+   - Try typing commands like `ls`, `cd`, or `pwd` to explore.
+
+---
+
+## 🍏 Mac and 🐧 Linux Users
+
+Good news! 🎉  
+Mac and Linux already come with a terminal that supports Bash. Just open your **Terminal app** and you're ready to go!
+
+---
+
+## 🎓 What's Next?
+
+Congratulations! 🥳  
+You now have access to a full Linux terminal running **Bash** on your machine.
+
+➡️ Head to [**Tutorial 2**](https://github.com/bmd-lab/tutorials/wiki/Tutorial-02) to continue your journey.
