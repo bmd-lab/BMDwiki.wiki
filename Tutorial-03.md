@@ -1,110 +1,141 @@
-# Reading/editing text files
+# 📝 Reading & Editing Text Files
 
-Now that you can navigate around your computer, you may want to see what is written in a file or change it yourself.
+Now that you can navigate around your computer, you may want to **read the contents of a file** or **edit it yourself**.
 
-## Reading files
+---
 
-### Cat
-Cat is short for “concatenate” and is used to print the contents of a file to the screen 
+## 📖 Reading Files
+
+### 🐱 `cat` – Concatenate and Print
+
+Prints the contents of a file to the screen.
 
 ```bash
 $ cat filename
 ```
 
-### Head
-Head is like cat but only shows the first 10 lines of a file. If you would like to show more lines, for example 15, you can use the option -n followed by your desired number like this: 
+---
+
+### 🔝 `head` – Show the First Lines
+
+Shows the first 10 lines of a file by default. You can show a custom number using `-n`:
 
 ```bash
 $ head -n 15 filename
 ```
 
-### Tail
-Tail is like head but for the final few lines of a file. Again, it shows 10 lines by default but can be changed the same way as head:
+---
+
+### 🔚 `tail` – Show the Last Lines
+
+Shows the last 10 lines by default. You can also follow a file that is being updated in real-time using `-f`:
 
 ```bash
 $ tail -n 15 filename
-```
-
-If a file is in the process of being written you can follow the process with the -f option:
-
-```bash
 $ tail -f filename
 ```
 
-### Grep
+---
 
-Grep or “global regular expression print” is a command that searches files for strings. To search a string, execute 
+### 🔍 `grep` – Search Within Files
+
+Searches for a string or pattern inside a file.
 
 ```bash
 $ grep searchstring filename
-``` 
+```
 
-This command will return filename: line with searchstring. To search for a string with more than one word, just add quotes around the string: “I am looking for this search string”  
+For multiple words, wrap the search string in quotes:
 
-### Wc
+```bash
+$ grep "I am looking for this search string" filename
+```
 
-wc stands for word count. As the name implies, it is mainly used for analysing files.
+---
+
+### 🔢 `wc` – Word Count
+
+Returns stats about the file: lines, words, and characters.
 
 ```bash
 $ wc filename
 ```
 
-By default it returns a four-column output. The first column shows the number of lines in the file, the second column shows the number of words, the third column shows the number of characters and fourth column is the file name. Using the -l option directs wc to count just the lines.
+To count only the number of lines:
 
 ```bash
 $ wc -l filename
-``` 
-
-### Diff
-
-The diff command in Linux is used to compare the contents of two files line by line and display the differences. It helps identify changes between versions of text files. It is used like this
-
-```bash
-diff file1 file2 
 ```
 
-and compares file1 and file2 and outputs the lines that differ.
-The output typically uses: `< (in file1 but not in file2)` and `> (in file2 but not in file1)`
+---
 
-You can use `diff -u file1 file2` for a unified format, showing context around changes.
+### 🔄 `diff` – Compare Files
 
-## Editing files
+Compares two files line by line.
 
-### Vim
+```bash
+$ diff file1 file2
+```
 
-Vim is the improved version of Vi or “visual improved”- a Unix text editor.
+Typical output:
+- `<` means the line is in file1 but not in file2  
+- `>` means the line is in file2 but not in file1
 
-Vim is a command like cd, but when you use it to target a file you open it in a text editor in which you can see the content of the file. Again it is free and distributed with linux so you will find it almost everywhere.
+Use the `-u` flag for a unified view (easier to read):
+
+```bash
+$ diff -u file1 file2
+```
+
+---
+
+## ✍️ Editing Files
+
+### 🧙 `vim` – The Powerful Text Editor
+
+Vim is a powerful and efficient text editor available on nearly all Linux systems.
+
+Open or create a file:
 
 ```bash
 $ vim filename
 ```
 
-If the file already exists, vim will open it. If no file with the name currently exists, vim will create one and open it as a blank document.
+#### Vim Modes:
+- **Command mode** (default): you can navigate and issue commands.
+- **Insert mode**: press `i` to start editing the text.
+- Press `Esc` to return to command mode.
 
-Vim has two modes: command and insertion. It begins in command mode, so initially you are not able to edit the file.  
+#### Common Vim Commands:
+- `i` — enter insert mode  
+- `Esc` — exit insert mode  
+- `u` — undo last change  
+- `/007` — search for "007"  
+- `20G` — go to line 20  
+- `:w` — save  
+- `:q!` — quit without saving  
+- `:wq` — save and quit  
+- `:sort` — sort all lines alphabetically  
+- `:sort u` — sort and remove duplicates
 
-To start insertion mode press the 'i' key. In insertion mode you can move with the arrow keys, type and delete characters similar to how you would in any other document editor you may have used. 
+> 💡 Vim has a steep learning curve, but it's incredibly powerful once you get the hang of it!
 
-Pressing the [ESC] key ends insertion mode and returns you back to command mode. 
+---
 
-In command mode you can do many of useful operations, for example typing ``u`` will undo previous edits; typing /<string> will find a character string (for example if you want to find 007 in your file type ``/007``) and typing '<number>G' will take you to a specific line in your file (for example if you want to go to line 20 in your file type ``20G``).
+### ⚙️ `sed` – Stream Editor
 
-Command mode is also where you save by typing ':w', save and quit by typing ':wq', or quit without saving with ':q!' (executed as soon as you press the return key). 
+Used to automatically edit files from the command line without opening a text editor.
 
-Once you're more comfortable with vim you can start using command mode to do powerful things. For example ":sort" sorts all lines of a file alphabetically and ":sort u"  sorts all lines *and* removes any duplicate lines. I wont discuss any more examples here but trust me when I say that vim is worth the time and effort it takes to learn how to use it. 
-
-### Sed
-
-Files can also be edited automatically from the command line, that is to say without opening a text editor like vim does, using the sed command. Sed is short for "stream editor" and can be used to replace text in files in the following way.
+Replace all instances of `oldstring` with `newstring` and save to a new file:
 
 ```bash
 $ sed 's/oldstring/newstring/' filename > newfilename
 ```
 
-Here "oldstring" is the text that exists in the file that you want to be replaced and "newstring" is the text that will overwrite "oldstring".
+---
 
+## 🎉 Congratulations!
 
-##
-
-Congratulations, you have learned how to edit files! Now you can see how to connect to other computers including the Tel Aviv University Server in [Tutorial 4](https://github.com/bmd-lab/tutorials/wiki/Tutorial-4)
+You’ve now learned how to **view**, **search**, and **edit** files from the command line!  
+You're ready to move on and learn how to connect to remote computers, including the **Tel Aviv University server**, in [**Tutorial 4**](https://github.com/bmd-lab/tutorials/wiki/Tutorial-04).
+```
