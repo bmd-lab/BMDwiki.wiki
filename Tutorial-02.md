@@ -1,4 +1,3 @@
-```markdown
 # 🧭 Navigating with Linux
 
 ## 🖥️ What is the Shell?
