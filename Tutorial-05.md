@@ -1,102 +1,139 @@
-This tutorial covers a few things related to sending and receiving files with Linux. The main process of transferring files is covered in the SCP section, but it is also common to modify the files first. To save disk space and increase loading speeds files are often bundled together and compressed.  The second part of the tutorial details how to perform this compression yourself and how to uncompress a file that you may receive.
+# 📤📥 Sending, Receiving & Compressing Files
 
-# SCP
+This tutorial covers the basics of **sending and receiving files** using Linux.  
+The primary tool is `scp` for secure file transfer, and you'll also learn how to **compress** and **decompress** files to save space and speed up transfers.
 
- SCP is short for (Secure copy) and practically every Unix and Linux system includes the scp command. It allows secure transferring of files between a local host and a remote host or between two remote hosts. In order for these examples to work you will need a valid username and password on another computer.
+---
 
-## upload from your computer
+## 🔐 SCP – Secure Copy
+
+`scp` stands for **Secure Copy**. It's available by default on most Unix/Linux systems and allows you to transfer files between:
+
+- your **local computer** and a **remote server**
+- two **remote servers**
+
+You'll need a valid username and password on the remote machine.
+
+---
+
+### ⬆️ Upload from Your Computer
+
+Send a file from your local machine to a remote server:
 
 ```bash
 $ scp file.txt username@to_host:/remote/directory/
 ```
 
-## download to your computer
+---
+
+### ⬇️ Download to Your Computer
+
+Download a file from a remote server to your local machine:
 
 ```bash
 $ scp username@from_host:file.txt /local/directory/
 ```
 
-# File compression
+---
 
-Working with data means people often need to upload or download large files. In order to make this easier and faster, file compression is used. This section covers what I think to be the most common kinds of compression.
+## 🗜️ File Compression
 
-## Gzip
+When working with large datasets or multiple files, it's common to **compress** them to save disk space and speed up transfer times.
 
-Gzip is one of the most popular forms of compression that allow you to reduce the size of a file without losing any of the original information
+Here are some commonly used compression tools:
 
-The general syntax for the gzip command is as follows:
+---
+
+### 📦 Gzip
+
+`gzip` compresses **individual files** without losing any data.
+
+Compress a file:
 
 ```bash
 $ gzip filename
 ```
 
-Gzip compresses only single files and creates a compressed file for each given file. By convention, the name of a file compressed with Gzip should end with either .gz or .z. If you want to keep the original file, use the -k option:
+To keep the original file while compressing, use:
 
 ```bash
 $ gzip -k filename
 ```
 
-## Tar
+By convention, gzip-compressed files end with `.gz` or `.z`.
 
-In Linux “tar” stands for tape archive, which is what was used in the old days for backup. Tar is the most widely used command to bundle a collection of files and directories into a smaller single file. 
+---
 
-The below example will create a tar archive file EXAMPLE.tar for a directory EXAMPLE in the current working directory.
+### 🎁 Tar – Archive Multiple Files
+
+`tar` stands for **tape archive**. It's used to **bundle multiple files or directories** into a single archive.
+
+Bundle a directory called `EXAMPLE`:
 
 ```bash
 $ tar -cvf EXAMPLE.tar EXAMPLE/
 ```
 
-notice how you can specify the name of the tar file - it doesn't have to have the same name as the original directory.
+**Options:**
+- `c` — create a new archive
+- `v` — verbose (print progress to screen)
+- `f` — specify filename
 
-The cvf options set for the tar command correspond to 
+You can name the output `.tar` file whatever you like.
 
-    c – creates a new .tar archive file.
-    v – is for verbose. This means the command should print progress information to the screen.
-    f – allows you to specify the filename of the archive.
+---
 
+### 🧙‍♂️ Tar + Gzip = Tarball
 
-## Tar and zip
-
-Tar can create a .tar archive and then also compress it with gzip in a single command. The resulting .tar.gz file is called a "tar ball". Tarballs are often use for distribution of software/media or backup purposes
-
-To do this just requires adding the 'z' option to the earlier tar command. Unlike gzip which only works on files, creating a tar ball can be done with a file, a directory or multiple directories: 
+Combine `tar` and `gzip` in one command to create a **compressed archive** (aka a **tarball**):
 
 ```bash
 $ tar -zcvf file.tar.gz /path/to/file
-```
-
-```bash
 $ tar -zcvf file.tar.gz /path/to/dir/
-```
-
-```bash
 $ tar -zcvf file.tar.gz dir1 dir2 dir3
 ```
 
-# File decompression
+This results in a `.tar.gz` file — commonly used for backups or distributing software.
 
-So far we've covered how to compress files, but what if you want to uncompress them?
+---
 
-## Gunzip
+## 📂 File Decompression
 
-to decompress or extract a gz file, use the following command:
+You’ve learned how to compress files — now let’s decompress them!
 
-```bash
-$ gunzip  filename
-```
+---
 
-Vim (the file editing software mentioned in [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3)) is capable of working with .gz files, without you needing to unzip them first.
+### 💨 Gunzip
 
-## Untar
-
-to decompress a tar or tarball file we use the same command as used for the compression but with an additional option flag:
+Uncompress `.gz` files:
 
 ```bash
-$ tar -xcvf file.tar.gz filename
+$ gunzip filename.gz
 ```
 
-this time the -x option is used, which tells the tar command to extract.
+> 💡 Bonus: `vim` can open `.gz` files directly — no need to unzip first!
 
-##
+---
 
-Congratulations, you have learned how to send/receive and compress/decompress files. Now you can move on to [Tutorial 6](https://github.com/bmd-lab/tutorials/wiki/Tutorial-6)
+### 📤 Untar – Extract Tarballs
+
+To extract `.tar` or `.tar.gz` files:
+
+```bash
+$ tar -xcvf file.tar.gz
+```
+
+**Options:**
+- `x` — extract the archive
+- `c` — (used earlier for create; not needed here unless creating)
+- `v` — verbose
+- `f` — filename of archive
+
+---
+
+## 🎉 Congratulations!
+
+You’ve now mastered **file transfer** with `scp` and learned how to **compress and decompress** files using `gzip`, `tar`, and `gunzip`! 🧠🗂️
+
+➡️ Next up: [**Tutorial 6**](https://github.com/bmd-lab/tutorials/wiki/Tutorial-06) – Keep going!
+```
