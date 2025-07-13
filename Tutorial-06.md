@@ -1,92 +1,146 @@
-# Options, symbols and outputs
+```markdown
+# ⚙️ Options, Symbols & Outputs
 
-## Options
+In many of the earlier tutorials, we used optional flags with commands. For example, with `cp -r`, the `-r` flag enabled **recursive** mode so it could copy folders, not just files.
 
-In many of the earlier tutorials we saw optional flags be used when calling a command. For example, with `cp -r`, the -r is used to engage the recursive mode of cp, so that it will work on folders rather than just files. 
+As you gain more Linux experience, you'll want to do more complex tasks — and for that, learning how to use **options, symbols**, and **outputs** is essential.
 
-As you become more proficient with Linux you may want to do more specialised tasks, which will usually involve these kind of options. This tutorial is so you can have an idea about how they work, and how you might explore more advanced functionality in the future.
+---
 
-### man
+## 📘 Options (Command Flags)
 
-The first thing you should know is that each command has it's own manual page. To access this information you should type man (short for manual) followed by the command you want to know more about. Try using man with ls as an example:
+### 📖 `man` – Manual Pages
+
+Almost every command has its own **manual page**, which you can access using the `man` command.
+
+Example:
 
 ```bash
 $ man ls
 ```
 
-you will see a brief description of the command and then all of the options you can use with it and what they do. These options are usually accessed with a minus symbol.
+This shows a description of the command and a list of options (flags) you can use with it. Most options are accessed with a `-` followed by one or more letters.
 
-### -
+---
 
-Most commands will have options that can be enabled by using a minus sign followed by a letter after the command. 
- 
-Continuing with ls as an example, these are some useful options that can be activated:
+### ➖ Dash Options
 
-``-l`` option provides much more file information. Including ownership, file size and date last edited. 
+Most command options are specified using a dash (`-`) followed by a letter or group of letters.
 
-``-t`` option sorts by modification time with the newest first.
+Examples using `ls`:
 
-``-r``  option reverses the order of the output.
+- `-l` : show detailed information
+- `-t` : sort by modification time (newest first)
+- `-r` : reverse the order
 
-It is possible to use these options all together by typing:
+You can **combine them**:
 
 ```bash
 $ ls -ltr
 ```
 
-## Symbols
+---
 
-using - to access options for commands is a short hand symbol. There is no reason why a hyphen would enable options we just have to know that it does. There are several other symbols used with Linux you will need to learn. 
+## 🧠 Common Linux Symbols
 
-### . and ..
+Linux makes heavy use of symbolic characters. Here are the most important ones:
 
-A single full-stop or period in Linux is used to denote the current location or "present working directory". Two full-stops or periods is used to indicate the directory above the current location. The current directory is often considered the default location for commands on Linux but not always so it is worth knowing. For example typing ``ls`` will give you the same answer as typing ``ls .``.
+---
 
-The two periods are commonly used in navigating back to higher directories. For example ``cd ..`` will change director to the level above where you are currently located.
+### 📍 `.` and `..`
 
-### ?
+- `.` refers to the **current directory**
+- `..` refers to the **parent directory** (one level up)
 
-The question mark is a single character wild card in bash. This means that any time it appears with a command (e.g. in a filename or directory name), it can be replaced with any one character.
+```bash
+$ ls .
+$ cd ..
+```
 
-For example, if there is FolderA, FolderB and FolderC in your directory and you type  ``ls Folder?/`` it will list the contents of all 3 folders.
+---
 
-### *
+### ❓ `?` – Single-Character Wildcard
 
-The asterisk is another wild card in bash. It can stand for any number of characters, including no characters.
+Matches **any single character** in a filename.
 
-For example, if there is FolderA, FolderB and FolderC in your directory and you type ``ls Fol*/`` it will list the contents of all 3 folders.
+Example:  
+If you have `FolderA`, `FolderB`, `FolderC`, this command matches them all:
 
-### ~ 
+```bash
+$ ls Folder?/
+```
 
-The ``~`` is called "tilde" and is commonly located at the top left of the keyboard. It is used in Linux as short hand for the so called home directory- which is usually the highest level directory. For example if you have navigated deep in to your directory structure and quickly want to head back to your top level you can type ``cd ~``
+---
 
-## Outputs
+### ✨ `*` – Multi-Character Wildcard
 
-When you execute a command it defaults to printing the result to the shell, which you see in front of you on the screen. But what if you want to keep or use this information?
+Matches **zero or more characters**.
 
-### >
+Example:
 
-The greater-than symbol is called "redirect" when used with bash. It is used to store an output to a file rather than simply printed to the screen. For example, the following command will save the output of ``ls``  to a new file called list.txt"
+```bash
+$ ls Fol*/
+```
+
+Will match `FolderA`, `FolderB`, `FolderC`, etc.
+
+---
+
+### 🏠 `~` – Home Directory
+
+The `~` symbol is shorthand for your **home directory**.
+
+```bash
+$ cd ~
+```
+
+Use this when you want to quickly return to your main user folder.
+
+---
+
+## 📤 Output Redirection
+
+By default, Linux commands display output to the **terminal screen**. But often, you may want to **save** or **process** that output.
+
+---
+
+### 📄 `>` – Redirect Output to File
+
+Saves command output to a file (overwrites if it exists):
 
 ```bash
 $ ls > list.txt
 ```
 
-Be careful however, if you redirect to an existing file it will be overwritten. A safer and more commonly used method is using 2 > symbols to create an 'append' command. What this means is that the output will be added to the end of a file if it already exists, rather than deleting what was already there. Append is used in the following way:
+---
+
+### 📎 `>>` – Append Output to File
+
+Appends output to the end of a file **without overwriting**:
 
 ```bash
 $ ls >> list.txt
 ```
 
-### | 
+---
 
-The | symbol in bash is called "pipe". It is used to pass the output of one command to another command. For example, the following will use ``ls`` to list all files in the directory, then wc to count the number of outputs. In effect telling you how many files or folders there are:
+### 🧪 `|` – Pipe Output to Another Command
+
+The **pipe** symbol (`|`) sends the output of one command into another.
+
+Example: Count how many files/folders are in the current directory:
 
 ```bash
 $ ls | wc -l
 ```
 
-##
+This uses `ls` to list files and `wc -l` to count the lines (i.e. number of items).
 
-Congratulations, hopefully now you can now see how to alter command functions and manipulate outputs in ways that will be useful. You may now wish to continue to [Tutorial 7](https://github.com/bmd-lab/tutorials/wiki/Tutorial-7)
+---
 
+## 🎉 Congratulations!
+
+You've now learned how to use **flags**, **wildcards**, **symbolic shortcuts**, and how to **redirect or pipe command output** — powerful tools that will make your Linux experience much more flexible and efficient! 🚀
+
+➡️ Continue to [**Tutorial 7**](https://github.com/bmd-lab/tutorials/wiki/Tutorial-07)
+```
