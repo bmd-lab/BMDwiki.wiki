@@ -1,36 +1,56 @@
-# Navigating with linux
+```markdown
+# 🧭 Navigating with Linux
 
-The shell is a program that takes commands from the keyboard and gives them to the operating system to perform. In the old days, it was the only user interface available on systems like Linux. Nowadays, we have graphical user interfaces (GUIs) in addition to command line interfaces (CLIs) such as the shell.
+## 🖥️ What is the Shell?
 
-On most Linux systems a program called BASH (which stands for Bourne Again SHell, an enhanced version of the original Unix shell program, sh, written by Steve Bourne) acts as the shell program. There are other shell programs available for Linux systems including ksh, tcsh and zsh... Bash is the most common however, so we focus on this for now.
+The **shell** is a program that takes commands from your keyboard and gives them to the operating system to perform. In the early days of computing, it was the only way to interact with Linux systems.
 
-NOTE: if you ever run a command by mistake, or something is taking a suspiciously long time, pressing ctrl+C to kill any running command.
+Today, while most systems offer **graphical user interfaces (GUIs)**, Linux still relies heavily on the **command line interface (CLI)** — especially for programming, automation, and science.
 
-## Important Commands
+On most Linux systems, the shell program is called **Bash**, which stands for **Bourne Again SHell** 🐚. It’s an improved version of the original Unix shell (`sh`), and it’s the most common shell used today.
 
-Commands are executed by typing them out and hitting enter. If you use the Ubuntu install from [tutorial 1](https://github.com/bmd-lab/tutorials/wiki/Tutorial-1)  you will see each command line starts with a $ symbol. So for these tutorials we use the ``$`` symbol to show you should type in this line, but don't actually write the $. If there is no ``$`` symbol it means this is the expected response by the computer.
+> ⚠️ **Pro tip:** If you run a command by mistake or it’s taking too long, press `Ctrl + C` to cancel it. This works in most terminal environments.
 
-### pwd
+---
 
-pwd as an acronym of “present working directory”. Executing this command will return the directory in which you are currently located.
+## 🛠️ Important Commands
+
+Commands are typed into the terminal and executed by pressing `Enter`.  
+In these tutorials, we’ll use a `$` symbol to indicate a command you should type — **but don’t include the `$` when you copy-paste!**
+
+💡 If you installed Ubuntu from [**Tutorial 1**](https://github.com/bmd-lab/tutorials/wiki/Tutorial-1), your prompt will look like:
+
+```bash
+$ 
+```
+
+---
+
+### 📍 `pwd` – Print Working Directory
+
+Shows your current location in the filesystem.
 
 ```bash
 $ pwd  
 /User/home/
 ```
 
-### ls
+---
 
-ls stands for “list”. Executing this command will return the full list of files and folders in the current directory. Folders are indicated with the "/" ending. 
+### 📂 `ls` – List
+
+Lists all files and folders in the current directory.
 
 ```bash
 $ ls  
 FolderA/ FolderB/ FolderC/ DocumentA
 ```
 
-### mkdir
+---
 
-mkdir or “make directory” is a command used to create a folder of your choice. For example, to create the directory “EXAMPLE” in your current working directory, execute the command mkdir EXAMPLE.
+### 🗂️ `mkdir` – Make Directory
+
+Creates a new folder.
 
 ```bash
 $ mkdir EXAMPLE  
@@ -38,9 +58,11 @@ $ ls
 EXAMPLE/
 ```
 
-### cd
+---
 
-cd stands for “change directory”. We can execute cd command by typing cd NEW_DIRECTORY. “NEW_DIRECTORY” can be a full directory path or just the path relative to your current location. For example, simply replacing “NEW_DIRECTORY” with the name of the folder under your current path can change your current directory to the target folder. Changing to “../” makes directory go up to the higher directory; “-” goes to the previous directory; “~” goes to the default home directory and “/”  goes to the root directory. Let's cd to the EXAMPLE directory we just made with mkdir and then back again:
+### 🔄 `cd` – Change Directory
+
+Changes your current working directory.
 
 ```bash
 $ pwd  
@@ -53,70 +75,99 @@ $ pwd
 /User/home/   
 ```
 
-### rm 
+📌 Common `cd` shortcuts:
+- `..` = go up one directory
+- `-` = go back to previous directory
+- `~` = go to home directory
+- `/` = root directory
 
-rm or “remove” is a command that can be used to both remove files and directories. For example, to remove a file in your current working directory, execute 
+---
+
+### 🗑️ `rm` – Remove
+
+Deletes files and directories.
+
+- Remove a file:
 
 ```bash
-rm filename 
+$ rm filename
 ```
 
-To remove a directory and all files within said directory, use 
+- Remove a folder and everything in it:
 
 ```bash
-rm -r directoryname
-``` 
+$ rm -r directoryname
+```
 
-to recursively remove every file inside and the directory itself.
+⚠️ Be careful — there's no undo!
 
-### cp 
+---
 
-cp or “copy” is a command that can be used to copy files or folders from one location to another. For example, to copy a single file from your current working directory to the target directory, execute:
+### 📋 `cp` – Copy
+
+Copies files or directories.
+
+- Copy a file:
 
 ```bash
 $ cp filename targetdirectory
 ```
 
-To copy a directory from one location to another, use 
+- Copy a directory and its contents:
 
 ```bash
 $ cp -r directory targetdirectory
 ```
 
-to recursively copy the directory and all files within it.
+---
 
-### mv 
+### 🚚 `mv` – Move / Rename
 
-mv or “move” is a command that can move files or folders from one location to another and rename files. Like cp, to move files or folders, execute 
+Moves or renames files and directories.
+
+- Move a file or folder:
 
 ```bash
 $ mv filenameOrDirectory targetdirectory
 ```
 
-To rename a file or directory, execute 
+- Rename a file:
 
 ```bash
 $ mv filename newfilename
 ```
- or 
+
+- Rename a directory:
 
 ```bash
 $ mv directoryname newdirectoryname
 ```
 
-## Useful Commands
+---
 
-### find
+## 🔎 Useful Command: `find`
 
-find lets you search for a file or folder on your computer. The command syntax works like this:
+Searches your system for files or folders.
 
-find [where to start searching from] [-options] [what to find]. Let's use the find command to locate the folder we made earlier called EXAMPLE.
+Syntax:
+```bash
+find [where_to_start] [options] [what_to_find]
+```
+
+Example — to search for the `EXAMPLE` folder starting from the current directory:
 
 ```bash
 $ find . -name "EXAMPLE"
 ```
 
-Find will usually only look in folders beneath where you run the command, so the higher up in the directory tree you are the larger the area find will search through.
+📌 `.` means "start searching in the current directory".
 
-##
-Congratulations, you have learned the basic commands used to navigate a computer in Bash! Now you can move on to [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3)
+---
+
+## 🎉 Congratulations!
+
+You’ve now learned the **basic commands** used to navigate a computer using **Bash**! 🐧  
+This skill forms the foundation for scripting, automation, and working with remote servers.
+
+➡️ Move on to [**Tutorial 3**](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3) to keep learning!
+```
