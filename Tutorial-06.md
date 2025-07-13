@@ -1,4 +1,3 @@
-```markdown
 # ⚙️ Options, Symbols & Outputs
 
 In many of the earlier tutorials, we used optional flags with commands. For example, with `cp -r`, the `-r` flag enabled **recursive** mode so it could copy folders, not just files.
