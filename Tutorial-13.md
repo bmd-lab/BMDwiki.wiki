@@ -179,4 +179,82 @@ That’s usually all you need.
 
 Each composition generates a `.vasp` structure like:
 
-`
+```bash
+sqs_structure_80.0Mo.vasp
+```
+
+Here, `80.0Mo` means 80% of Mo atoms.
+
+---
+
+## 🧹 Sorting Output Files
+
+Sometimes the output `.vasp` files have atoms out of order:
+
+```bash
+Mo Hf Mo Hf Mo Hf Mo Hf Mo Hf Mo Hf Mo C
+3 1 7 3 4 1 2 1 10 1 4 1 2 20
+```
+
+To fix this:
+
+```bash
+python /bmd/shared/python_func/sort-poscar-by-species.py sqs_structure_80.0Mo.vasp
+```
+
+This will create:
+
+```bash
+sqs_structure_80.0Mo-sorted.vasp
+```
+
+Now it’s clean and ready for VASP.
+
+---
+
+## 🧪 Verifying the Structure
+
+You can verify that your SQS is still consistent with your framework using `StructureMatcher` from PyMatGen:
+
+```python
+from pymatgen.analysis.structure_matcher import StructureMatcher, FrameworkComparator
+
+matcher = StructureMatcher(
+    comparator=FrameworkComparator(),
+    attempt_supercell=True
+)
+```
+
+---
+
+## 📚 Documentation Reference
+
+For further details, check out [PyMatGen's SQS docs](https://pymatgen.org/pymatgen.transformations.html).
+
+Also refer to this quick summary of key flags:
+
+```text
+--species ELEMENT_A ELEMENT_B      # Required
+--compositions VAL or MIN MAX STEP # Required
+--scaling INT or INT INT INT       # Required
+--search-time FLOAT                # Optional (default: 180)
+--temperature FLOAT                # Optional (default: 1.0)
+--wr FLOAT                         # Optional (default: 1.0)
+--wn FLOAT                         # Optional (default: 1.0)
+--wd FLOAT                         # Optional (default: 0.0)
+--tol FLOAT                        # Optional (default: 1e-3)
+```
+
+---
+
+## 🎉 Success!
+
+You now have:
+
+✅ ATAT installed and working on the POWER cluster  
+✅ Knowledge of how to generate and verify SQS structures  
+✅ Clean POSCARs ready for VASP simulations
+
+👉 Continue to [Tutorial 14 →](https://github.com/bmd-lab/tutorials/wiki/Tutorial-14)
+
+[^1]: A. Zunger, S.-H. Wei, L. G. Ferreira, and J. E. Bernard, *Phys. Rev. Lett.* **65**, 353 (1990).
