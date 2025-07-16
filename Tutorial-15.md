@@ -1,82 +1,98 @@
-# The Materials Project
+# 🧪 The Materials Project
 
-The Materials Project is a database of all known materials simulated using VASP. It is available to visit [here](https://next-gen.materialsproject.org/)
+The [Materials Project](https://next-gen.materialsproject.org/) is a world-leading database of all known materials simulated using VASP. It’s an incredible resource for finding structural, energetic, and electronic properties of materials — both real and hypothetical.
 
-In fact the Materials Project relied heavily upon pymatgen for its creation. Pymatgen is what they use to automate the calculations and analyse the results. In this section we will also use Pymatgen in these ways with a few case studies. 
+👉 Fun fact: **The Materials Project is built using `pymatgen`!**  
+We’ll use `pymatgen` ourselves in this tutorial to explore case studies and automate our own workflows.
 
-Before we begin you need to get your own account on the materials project website. Once you are logged in click on the "API" button in the top right - API is short for Application Programming Interface. From here you want to note your API KEY, which is clearly displayed as a long string of random letters and numbers.  
-To make any request to the Materials Project API, you must use your own API key. Your API key is generated for you automatically upon registering with the Materials Project website and is synced with the email you used to register. Remember to keep your API key safe and to not share it with anyone you do not trust. Once you have your key, you can use pymatgen to draw down information from the Materials Project.
+---
 
-## Querying the Materials Project
+## 🔑 Get Your API Key
 
-Here is a simple code to pull information from the Materials Project database:
+To interact with the Materials Project programmatically, you need your **personal API key**.
+
+### 📋 Steps:
+1. Go to [https://next-gen.materialsproject.org/](https://next-gen.materialsproject.org/)
+2. Create an account or log in.
+3. Click the “👤 API” button in the top-right corner.
+4. Copy your **API Key** — a long string of letters and numbers.
+5. **Keep it safe!** Don’t share your key publicly.
+
+Once you have your key, you can begin querying the Materials Project using Python.
+
+---
+
+## 🔍 Querying the Materials Project
+
+Here’s an example of how to use `pymatgen` to search for stable oxygen-containing compounds that are known from experiments and have small-to-moderate unit cells:
 
 ```python
 from mp_api.client import MPRester
 
-API_KEY = '<YOUR API KEY>'
+API_KEY = '<YOUR API KEY>'  # Replace with your actual API key
 
 with MPRester(API_KEY) as mpr:
-    docs = mpr.summary.search(elements=["O"],
-                              is_stable=True,
-                              theoretical=False,
-                              nsites=["1", "40"],
-                              fields=["material_id"])
-
+    docs = mpr.summary.search(
+        elements=["O"],              # Must contain Oxygen
+        is_stable=True,              # Thermodynamically stable
+        theoretical=False,           # Reported from experiment
+        nsites=["1", "40"],          # Unit cell has 1–40 atoms
+        fields=["material_id"]       # Only return material IDs
+    )
 
 with open('result.txt', 'w') as f:
-        for doc in docs:
-                f.write("%s\n" % (doc.material_id))
-
+    for doc in docs:
+        f.write(f"{doc.material_id}\n")
 ```
 
-This code will return all materials that match several criteria. Namely, materials that: 
+📂 This script will:
+- Query the database
+- Filter results based on your criteria
+- Write all matching `mp-ids` to `result.txt`
 
-\item contain the element oxygen
-\item is stable
-\item is reported from experiment
-\item has between 1 and 40 atoms in the unit cell
+---
 
-The information that is returned in this case is just the materials ID, but you can ask for more if you want.
+## ⚙️ Automatically Create VASP Input Files
 
-The second section of the code will output the information to a file called results.txt.
-
-## Automatically Making VASP Files
-
-Assuming you used the previous code to retrieve some mp-ids for the materials project. The next script will read a list of those ids, pull the information from the materials project and set up a VASP input set that is ready to run!
+Now that you’ve downloaded some material IDs from the Materials Project, let’s **generate full VASP input folders** for each one:
 
 ```python
 from mp_api.client import MPRester
 from pymatgen.io.vasp.inputs import Poscar
 from pymatgen.io.vasp.sets import MPRelaxSet
+import os
 
-API_KEY = '<YOUR API KEY>'
+API_KEY = '<YOUR API KEY>'  # Replace with your real key
 
-with open('results.txt') as f:
-        lines = f.read().splitlines()
+# Load list of material IDs
+with open('result.txt') as f:
+    lines = f.read().splitlines()
 
-newlines=[line.split() for line in lines]
-
+# Optionally sort or preprocess lines if needed
+newlines = [line.split() for line in lines]
 newlines.sort(key=lambda x: int(x[1]))
 
+# Create VASP input sets
 for newline in newlines:
-        with MPRester(API_KEY) as mpr:
-                struct = mpr.get_structure_by_material_id(newline[0])
-                poscar = Poscar(structure=struct,comment=newline[0])
-                print(poscar)
-                try:
-                        os.makedirs(newline[0])
-                except:
-                        pass
-                relax_set = MPRelaxSet(structure=struct)
-                relax_set.write_input(output_dir="./"+str(newline[0]))
+    with MPRester(API_KEY) as mpr:
+        struct = mpr.get_structure_by_material_id(newline[0])
+        poscar = Poscar(structure=struct, comment=newline[0])
+        print(poscar)
+        try:
+            os.makedirs(newline[0])
+        except:
+            pass
+        relax_set = MPRelaxSet(structure=struct)
+        relax_set.write_input(output_dir="./" + newline[0])
 ```
 
-##
+This script:
+✅ Downloads the structure  
+✅ Creates a `POSCAR`  
+✅ Builds a full `INCAR`, `KPOINTS`, `POTCAR`, and `POSCAR` in a folder named after the material ID
 
-Congratulations, you have completed all of the tutorials of BMD! Now all that's left to do is get to searching and discovering materials for your own project! We are happy to receive any feedback or suggestions by e-mail to leeburton@tau.ac.il
+---
 
+🎉 **Congratulations! You’ve learned how to use the Materials Project API and generate ready-to-run VASP jobs!**
 
-
-
-
+👉 You’re now ready for [Tutorial 16](https://github.com/bmd-lab/tutorials/wiki/Tutorial-16)!
