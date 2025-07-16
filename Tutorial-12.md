@@ -1,22 +1,29 @@
-# PyMatgen
+# 🧪 Tutorial 12: PyMatGen
 
-The Python Materials Genomics (PyMatGen) toolkit is one of the most useful python modules for our research area. Pymatgen is one of the primary tools used in building the [Materials Project](https://next-gen.materialsproject.org).  The PyMatGen website can be accessed [here](https://pymatgen.org/) and has exercises and tutorials of their own. On this page we will list some of the most useful and relevant for us. 
+The **Python Materials Genomics (PyMatGen)** toolkit is one of the most powerful Python libraries in computational materials science.
 
-## Installing PyMatGen
+Developed as a core part of the [Materials Project](https://next-gen.materialsproject.org), PyMatGen helps you analyze, manipulate, and generate crystal structures, perform symmetry analysis, and more.
 
-Now on your Mac or on the Power cluster if you activate your mamba environment you can install pymatgen by typing:
+🔗 **Official Website:** [https://pymatgen.org/](https://pymatgen.org/)  
+📹 **YouTube Tutorials:** [Materials Virtual Lab](https://www.youtube.com/channel/UCdEK1JopRvux_Jnwc8-2S5w)
+
+---
+
+## 🛠️ Installing PyMatGen
+
+To install PyMatGen on **your Mac** or on the **POWER cluster**, activate your `mamba` environment and run:
 
 ```bash
 mamba install pymatgen
 ```
 
-This may take some time.
+> ⏳ Note: This may take a few minutes. PyMatGen has several dependencies.
 
-## Using PyMatGen
+---
 
-One of the lead developers of PyMatGen has a youtube channel with explanations and tutorials you may be interested to see [here](https://www.youtube.com/channel/UCdEK1JopRvux_Jnwc8-2S5w)
+## ✅ Verifying Your Installation
 
-Let's start with a basic example to check that pymatgen is working. The following code returns the "universal" Hermann Mauguin symmetry symbol for a given international symmetry number (in this case 10)
+Let's start with a quick check to see if PyMatGen works:
 
 ```python
 from pymatgen.symmetry.groups import SpaceGroup
@@ -26,24 +33,25 @@ symmetrynumber = 10
 print(SpaceGroup.from_int_number(symmetrynumber).symbol)
 ```
 
-If this works ok than we can try something a little more sophisticated and request the symbol for all symmetry numbers:
+This should print the **Hermann–Mauguin** symbol for space group #10.
+
+Now, let’s extend that to print all 230 space group symbols:
 
 ```python
 from pymatgen.symmetry.groups import SpaceGroup
 
 for sg_num in range(1, 231):
     sg = SpaceGroup.from_int_number(sg_num)
-    sg_symbol = sg.symbol
-    print(SpaceGroup(sg_symbol))
-
+    print(sg)
 ```
 
+---
 
-## Comparing Structures
+## 🔍 Comparing Crystal Structures
 
-Matching your structure to existing ones is a good way to check your results.
+PyMatGen can also help you **compare two structures**, either fully or partially (e.g. ignoring atomic species).
 
-The following lines are used to compare both the structure and species of atoms of the given materials:
+### Basic Structure Comparison
 
 ```python
 from pymatgen.core import Structure
@@ -53,25 +61,20 @@ structure1 = Structure.from_file("path/to/file/my_structure.cif")
 structure2 = Structure.from_file("path/to/file/target_structure.cif")
 
 matcher = StructureMatcher()
-
-print(matcher.fit(structure1, structure2))
+print(matcher.fit(structure1, structure2))  # Returns True or False
 ```
 
-The matcher returns a boolean value (True/False)
-
-There are many input parameters to be played with. the main ones are:
+🛠️ You can tune the comparison with parameters like:
 
 ```python
-ltol (float) – Fractional length tolerance. Default is 0.2.
-stol (float) – Site tolerance. Defined as the fraction of the average free length per atom := ( V / Nsites ) ** (1/3) Default is 0.3.
-angle_tol (float) – Angle tolerance in degrees. Default is 5 degrees.
+ltol       # Length tolerance (default: 0.2)
+stol       # Site tolerance (default: 0.3)
+angle_tol  # Angle tolerance in degrees (default: 5)
 ```
 
-Another input parameter is comparator. an example for a special kind of comparator is given below
+### 🧱 Framework Comparison
 
-### Framework comparator
-
-Framework comparator is used to compare two structures without regard to which species of atoms there are. 
+You can also compare structures **ignoring the atom types**, to see if they share the same *framework* (e.g. Si and C in diamond structure):
 
 ```python
 from pymatgen.core import Structure
@@ -81,12 +84,17 @@ diamond = Structure.from_file("path/to/file/diamond.cif")
 silicon = Structure.from_file("path/to/file/Si.cif")
 
 matcher = StructureMatcher(comparator=FrameworkComparator())
-
-print(matcher.fit(diamond, silicon))
+print(matcher.fit(diamond, silicon))  # Should return True
 ```
 
-In that case, the matcher should return "True" because diamond and silicon have the same structure prototype/framework. 
+---
 
-##
+## 🎉 Success!
 
-Congratulations, you should now have pymatgen working on both your mac and the POWER cluster. Now you can move on to [Tutorial 13](https://github.com/bmd-lab/tutorials/wiki/Tutorial-13)!
+If you've reached this point:
+
+✅ PyMatGen is installed and working  
+✅ You can analyze symmetry and compare structures  
+✅ You're ready for more advanced structure analysis!
+
+👉 Continue to [Tutorial 13 →](https://github.com/bmd-lab/tutorials/wiki/Tutorial-13)
