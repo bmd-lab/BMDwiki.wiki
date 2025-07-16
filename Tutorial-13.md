@@ -6,7 +6,7 @@ To simulate this kind of randomness, experimentalists often use **fractional occ
 
 But ab initio software like **VASP** requires well-defined positions and periodic structures. Many real materials, such as disordered alloys, don’t follow this kind of perfect order.
 
-Enter: **Special Quasirandom Structures (SQS)**. Introduced by Alex Zunger in 1990,[^1] SQS builds a periodic *supercell* that mimics the local statistics of a disordered atomic structure — making it suitable for simulation with tools like VASP.
+Enter: **Special Quasirandom Structures (SQS)**. Introduced by Alex Zunger in 1990,<sup>[1]</sup> SQS builds a periodic *supercell* that mimics the local statistics of a disordered atomic structure — making it suitable for simulation with tools like VASP.
 
 ---
 
@@ -257,5 +257,6 @@ You now have:
 
 👉 Continue to [Tutorial 14 →](https://github.com/bmd-lab/tutorials/wiki/Tutorial-14)
 
-[^1]: A. Zunger, S.-H. Wei, L. G. Ferreira, and J. E. Bernard, *Phys. Rev. Lett.* **65**, 353 (1990).
-rd, *Phys. Rev. Lett.* **65**, 353 (1990).
+## References
+
+[1] A. Zunger, S.-H. Wei, L. G. Ferreira, and J. E. Bernard, *Phys. Rev. Lett.* **65**, 353 (1990).
