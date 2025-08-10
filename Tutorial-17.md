@@ -87,5 +87,6 @@ Where possible we should submit with non-profit publishers. These organisations 
 | Journal Title |   Impact Factor   |                                             
 | ---- | --- |
 | Advanced Materials  | 27.4 |
+| Advanced Functional Materials | 19 |
 
 As you can see there are many, many options for getting work published so you don't have to worry about not getting published or about getting one or two rejections.
