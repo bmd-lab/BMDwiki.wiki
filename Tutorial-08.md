@@ -24,15 +24,16 @@ Default values exist, but it's best to set parameters yourself. See the [VASP IN
 
 ### Example: FCC Silicon `INCAR`
 
-```
+```bash
 System = fcc Si
 ISTART = 0 ; ICHARG = 2
 EDIFF = 1e−4
 EDIFFG = 1e-3 # EDIFF × 10
 ENCUT = 240
 ISMEAR = 0 ; SIGMA = 0.1
-NPAR = 4
-NSW = 0
+NCORE = 4
+KPAR  = 1
+NSW   = 0
 ```
 
 ### 🔑 Key Tags
@@ -40,6 +41,14 @@ NSW = 0
 - `EDIFF`: Convergence threshold for **electronic** steps  
 - `EDIFFG`: Convergence threshold for **ionic** steps  
 - `NSW`: Max number of ionic steps allowed  
+- `NCORE`: Number of **MPI ranks per band group** (recommended instead of `NPAR` in VASP 6).  
+  - Choose a divisor of your ranks per k-point group (e.g. 2–6).  
+- `KPAR`: Parallelization across **k-points**.  
+  - Must divide both the number of k-points and the total MPI ranks.  
+  - Safe to use in VASP 6; differences in energy are only roundoff-level.
+
+📌 **Note:**  
+Older tutorials often suggested `NPAR`. In VASP 6+, `NPAR` has been replaced by `NCORE`. Always use `NCORE` + `KPAR` for efficient scaling.
 
 There are over 300 possible parameters! Explore them all in the [VASP Manual](https://www.vasp.at/wiki/index.php/The_VASP_Manual).
 
