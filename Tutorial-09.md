@@ -181,17 +181,9 @@ More info: [NVIDIA MIG Guide](https://docs.nvidia.com/datacenter/tesla/pdf/NVIDI
 ulimit -s 81920
 
 # Job setup
-module load vasp/vasp.6.4.1-hpc_sdk
+module purge
+module load vasp/vasp.6.5.1-hpc_sdk
 echo $CUDA_VISIBLE_DEVICES
-
-export PATH=/powerapps/share/rocky9/openmpi-5.0.6/bin:$PATH
-export LD_LIBRARY_PATH=/powerapps/share/rocky9/openmpi-5.0.6/lib:$LD_LIBRARY_PATH
-
-export NCCL_P2P_LEVEL=PXB
-export OMP_NUM_THREADS=1
-export OMP_STACKSIZE=512m
-export OMP_PLACES=cores
-export OMP_PROC_BIND=close
 
 mpirun -n $SLURM_NTASKS vasp_std > output
 ```
