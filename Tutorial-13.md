@@ -94,8 +94,8 @@ In your working directory, place:
 
 ```bash
 #!/bin/bash
-#SBATCH --partition=power-leeburton
-#SBATCH --account=power-leeburton-users
+#SBATCH -p leeburton-pool
+#SBATCH --account=power-leeburton-users_v2
 #SBATCH --job-name=sqs-binary
 #SBATCH --time=36:00:00
 #SBATCH --nodes=1
