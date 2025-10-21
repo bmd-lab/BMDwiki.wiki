@@ -60,8 +60,8 @@ For long or resource-intensive jobs, use **SLURM** 🧠 to manage resources. It 
 #!/bin/bash
 #
 # filename: slurm_script
-#SBATCH --partition=power-leeburton
-#SBATCH --account=power-leeburton-users
+#SBATCH -p leeburton-pool
+#SBATCH --account=power-leeburton-users_v2
 #SBATCH --job-name=vasprun
 #SBATCH --time=24:00:00
 #SBATCH --nodes=1
@@ -111,8 +111,8 @@ sbatch job.script
 #!/bin/bash
 #
 # filename: slurm_script
-#SBATCH --partition=power-leeburton
-#SBATCH --account=power-leeburton-users
+#SBATCH -p leeburton-pool
+#SBATCH --account=power-leeburton-users_v2
 #SBATCH --job-name=vasprun
 #SBATCH --time=72:00:00
 #SBATCH --nodes=1
@@ -133,8 +133,8 @@ mpirun -n $SLURM_NTASKS vasp_std > output
 ```bash
 #!/bin/bash
 #
-#SBATCH -p power-leeburton
-#SBATCH --account=power-leeburton-users
+#SBATCH -p leeburton-pool
+#SBATCH --account=power-leeburton-users_v2
 #SBATCH -J bigslab
 #SBATCH --time=99:00:00
 #SBATCH --nodes=2
@@ -168,8 +168,8 @@ More info: [NVIDIA MIG Guide](https://docs.nvidia.com/datacenter/tesla/pdf/NVIDI
 #!/bin/bash
 #
 # filename: slurm_script
-#SBATCH --partition=power-leeburton-gpu
-#SBATCH --account=power-leeburton-users
+#SBATCH -p leeburton-pool
+#SBATCH --account=power-leeburton-users_v2
 #SBATCH --job-name=vasprun
 #SBATCH --time=04:00:00
 #SBATCH --ntasks=1
