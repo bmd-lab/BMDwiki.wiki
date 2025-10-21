@@ -70,8 +70,8 @@ Inside the `Submission/` folder, replace the existing job script template with:
 myrun_content = '''#!/bin/sh -l
 #
 # filename: slurm_script
-#SBATCH -p power-leeburton
-#SBATCH --account=power-leeburton-users
+#SBATCH -p leeburton-pool
+#SBATCH --account=power-leeburton-users_v2
 #SBATCH -J {} 
 #SBATCH --time=04:00:00
 #SBATCH --nodes=1
