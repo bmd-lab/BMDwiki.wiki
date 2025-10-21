@@ -168,7 +168,7 @@ More info: [NVIDIA MIG Guide](https://docs.nvidia.com/datacenter/tesla/pdf/NVIDI
 #!/bin/bash
 #
 # filename: slurm_script
-#SBATCH -p leeburton-pool
+#SBATCH -p gpu-leeburton-pool
 #SBATCH --account=power-leeburton-users_v2
 #SBATCH --job-name=vasprun
 #SBATCH --time=04:00:00
