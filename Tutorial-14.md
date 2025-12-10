@@ -1,6 +1,18 @@
 # 🔮 USPEX: Crystal Structure Prediction
 
-USPEX is a software tool that can **predict the crystal structure of materials that haven’t been discovered yet**. It uses evolutionary algorithms and interfaces with VASP to explore stable and metastable configurations.
+USPEX is a software tool that can predict the crystal structure of materials that haven’t been discovered yet. It uses evolutionary algorithms and interfaces with VASP to explore stable and metastable configurations.
+
+While USPEX is our primary tool at the moment, there are several other structure-prediction frameworks available, each offering different optimization strategies or machine-learning enhancements. Some examples include:
+
+- **[XtalOpt (Zurek Lab)](https://share.google/y4p7tfxEWG42YmRNA)** - Evolutionary Algorithm
+  
+
+- **[Global optimization of atomic structure enhanced by machine learning (Phys. Rev. B)](https://share.google/6LF4SFVfhRwdIBu7T)** - Evolutionary Algorithm and Bayesian Optimization
+  
+
+- **[CrySPY (Python-based CSP framework)](https://share.google/8mNSLty5Vyi45085z)** - Evolutionary Algorithm and Bayesian Optimization
+  
+
 
 ---
 
