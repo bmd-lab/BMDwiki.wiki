@@ -173,7 +173,7 @@ More info: [NVIDIA MIG Guide](https://docs.nvidia.com/datacenter/tesla/pdf/NVIDI
 #SBATCH --job-name=vasprun
 #SBATCH --time=04:00:00
 #SBATCH --ntasks=1
-##SBATCH --gres=gpu:1                  # Full GPU (2 available)
+##SBATCH --gres=gpu:H100:1                  # Full GPU (2 available)
 ##SBATCH --gres=gpu:1g.10gb:1          # One MIG (14 available)
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=16GB
