@@ -41,9 +41,9 @@ export PATH
 **Add this to the end of your `~/.bashrc`:**
 ```bash
 #### ------------- USPEX v.10.5.0 ------------- ####
-export MCRROOT=/leeburton-data/
-export PATH=/leeburton-data/application/archive/:$PATH
-export USPEXPATH=/leeburton-data/application/archive/src
+export MCRROOT=/bmd/
+export PATH=/bmd/application/archive/:$PATH
+export USPEXPATH=/bmd/application/archive/src
 ### ------------------------------------------ ###
 ```
 
