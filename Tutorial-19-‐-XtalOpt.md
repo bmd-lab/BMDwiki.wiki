@@ -224,6 +224,8 @@ module load vasp/rocky8-intel-6.4.1
 mpirun -n $SLURM_NTASKS vasp_std > output
 ```
 
+*Note: the `continuousStructures` line in `xtalopt.in` dictates the number of jobs that will run simultaneously at the queue.
+
 ### 📄 KPOINTS Configuration
 XtalOpt scales the K-Point grid dynamically based on KPPRA (K-Points Per Reciprocal Atom). Instead of standard grids, you define the target KPPRA in the fourth line. 
 
@@ -254,10 +256,9 @@ The algorithm will continuously generate new structures and submit VASP jobs asy
 
 ## 🛑 Stopping Criteria Settings
 
-XtalOpt stops based on continuous structural evaluations rather than hard generational cutoffs. 
+XtalOpt stops based on the number of structural evaluations rather than hard generational cutoffs. 
 
 ```text
-  continuousStructures = 15
   maxNumStructures = 1000
 ```
 
