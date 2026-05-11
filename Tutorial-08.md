@@ -50,7 +50,7 @@ NSW   = 0
 📌 **Note:**  
 Older tutorials often suggested `NPAR`. In VASP 6+, `NPAR` has been replaced by `NCORE`. Always use `NCORE` + `KPAR` for efficient scaling.
 
-There are over 300 possible parameters! Explore them all in the [VASP Manual](https://www.vasp.at/wiki/index.php/The_VASP_Manual).
+There are over 600 possible parameters! Explore them all in the [VASP Manual](https://www.vasp.at/wiki/index.php/The_VASP_Manual).
 
 ---
 
