@@ -125,5 +125,111 @@ Understanding the parameters in the `INCAR` file is crucial for a successful hyb
 ### The POTCAR File
 `POTCAR` file could be obtained from the shared BMD directory, or wherever you get your `POTCAR`s from.
 
-## Step 2: The HSE06 non-SCF Calculation
+## Step 2: The Non-SCF Band Structure Calculation
 
+With the ground state fully converged, the next step is to calculate the eigenvalues along the high-symmetry paths of the Brillouin zone. Because hybrid functionals require the full set of occupied wavefunctions from the uniform grid to calculate the exact exchange potential, we cannot simply replace the uniform grid with a line-mode grid like we do in standard PBE calculations. 
+
+Instead, we must keep the uniform grid and explicitly append the high-symmetry path k-points with a weight of exactly zero.
+
+### Setting Up the Calculation Directory
+
+Create a new directory for this band structure calculation. You must copy the following files from your successful Step 1 (SCF) directory into this new folder:
+
+* `CHGCAR`: The converged charge density.
+* `WAVECAR`: The converged wavefunctions.
+* `POSCAR`: Your primitive unit cell.
+* `POTCAR`: The pseudopotentials.
+* `IBZKPT`: The irreducible Brillouin zone k-points generated during the SCF run (you will need this for the Python script below).
+
+### The INCAR File
+
+Create a new `INCAR` file for this step. While it looks similar to the SCF `INCAR`, there are a few critical modifications required to read the previous state and extract the band projections.
+
+```text
+# HSE06 Functional Parameters
+LHFCALC = True
+GGA = Pe
+AEXX = 0.25
+HFSCREEN = 0.2
+
+# Electronic Convergence and Basis Set
+ENCUT = 520
+PREC = Accurate
+PRECFOCK = Normal
+LASPH = True
+LREAL = False
+EDIFF = 1e-06
+NELM = 200
+NELMIN = 5
+ALGO = Normal
+
+# Smearing and Spin
+ISPIN = 1
+ISMEAR = 0
+SIGMA = 0.03
+
+# Ionic Relaxation (Static Calculation)
+IBRION = -1
+NSW = 0
+
+# Output and Read Flags
+ISTART = 1
+ICHARG = 1
+LCHARG = True
+LWAVE = True
+LELF = True
+LAECHG = True
+LMAXMIX = 4
+LORBIT = 11
+
+# Potential Outputs
+LVTOT = True
+LVHAR = True
+```
+
+### Key Differences: Non-SCF vs. SCF INCAR
+
+When moving from the SCF ground state calculation to the non-SCF band structure step, several parameters must be changed to ensure VASP reads the pre-converged data and diagonalizes the Hamiltonian correctly. 
+
+* **`ISTART = 1` and `ICHARG = 1`**: These are the most critical changes. 
+  * `ISTART = 1` instructs VASP to read the converged wavefunctions from the `WAVECAR` generated in Step 1.
+  * `ICHARG = 1` instructs VASP to read the charge density from the `CHGCAR` and extrapolate it. This locks in your converged ground state.
+* **`ALGO = Normal`**: The electronic minimization algorithm is switched from `All` (or `Damped`) back to `Normal` (the standard Davidson block Davidson algorithm). Because you are starting from highly converged wavefunctions, the standard and more stable `Normal` algorithm is perfectly sufficient and preferred for this exact exchange diagonalization.
+* **`NELMIN = 5`**: This parameter is added to force a minimum of 5 electronic steps. This guarantees that the wavefunctions for the newly added zero-weight path k-points are sufficiently converged within the fixed potential.
+* **`LORBIT = 11`**: Added to compute the spherical harmonic projections of the wavefunctions. This generates the `PROCAR` and `DOSCAR` files, which you will need if you intend to plot orbital-projected (fat) band structures.
+
+### Generating the Zero-Weight KPOINTS File
+
+s mentioned, hybrid band structures require a combined `KPOINTS` file containing both the uniform grid (with their standard weights) and the path k-points (with zero weights). This prevents the newly added path points from altering the Fermi level and the exchange-correlation potential.
+You can automate this process using `pymatgen`. Below is a Python script (`generate_kpoints.py`) that reads your `POSCAR` and the `IBZKPT` file from the SCF run, generates the high-symmetry path, and outputs the correct `KPOINTS` format.
+
+```python
+from pymatgen.core import Structure
+from pymatgen.symmetry.bandstructure import HighSymmKpath
+from pymatgen.io.vasp.inputs import Kpoints
+
+# 1. Load the primitive structure and generate the path
+struct = Structure.from_file("POSCAR")
+kpath = HighSymmKpath(struct)
+
+# 2. Get the explicit k-points along the path (40 points per segment)
+path_kpts, path_labels = kpath.get_kpoints(line_density=40, coords_are_cartesian=False)
+
+# 3. Read the uniform grid from the IBZKPT file copied from the SCF run
+ibz = Kpoints.from_file("IBZKPT")
+new_kpts = list(ibz.kpts)
+new_weights = list(ibz.kpts_weights)
+
+# 4. Append the path k-points with exactly 0.0 weight
+for kpt in path_kpts:
+    new_kpts.append(kpt)
+    new_weights.append(0.0)
+
+# 5. Write the combined list to the new KPOINTS file
+hse_kpoints = Kpoints(comment="HSE Zero-Weight Path",
+        num_kpts=len(new_kpts),
+        style=Kpoints.supported_modes.Reciprocal,
+        kpts=new_kpts,
+        kpts_weights=new_weights)
+hse_kpoints.write_file("KPOINTS")
+```
