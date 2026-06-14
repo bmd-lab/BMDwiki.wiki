@@ -233,3 +233,109 @@ hse_kpoints = Kpoints(comment="HSE Zero-Weight Path",
         kpts_weights=new_weights)
 hse_kpoints.write_file("KPOINTS")
 ```
+
+## Plotting the Band Structure
+After your calculations finish, it is time to plot the band structure!
+
+Here is a python script that plots the band structure and labels the high-symmetry points in the Brillouin zone:
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from pymatgen.io.vasp.outputs import Vasprun
+from pymatgen.electronic_structure.core import Spin
+
+# 1. Load the raw data
+vr = Vasprun("vasprun.xml", parse_projected_eigen=True)
+bs = vr.get_band_structure(line_mode=True)
+
+kpts_cart = np.array([k.cart_coords for k in bs.kpoints])
+energies_up = bs.bands[Spin.up]
+
+is_spin_polarized = Spin.down in bs.bands
+if is_spin_polarized:
+    energies_down = bs.bands[Spin.down]
+
+# 2. Dynamically scan the path for nodes based on distance anomalies
+x_dist = np.zeros(len(kpts_cart))
+segment_starts = [0]
+node_indices = [0]  # The start of the path is always the first node
+
+for i in range(1, len(kpts_cart)):
+    dist = np.linalg.norm(kpts_cart[i] - kpts_cart[i-1])
+    
+    if dist < 1e-4:
+        # Distance is 0: Duplicate point (Continuous Node)
+        x_dist[i] = x_dist[i-1]
+        segment_starts.append(i)
+        node_indices.append(i-1)
+        
+    elif dist > 0.15:
+        # Distance is large: Brillouin Zone Jump (Jump Node)
+        x_dist[i] = x_dist[i-1]
+        segment_starts.append(i)
+        node_indices.append(i-1)
+        
+    else:
+        # Normal step along the path
+        x_dist[i] = x_dist[i-1] + dist
+
+# The end of the path is always the final node
+segment_starts.append(len(kpts_cart))
+node_indices.append(len(kpts_cart) - 1)
+
+print(f"Total zero-weight points processed: {len(kpts_cart)}")
+print(f"Nodes dynamically detected: {len(node_indices)}")
+
+# 3. Apply the LaTeX labels
+custom_labels = [
+    r"$\Gamma$", "L", r"$B_1 \mid B$", "Z", r"$\Gamma$", 
+    r"$X \mid Q$", "F", r"$P_1$", r"$Z \mid L$", "P"
+]
+
+# Ensure the label count perfectly matches the detected nodes
+if len(node_indices) > len(custom_labels):
+    custom_labels.extend(["?"] * (len(node_indices) - len(custom_labels)))
+elif len(node_indices) < len(custom_labels):
+    custom_labels = custom_labels[:len(node_indices)]
+
+tick_positions = [x_dist[i] for i in node_indices]
+
+# 4. Render the plot
+fig, ax = plt.subplots(figsize=(12, 8))
+num_bands = energies_up.shape[0]
+
+for b in range(num_bands):
+    for s in range(len(segment_starts)-1):
+        start = segment_starts[s]
+        end = segment_starts[s+1]
+        
+        ax.plot(x_dist[start:end], energies_up[b, start:end] - bs.efermi, 
+                color='#1f77b4', linestyle='-', linewidth=1.5)
+        
+        if is_spin_polarized:
+            ax.plot(x_dist[start:end], energies_down[b, start:end] - bs.efermi, 
+                    color='#1f77b4', linestyle='--', linewidth=1.5)
+
+# Format axes
+for pos in tick_positions:
+    ax.axvline(x=pos, color='black', linewidth=0.5)
+
+ax.set_xticks(tick_positions)
+ax.set_xticklabels(custom_labels, fontsize=16)
+ax.set_ylabel(r"$E - E_f$ (eV)", fontsize=20)
+ax.set_xlim(0, max(x_dist))
+ax.set_ylim(-6, 6) 
+
+# Legend
+from matplotlib.lines import Line2D
+custom_lines = [Line2D([0], [0], color='#1f77b4', linestyle='-', linewidth=1.5)]
+legend_labels = ['Spin Up']
+if is_spin_polarized:
+    custom_lines.append(Line2D([0], [0], color='#1f77b4', linestyle='--', linewidth=1.5))
+    legend_labels.append('Spin Down')
+ax.legend(custom_lines, legend_labels, loc='lower left', fontsize=12)
+
+fig.savefig("HSE06_BandStructure.png", dpi=300, bbox_inches="tight")
+print("Success! Plot generated using distance anomalies.")
+```
