@@ -1,54 +1,58 @@
-# General Protocol: Calculating Band Structures of Materials using HSE06
+# How to Calculate a Band Structure in VASP Using the HSE06 Hybrid Functional
 
-Calculating smooth, high-resolution hybrid functional (HSE06) band structures in VASP is notoriously difficult. Because exact exchange depends on non-local wavefunctions rather than local charge density, standard non-self-consistent shortcuts (like setting `ICHARG = 11`) are mathematically invalid and lead to severe distortions known as Adaptively Compressed Exchange (ACE) artifacts.
+Calculating band structures with hybrid functionals like HSE06 in VASP is computationally demanding but provides significantly more accurate band gaps compared to standard GGA functionals. Because hybrid calculations evaluate exact exchange, the standard non-self-consistent approach used for PBE band structures requires a different workflow. 
 
-This protocol outlines a robust, four-phase workflow to generate the exact `KPOINTS` file from a `POSCAR`, converge the master wavefunctions, safely heal the ACE distortions without overwriting your master files, and plot the final dispersion while correctly handling Brillouin zone jumps.
+This tutorial walks you through the process, starting with the crucial first step: generating the converged ground-state charge density and wavefunctions.
 
-## Phase 1: Generating the Explicit KPOINTS File
+## Prerequisites and Best Practices
 
-For HSE06 band structures, VASP requires a single, explicit `KPOINTS` file containing both your uniform Brillouin zone grid (with positive integer weights) and your high-symmetry path (with exactly zero weights). 
+Before starting the Self-Consistent Field (SCF) calculation, ensure you have addressed the following:
 
-Use this `pymatgen` script to generate a mathematically consistent file directly from your crystal structure.
+* **Relaxed Structure:** Your input structure (`POSCAR`) must be fully relaxed beforehand. Ideally, this relaxation should also be done using the HSE06 functional to ensure the lattice parameters and atomic positions are consistent with the electronic structure you are about to calculate.
+* **Primitive Unit Cell:** Always use the primitive unit cell rather than a conventional cell. Hybrid functional calculations scale poorly with the number of atoms and k-points. Reducing your system to the smallest possible primitive cell is essential to keep the computational cost manageable.
 
-**Important Note:** Do not use `Line-Mode` for hybrid band structures. This script generates the explicit fractional coordinates required to prevent VASP from crashing during the exact exchange evaluation.
+## Step 1: The HSE06 SCF Calculation
 
-```python
-import os
-from pymatgen.core import Structure
-from pymatgen.io.vasp.sets import MPHSEBSSet
+The goal of this first step is to obtain a highly accurate, converged ground state. This run will generate the `CHGCAR` and `WAVECAR` files, which are absolutely required for the subsequent band structure calculation.
 
-def generate_hse_kpoints():
-    if not os.path.exists("POSCAR"):
-        print("Error: POSCAR file not found in the current directory.")
-        return
+### The INCAR File
 
-    # 1. Load the fully relaxed crystal structure
-    structure = Structure.from_file("POSCAR")
+Below is the `INCAR` file optimized for an HSE06 static calculation. 
 
-    # 2. Define grid and path densities
-    # Adjust reciprocal_density to match the k-point grid of your standard SCF optimizations.
-    custom_kpoints = {
-        "reciprocal_density": 64,  # Controls the uniform grid density
-        "kpoints_line_density": 40 # Controls the resolution of the zero-weight path
-    }
+```text
+# HSE06 Functional Parameters
+LHFCALC = True
+GGA = Pe
+AEXX = 0.25
+HFSCREEN = 0.2
 
-    print("Calculating irreducible uniform points and high-symmetry path...")
-    
-    # 3. Initialize the HSE06 Band Structure Set
-    hse_set = MPHSEBSSet(
-        structure,
-        user_kpoints_settings=custom_kpoints
-    )
+# Electronic Convergence and Basis Set
+ENCUT = 520
+PREC = Accurate
+PRECFOCK = Normal
+LASPH = True
+LREAL = False
+EDIFF = 1e-06
+NELM = 200
+ALGO = All
 
-    # 4. Write the file
-    kpoints = hse_set.kpoints
-    kpoints.write_file("KPOINTS")
+# Smearing and Spin
+ISPIN = 1
+ISMEAR = 0
+SIGMA = 0.03
 
-    print("==========================================")
-    print("SUCCESS: 'KPOINTS' has been generated.")
-    print(f"Total k-points in this file: {kpoints.num_kpts}")
-    print("Check line 2 of the generated file to confirm this exact total.")
-    print("==========================================")
+# Ionic Relaxation (Static Calculation)
+IBRION = -1
+NSW = 0
 
-if __name__ == "__main__":
-    generate_hse_kpoints()
+# Output and Convergence Aids
+ICHARG = 2
+LCHARG = True
+LWAVE = True
+LELF = True
+LAECHG = True
+LMAXMIX = 4
+
+# Potential Outputs
+LVTOT = True
+LVHAR = True
