@@ -244,6 +244,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from pymatgen.io.vasp.outputs import Vasprun
 from pymatgen.electronic_structure.core import Spin
+from pymatgen.core.structure import Structure
+from pymatgen.symmetry.bandstructure import HighSymmKpath
 
 # 1. Load the raw data
 vr = Vasprun("vasprun.xml", parse_projected_eigen=True)
@@ -256,10 +258,42 @@ is_spin_polarized = Spin.down in bs.bands
 if is_spin_polarized:
     energies_down = bs.bands[Spin.down]
 
+# Load POSCAR to get high symmetry points and their fractional coordinates
+try:
+    structure = Structure.from_file("POSCAR")
+except FileNotFoundError:
+    print("POSCAR not found. Falling back to the final structure from vasprun.xml.")
+    structure = vr.final_structure
+
+# Generate standard high symmetry paths based on the structure's spacegroup
+kpath_generator = HighSymmKpath(structure)
+symm_kpoints = kpath_generator.kpath['kpoints']
+
+def find_kpoint_label(frac_coord, symm_dict, tol=1e-3):
+    """Finds the closest high symmetry point label for a given fractional coordinate."""
+    for label, coord in symm_dict.items():
+        diff = frac_coord - coord
+        # Wrap coordinates to account for periodic boundary conditions in reciprocal space
+        diff -= np.round(diff)
+        if np.linalg.norm(diff) < tol:
+            # Format label for matplotlib LaTeX rendering
+            if label.upper() == 'GAMMA' or label == r'\Gamma':
+                return r"$\Gamma$"
+            elif '_' in label:
+                # Formats subscripts properly, e.g., B_1 to $B_{1}$
+                parts = label.split('_')
+                return f"${parts[0]}_{{{parts[1]}}}$"
+            else:
+                return label
+    return "?"
+
 # 2. Dynamically scan the path for nodes based on distance anomalies
 x_dist = np.zeros(len(kpts_cart))
 segment_starts = [0]
-node_indices = [0]  # The start of the path is always the first node
+
+# tick_info stores tuples of (x_position, left_kpt_index, right_kpt_index)
+# This allows us to handle jump nodes that have two different symmetry labels
+tick_info = [(0.0, 0, 0)] 
 
 for i in range(1, len(kpts_cart)):
     dist = np.linalg.norm(kpts_cart[i] - kpts_cart[i-1])
@@ -268,13 +302,13 @@ for i in range(1, len(kpts_cart)):
         # Distance is 0: Duplicate point (Continuous Node)
         x_dist[i] = x_dist[i-1]
         segment_starts.append(i)
-        node_indices.append(i-1)
+        tick_info.append((x_dist[i], i-1, i))
         
     elif dist > 0.15:
         # Distance is large: Brillouin Zone Jump (Jump Node)
         x_dist[i] = x_dist[i-1]
         segment_starts.append(i)
-        node_indices.append(i-1)
+        tick_info.append((x_dist[i], i-1, i))
         
     else:
         # Normal step along the path
@@ -282,24 +316,24 @@ for i in range(1, len(kpts_cart)):
 
 # The end of the path is always the final node
 segment_starts.append(len(kpts_cart))
-node_indices.append(len(kpts_cart) - 1)
+tick_info.append((x_dist[-1], len(kpts_cart) - 1, len(kpts_cart) - 1))
 
 print(f"Total zero-weight points processed: {len(kpts_cart)}")
-print(f"Nodes dynamically detected: {len(node_indices)}")
+print(f"Nodes dynamically detected: {len(tick_info)}")
 
-# 3. Apply the LaTeX labels
-custom_labels = [
-    r"$\Gamma$", "L", r"$B_1 \mid B$", "Z", r"$\Gamma$", 
-    r"$X \mid Q$", "F", r"$P_1$", r"$Z \mid L$", "P"
-]
+# 3. Apply the LaTeX labels dynamically based on POSCAR symmetry
+custom_labels = []
+for pos, idx1, idx2 in tick_info:
+    label1 = find_kpoint_label(bs.kpoints[idx1].frac_coords, symm_kpoints)
+    label2 = find_kpoint_label(bs.kpoints[idx2].frac_coords, symm_kpoints)
+    
+    if idx1 == idx2 or label1 == label2:
+        custom_labels.append(label1)
+    else:
+        # Construct compound labels for Brillouin zone jumps (e.g., X | Q)
+        custom_labels.append(f"{label1} $\\mid$ {label2}")
 
-# Ensure the label count perfectly matches the detected nodes
-if len(node_indices) > len(custom_labels):
-    custom_labels.extend(["?"] * (len(node_indices) - len(custom_labels)))
-elif len(node_indices) < len(custom_labels):
-    custom_labels = custom_labels[:len(node_indices)]
-
-tick_positions = [x_dist[i] for i in node_indices]
+tick_positions = [info[0] for info in tick_info]
 
 # 4. Render the plot
 fig, ax = plt.subplots(figsize=(12, 8))
@@ -336,6 +370,7 @@ if is_spin_polarized:
     legend_labels.append('Spin Down')
 ax.legend(custom_lines, legend_labels, loc='lower left', fontsize=12)
 
-fig.savefig("HSE06_BandStructure.png", dpi=300, bbox_inches="tight")
-print("Success! Plot generated using distance anomalies.")
+fig.savefig("HSE06_BandStructure_Perfect.png", dpi=300, bbox_inches="tight")
+print("Success! Plot generated using POSCAR derived high symmetry labels.")
+
 ```
