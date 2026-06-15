@@ -370,7 +370,7 @@ if is_spin_polarized:
     legend_labels.append('Spin Down')
 ax.legend(custom_lines, legend_labels, loc='lower left', fontsize=12)
 
-fig.savefig("HSE06_BandStructure_Perfect.png", dpi=300, bbox_inches="tight")
+fig.savefig("HSE06_BandStructure.png", dpi=300, bbox_inches="tight")
 print("Success! Plot generated using POSCAR derived high symmetry labels.")
 
 ```
