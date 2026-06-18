@@ -1,4 +1,4 @@
-# 🧪 Tutorial 12: PyMatGen
+# 🧪 PyMatGen
 
 The **Python Materials Genomics (PyMatGen)** toolkit is one of the most powerful Python libraries in computational materials science.
 
