@@ -90,3 +90,5 @@ Where possible we should submit with non-profit publishers. These organisations 
 | Advanced Functional Materials | 19 |
 
 As you can see there are many, many options for getting work published so you don't have to worry about not getting published or about getting one or two rejections.
+
+**Congratulations! You are ready for [Tutorial 20](https://github.com/bmd-lab/tutorials/wiki/Funding-Opportunities)!**
