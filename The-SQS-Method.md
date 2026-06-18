@@ -1,4 +1,4 @@
-# 🔀 Tutorial 13: Introduction to SQS and Disordered Materials
+# 🔀 Introduction to SQS and Disordered Materials
 
 Disordered materials and alloys have atoms that are mixed randomly, not arranged in a perfect repeating pattern. That means there’s no long-range periodic order like in crystals. Instead of knowing exactly where each atom is, we can only describe the overall statistics — how often each type of atom shows up and where it's likely to be.
 
