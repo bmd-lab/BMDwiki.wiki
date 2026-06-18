@@ -135,5 +135,5 @@ $ tar -xcvf file.tar.gz
 
 You’ve now mastered **file transfer** with `scp` and learned how to **compress and decompress** files using `gzip`, `tar`, and `gunzip`! 🧠🗂️
 
-➡️ Next up: [**Tutorial 6**](https://github.com/bmd-lab/tutorials/wiki/Tutorial-06) – Keep going!
+➡️ Next up: [**Tutorial 6**](https://github.com/bmd-lab/tutorials/wiki/Working-on-the-TAU-Supercomputer) – Keep going!
 ```
