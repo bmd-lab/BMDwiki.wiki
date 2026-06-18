@@ -20,6 +20,6 @@ Introductory tutorials for new students.
 | Tutorial 15- Calculating Band Structures | [English](https://github.com/bmd-lab/tutorials/wiki/Calculating-Band-Structures) |
 | Tutorial 16- Working with the Materials Project | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-15) |
 | Tutorial 17- High-throughput computing on POWER | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-16) |
-| Tutorial 18- Publishing results | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-17) |
-| Tutorial 19- Funding opportunities | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-18) |
-| Tutorial 20- XtalOpt | [English](https://github.com/bmd-lab/tutorials/wiki/Tutorial-19-%E2%80%90-XtalOpt) |
+| Tutorial 18- XtalOpt | [English](https://github.com/bmd-lab/tutorials/wiki/Tutorial-19-%E2%80%90-XtalOpt) |
+| Tutorial 19- Publishing results | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-17) |
+| Tutorial 20- Funding opportunities | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-20) |
