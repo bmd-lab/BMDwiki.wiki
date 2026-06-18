@@ -168,5 +168,5 @@ $ find . -name "EXAMPLE"
 You’ve now learned the **basic commands** used to navigate a computer using **Bash**! 🐧  
 This skill forms the foundation for scripting, automation, and working with remote servers.
 
-➡️ Move on to [**Tutorial 3**](https://github.com/bmd-lab/tutorials/wiki/Tutorial-03) to keep learning!
+➡️ Move on to [**Tutorial 3**](https://github.com/bmd-lab/tutorials/wiki/Reading-&-Editing-Files) to keep learning!
 ```
