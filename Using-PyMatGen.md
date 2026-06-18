@@ -97,4 +97,4 @@ If you've reached this point:
 ✅ You can analyze symmetry and compare structures  
 ✅ You're ready for more advanced structure analysis!
 
-👉 Continue to [Tutorial 12](https://github.com/bmd-lab/tutorials/wiki/Python-Virtual-Environments)
+👉 Continue to [Tutorial 12](https://github.com/bmd-lab/tutorials/wiki/VASP)
