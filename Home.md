@@ -1,25 +1,26 @@
 # Tutorials
 Introductory tutorials for new students. 
 
-|Recommended order and title <img width=128/>|   Language   |                                             
+|New to Linux? <img width=128/>|   Language   |                                             
 | ---- | --- |
-| ---- New to Linux?
 | Tutorial 01- Installing linux (for Windows machines) | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-01)/[Hebrew](https://github.com/bmd-lab/tutorials/wiki/%D7%94%D7%93%D7%A8%D7%9B%D7%94-01) |
 | Tutorial 02- Navigating with linux | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-02)/[Hebrew](https://github.com/bmd-lab/tutorials/wiki/%D7%94%D7%93%D7%A8%D7%9B%D7%94-02) | 
 | Tutorial 03- Reading or editing files | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-03)/[Hebrew](https://github.com/bmd-lab/tutorials/wiki/%D7%94%D7%93%D7%A8%D7%9B%D7%94-03) |
 
-| ---- Need cluster access? <img width=128/>|   Language   | 
+| Need cluster access? <img width=128/>|   Language   | 
 | ---- | --- |
 | Tutorial 04- Connecting to other computers | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-04)/[Hebrew](https://github.com/bmd-lab/tutorials/wiki/%D7%94%D7%93%D7%A8%D7%9B%D7%94-04) |
 | Tutorial 05- Sending or receiving files | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-05)/[Hebrew](https://github.com/bmd-lab/tutorials/wiki/%D7%94%D7%93%D7%A8%D7%9B%D7%94-05) |
 | Tutorial 06- Working on the TAU supercomputer "POWER" | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-09) |
 | Tutorial 07- Options and outputs | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-06)/[Hebrew](https://github.com/bmd-lab/tutorials/wiki/%D7%94%D7%93%D7%A8%D7%9B%D7%94-06) |
 | Tutorial 08- Automating tasks | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-07)/[Hebrew](https://github.com/bmd-lab/tutorials/wiki/%D7%94%D7%93%D7%A8%D7%9B%D7%94-07) |
-| ---- Learning Python?
+
+| Learning Python? <img width=128/>|   Language   | 
 | Tutorial 9- Installing Python on POWER and your PC | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-10) |
 | Tutorial 10- Using Python | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-11) |
 | Tutorial 11- Using the Python Materials Genomics (PyMatGen) toolkit | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-12) |
-| ---- Ready for research?
+
+| Ready for research? <img width=128/>|   Language   | 
 | Tutorial 12- Using the Vienna Ab initio Simulation Package (VASP)  | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-08)|
 | Tutorial 13- The Special Quasirandom Structures (SQS) Method | [English](https://github.com/bmd-lab/tutorials/wiki/Tutorial-13) |
 | Tutorial 14- Universal Structure Predictor: Evolutionary Xtallography (USPEX) | [English](https://github.com/bmd-lab/tutorials/wiki/tutorial-14) |
