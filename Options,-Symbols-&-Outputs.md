@@ -142,4 +142,3 @@ This uses `ls` to list files and `wc -l` to count the lines (i.e. number of item
 You've now learned how to use **flags**, **wildcards**, **symbolic shortcuts**, and how to **redirect or pipe command output** — powerful tools that will make your Linux experience much more flexible and efficient! 🚀
 
 ➡️ Continue to [**Tutorial 8**](https://github.com/bmd-lab/tutorials/wiki/Automating-Tasks-in-the-Shell)
-```
