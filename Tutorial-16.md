@@ -95,4 +95,4 @@ This script:
 
 🎉 **Congratulations! You’ve learned how to use the Materials Project API and generate ready-to-run VASP jobs!**
 
-👉 You’re now ready for [Tutorial 16](https://github.com/bmd-lab/tutorials/wiki/Tutorial-16)!
+👉 You’re now ready for [Tutorial 16](https://github.com/bmd-lab/tutorials/wiki/Tutorial-17)!
