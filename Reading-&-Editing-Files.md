@@ -137,5 +137,5 @@ $ sed 's/oldstring/newstring/' filename > newfilename
 ## 🎉 Congratulations!
 
 You’ve now learned how to **view**, **search**, and **edit** files from the command line!  
-You're ready to move on and learn how to connect to remote computers, including the **Tel Aviv University server**, in [**Tutorial 4**](https://github.com/bmd-lab/tutorials/wiki/Tutorial-04).
+You're ready to move on and learn how to connect to remote computers, including the **Tel Aviv University server**, in [**Tutorial 4**](https://github.com/bmd-lab/tutorials/wiki/Connecting-to-Other-Computers).
 ```
