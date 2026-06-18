@@ -68,5 +68,5 @@ you should connect **without entering your password**, as long as you're connect
 
 You’ve successfully learned how to **connect to the TAU server** — both with and without typing your password every time! 🧠💻
 
-➡️ Now you're ready to learn how to **send and receive files** in [**Tutorial 5**](https://github.com/bmd-lab/tutorials/wiki/Tutorial-05)
+➡️ Now you're ready to learn how to **send and receive files** in [**Tutorial 5**](https://github.com/bmd-lab/tutorials/wiki/Sending,-Receiving-&-Compressing-Files)
 ```
