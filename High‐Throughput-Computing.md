@@ -155,3 +155,5 @@ for f in */; do
     fi
 done
 ```
+
+**Congratulations! You are ready for [Tutorial 19](https://github.com/bmd-lab/tutorials/wiki/Publishing-results)!**
