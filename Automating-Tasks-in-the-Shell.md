@@ -151,4 +151,4 @@ Each new line needs its own `#` if you want to keep commenting.
 
 You’ve learned how to **automate tasks**, use **loops**, write **conditions**, and **comment** your scripts effectively. 🧠💻
 
-➡️ Time to move on to [**Tutorial 8**](https://github.com/bmd-lab/tutorials/wiki/Tutorial-08)!
+➡️ Time to move on to [**Tutorial 9**](https://github.com/bmd-lab/tutorials/wiki/Python-Virtual-Environments)!
