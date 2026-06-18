@@ -17,7 +17,7 @@ On most Linux systems, the shell program is called **Bash**, which stands for **
 Commands are typed into the terminal and executed by pressing `Enter`.  
 In these tutorials, we’ll use a `$` symbol to indicate a command you should type — **but don’t include the `$` when you copy-paste!**
 
-💡 If you installed Ubuntu from [**Tutorial 1**](https://github.com/bmd-lab/tutorials/wiki/Tutorial-1), your prompt will look like:
+💡 If you installed Ubuntu from [**Tutorial 1**](https://github.com/bmd-lab/tutorials/wiki/Installing-Linux-on-Windows), your prompt will look like:
 
 ```bash
 $ 
