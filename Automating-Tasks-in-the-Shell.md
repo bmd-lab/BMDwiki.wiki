@@ -2,7 +2,7 @@
 
 Bash allows you to automate tasks directly from the command line.  
 The easiest way to get started is to use `vim` to write **bash scripts** and then execute them.  
-(See [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Tutorial-3) for how to edit files with `vim`.)
+(See [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Reading-&-Editing-Files) for how to edit files with `vim`.)
 
 ---
 
