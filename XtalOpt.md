@@ -266,4 +266,4 @@ XtalOpt stops based on the number of structural evaluations rather than hard gen
 * `maxNumStructures`: A computational safety limit to prevent the search from running indefinitely if it fails to converge.
 
 ***
-🎉 **Congratulations! You are ready to start running XtalOpt!**
+🎉 **Congratulations! You are ready to start running XtalOpt! You can move on to [Tutorial 16](https://github.com/bmd-lab/tutorials/wiki/Calculating-Band-Structure-in-VASP)!**
