@@ -212,4 +212,4 @@ Comment out the other with `#`.
 
 🎉 Congratulations! You now know how to work with the POWER cluster.
 
-Continue to [Tutorial 10](https://github.com/bmd-lab/tutorials/wiki/Tutorial-10) 🚀
+Continue to [Tutorial 7](https://github.com/bmd-lab/tutorials/wiki/Options,-Symbols-&-Outputs) 🚀
