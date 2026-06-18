@@ -377,4 +377,4 @@ TiO2
 
 ---
 
-🎉 **Congratulations! You are ready for [Tutorial 15](https://github.com/bmd-lab/tutorials/wiki/Tutorial-15)!**
+🎉 **Congratulations! You are ready for [Tutorial 15](https://github.com/bmd-lab/tutorials/wiki/XtalOpt)!**
