@@ -4,6 +4,8 @@ Calculating band structures with hybrid functionals like HSE06 in VASP is comput
 
 This tutorial walks you through the process, starting with the crucial first step: generating the converged ground-state charge density and wavefunctions.
 
+> ⚠️ **Notice:** These calculations should be performed on relaxed primitive unit cells. 
+
 ## Prerequisites and Best Practices
 
 Before starting the Self-Consistent Field (SCF) calculation, ensure you have addressed the following:
