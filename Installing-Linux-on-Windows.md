@@ -68,4 +68,4 @@ Mac and Linux already come with a terminal that supports Bash. Just open your **
 Congratulations! 🥳  
 You now have access to a full Linux terminal running **Bash** on your machine.
 
-➡️ Head to [**Tutorial 2**](https://github.com/bmd-lab/tutorials/wiki/Navigating-with-Linux) to continue your journey.
+➡️ Head to [**Tutorial 2**](https://github.com/bmd-lab/BMDwiki/wiki/Navigating-with-Linux) to continue your journey.

@@ -157,6 +157,6 @@ These are directions, not promises about current functionality.
 
 ## Related tutorials
 
-- [Working on the TAU Supercomputer](https://github.com/bmd-lab/tutorials/wiki/Working-on-the-TAU-Supercomputer)
-- [High-throughput computing on POWER](https://github.com/bmd-lab/tutorials/wiki/High%E2%80%90Throughput-Computing)
-- [Using PyMatGen](https://github.com/bmd-lab/tutorials/wiki/Using-PyMatGen)
+- [Working on the TAU Supercomputer](https://github.com/bmd-lab/BMDwiki/wiki/Working-on-the-TAU-Supercomputer)
+- [High-throughput computing on POWER](https://github.com/bmd-lab/BMDwiki/wiki/High%E2%80%90Throughput-Computing)
+- [Using PyMatGen](https://github.com/bmd-lab/BMDwiki/wiki/Using-PyMatGen)

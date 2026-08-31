@@ -2,7 +2,7 @@
 
 Bash allows you to automate tasks directly from the command line.  
 The easiest way to get started is to use `vim` to write **bash scripts** and then execute them.  
-(See [Tutorial 3](https://github.com/bmd-lab/tutorials/wiki/Reading-&-Editing-Files) for how to edit files with `vim`.)
+(See [Tutorial 3](https://github.com/bmd-lab/BMDwiki/wiki/Reading-&-Editing-Files) for how to edit files with `vim`.)
 
 ---
 
@@ -151,4 +151,4 @@ Each new line needs its own `#` if you want to keep commenting.
 
 You’ve learned how to **automate tasks**, use **loops**, write **conditions**, and **comment** your scripts effectively. 🧠💻
 
-➡️ Time to move on to [**Tutorial 9**](https://github.com/bmd-lab/tutorials/wiki/Python-Virtual-Environments)!
+➡️ Time to move on to [**Tutorial 9**](https://github.com/bmd-lab/BMDwiki/wiki/Python-Virtual-Environments)!

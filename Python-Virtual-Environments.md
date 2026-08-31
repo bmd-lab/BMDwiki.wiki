@@ -142,4 +142,4 @@ mamba deactivate
 
 You now have working Python virtual environments on both your **Mac** 🍏 and the **POWER cluster** ⚙️. Enjoy clean and reproducible scientific computing!
 
-➡️ Move on to [Tutorial 10](https://github.com/bmd-lab/tutorials/wiki/Using-Python) for the next step in your journey! 🚀
+➡️ Move on to [Tutorial 10](https://github.com/bmd-lab/BMDwiki/wiki/Using-Python) for the next step in your journey! 🚀

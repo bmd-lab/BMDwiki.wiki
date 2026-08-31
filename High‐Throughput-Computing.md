@@ -4,7 +4,7 @@ If you want to run more than a hundred or so calculations you enter the realm of
 
 ## High-throughput submitting jobs 
 
-Here is an example of a submitter script. Assuming you prepare all the necessary files for calculations in separate folders beneath the directory you are in now (see [tutorial 14](https://github.com/bmd-lab/tutorials/wiki/tutorial-14)), you can run the following code as a file in a TMUX session (see [tutorial 9](https://github.com/bmd-lab/tutorials/wiki/tutorial-9)). 
+Here is an example of a submitter script. Assuming you prepare all the necessary files for calculations in separate folders beneath the directory you are in now (see [tutorial 14](https://github.com/bmd-lab/BMDwiki/wiki/Crystal-Structure-Prediction-Using-USPEX)), you can run the following code as a file in a TMUX session (see [tutorial 9](https://github.com/bmd-lab/BMDwiki/wiki/Working-on-the-TAU-Supercomputer)).
 
 ```bash
 #!/bin/bash
@@ -156,4 +156,4 @@ for f in */; do
 done
 ```
 
-**Congratulations! You are ready for [Tutorial 19](https://github.com/bmd-lab/tutorials/wiki/Publishing-results)!**
+**Congratulations! You are ready for [Tutorial 19](https://github.com/bmd-lab/BMDwiki/wiki/Publishing-results)!**

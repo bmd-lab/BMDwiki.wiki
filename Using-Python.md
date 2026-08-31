@@ -181,4 +181,4 @@ You now understand the basics of:
 - 📦 Modules
 
 You're ready to move on to  
-👉 [Tutorial 11](https://github.com/bmd-lab/tutorials/wiki/Using-PyMatGen) for the next step in your programming journey! 🚀
+👉 [Tutorial 11](https://github.com/bmd-lab/BMDwiki/wiki/Using-PyMatGen) for the next step in your programming journey! 🚀

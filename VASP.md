@@ -135,4 +135,4 @@ Congrats! 🥳 You’ve now learned the basics of setting up a VASP calculation 
 - 🧪 `POTCAR`
 
 Ready to run it on a supercomputer? 🚀 Head over to  
-👉 [Tutorial 13](https://github.com/bmd-lab/tutorials/wiki/The-SQS-Method)
+👉 [Tutorial 13](https://github.com/bmd-lab/BMDwiki/wiki/The-SQS-Method)
