@@ -32,3 +32,4 @@ Introductory tutorials for new students.
 | Tutorial 18- High-throughput computing on POWER | [English](https://github.com/bmd-lab/tutorials/wiki/High%E2%80%90Throughput-Computing) |
 | Tutorial 19- Publishing results | [English](https://github.com/bmd-lab/tutorials/wiki/Publishing-results) |
 | Tutorial 20- Funding opportunities | [English](https://github.com/bmd-lab/tutorials/wiki/Funding-Opportunities) |
+| BMD Agent | [English](https://github.com/bmd-lab/tutorials/wiki/BMD-Agent) |
