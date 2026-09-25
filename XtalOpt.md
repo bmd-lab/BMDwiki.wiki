@@ -11,12 +11,14 @@ While USPEX relies on strict generational steps, XtalOpt provides a flexible alt
 To run XtalOpt via the command line on the Slurm cluster, you must first bypass a known SSH deadlock issue by setting up passwordless localhost access.
 
 ### 🧾 Step 1: Passwordless Localhost
-Run these commands to generate an RSA key and authorize yourself so the background process can submit jobs silently. 
+Run these commands to generate a passphrase-protected RSA key and authorize yourself so the background process can submit jobs through your SSH agent.
 
 **Note:** It is possible that an SSH key already exists for your account. If the first command asks to overwrite an existing key, there is no need to create a new one. Just type `n` and proceed to the next commands.
 
 ```bash
-ssh-keygen -t rsa -N "" -f ~/.ssh/id_rsa
+ssh-keygen -t rsa -f ~/.ssh/id_rsa
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_rsa
 cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
 ```

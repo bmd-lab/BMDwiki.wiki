@@ -40,7 +40,9 @@ $ ssh-keygen -t rsa
 ```
 
 - When prompted for a file to save the key, press `Enter` to accept the default.
-- When prompted for a passphrase, you can leave it empty and press `Enter` twice.
+- When prompted for a passphrase, choose a strong passphrase for your personal key. An SSH agent can remember it during your session.
+
+Use an unencrypted key only for narrowly scoped automation when the deployment and security model explicitly require it. Do not use an unencrypted personal login key by default.
 
 This creates a public/private key pair in your `~/.ssh` directory.
 

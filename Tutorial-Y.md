@@ -193,7 +193,7 @@ If not, double-check the following:
 
 You're connected to VPN (if your HPC requires it)
 
-key_path is correct and your private key has no passphrase (or use an agent)
+`key_path` is correct and your passphrase-protected private key is loaded into an SSH agent
 
 The hostname and username are accurate
 
