@@ -157,20 +157,16 @@ In a complete basis this would not matter. In a truncated basis, the total
 energy depends on how complete the basis is, and the stress (the derivative of
 the energy with respect to strain) picks up a contribution from that
 dependence rather than from the physics. This spurious contribution is the
-**Pulay stress**. It can be estimated from how the energy depends on the
-cutoff,
-
-σ<sub>Pulay</sub> ≈ (2/3) (*E*<sub>cut</sub> / Ω) ∂*E*/∂*E*<sub>cut</sub>,
-
-where Ω is the cell volume. Because the energy decreases as the cutoff
-increases, this term acts to shrink the cell, so relaxations at too low a
-cutoff tend to underestimate the equilibrium volume.
+**Pulay stress**. Its size depends on how strongly the total energy still
+changes with the cutoff. Because the energy decreases as the basis grows, the
+Pulay stress acts to shrink the cell, so relaxations at too low a cutoff tend
+to underestimate the equilibrium volume.
 
 Two things reduce it:
 
 - **A cutoff well above the POTCAR's recommended `ENMAX`.** The closer the
-  basis is to complete, the smaller ∂*E*/∂*E*<sub>cut</sub> and so the smaller
-  the Pulay stress.
+  basis is to complete, the less the energy depends on the cutoff, and so the
+  smaller the Pulay stress.
 - **Restarting the relaxation.** A new run rebuilds the plane-wave set for the
   current cell at the nominal cutoff. If the first relaxation changed the
   volume substantially, the second relaxation corrects the structure with a

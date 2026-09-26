@@ -42,9 +42,9 @@ the Workflows page; this page explains the settings *inside* each stage.
 ## Provenance
 
 - Reference structure: Si
-- BMD Compute commit: *to be added*
-- pymatgen version: *to be added*
-- atomate2 version: *to be added*
+- These reference inputs were generated from BMD Compute on 26 September 2026.
+  The exact BMD Compute version and dependency versions (for example pymatgen
+  and atomate2) were not retained with this snapshot.
 
 ## Reference INCARs by workflow
 

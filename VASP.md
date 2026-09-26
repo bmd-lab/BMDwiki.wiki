@@ -279,16 +279,27 @@ of the whole workflow; see
 These settings change how the work is split across processors. They should
 change speed and memory use, not results.
 
-- `NCORE`: Number of **MPI ranks per band group** (recommended instead of `NPAR` in VASP 6).
+- `NCORE`: Number of **MPI ranks that work together on a single band** (one
+  band group). The examples on this wiki use `NCORE`; see the note on `NPAR`
+  below.
   - Choose a divisor of your ranks per k-point group (e.g. 2–6).
 - `KPAR`: Parallelization across **k-points**.
   - Must divide both the number of k-points and the total MPI ranks.
   - Safe to use in VASP 6; differences in energy are only roundoff-level.
 
-📌 **Note:**
-Older tutorials often suggested `NPAR`. In VASP 6, `NCORE` is the recommended
-way to set band parallelisation (`NPAR` and `NCORE` are two ways of setting the
-same thing, so set only one). Combine it with `KPAR` for efficient scaling.
+📌 **Note on `NPAR`:**
+Older tutorials often set `NPAR` instead of `NCORE`. Both control the same
+part of VASP's parallel decomposition, the way the MPI ranks within one
+k-point group are split over bands, but they specify it differently:
+
+- `NCORE` sets how many ranks work together on each band (the size of a band
+  group);
+- `NPAR` sets how many band groups there are.
+
+For a given number of ranks per k-point group, choosing one therefore fixes
+the other (roughly, `NPAR` × `NCORE` = ranks per k-point group). Use `NCORE`,
+as in our examples, and do not set both in the same `INCAR`. Combine it with
+`KPAR` for efficient scaling.
 
 ---
 
