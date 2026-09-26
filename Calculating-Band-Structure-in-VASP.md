@@ -6,6 +6,14 @@ This tutorial walks you through the process, starting with the crucial first ste
 
 > ⚠️ **Notice:** These calculations should be performed on relaxed primitive unit cells. 
 
+> 📘 **Educational/manual workflow.** This page teaches how a hybrid-functional
+> band structure is set up by hand. The workflow and `INCAR` settings below are a
+> worked teaching example for bulk silicon, not BMD Compute settings. BMD Compute
+> is authoritative for how BMD VASP calculations are generated and executed; if
+> a setting here differs from BMD Compute, BMD Compute takes precedence. For the
+> HSE06 `INCAR`s BMD Compute generates, see
+> [BMD Compute INCARs](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-INCARs).
+
 ## Prerequisites and Best Practices
 
 Before starting the Self-Consistent Field (SCF) calculation, ensure you have addressed the following:
@@ -53,7 +61,7 @@ Gamma
 
 ### The INCAR File
 
-Below is the `INCAR` file optimized for an HSE06 static calculation. 
+Below is an example `INCAR` for this manual HSE06 static calculation.
 
 ```text
 # HSE06 Functional Parameters
@@ -105,7 +113,7 @@ Understanding the parameters in the `INCAR` file is crucial for a successful hyb
 * **`HFSCREEN = 0.2`**: Defines the range-separation (screening) parameter to 0.2 Å^-1. 
 
 #### 2. Precision and Basis Set Settings
-* **`ENCUT = 520`**: The plane-wave cutoff energy. Always check your specific POTCAR recommendations, but 520 eV is generally a safe, high-quality default.
+* **`ENCUT = 520`**: The plane-wave cutoff energy. Always check your specific POTCAR recommendations, but 520 eV is a common high-quality choice for this example.
 * **`PREC = Accurate`**: Ensures a fine FFT grid is used to avoid aliasing errors, which is critical for accurate forces and stresses.
 * **`PRECFOCK = Normal`**: Controls the FFT grid for the exact exchange calculation. `Normal` provides an excellent balance of accuracy and computational cost.
 * **`LASPH = True`**: Includes non-spherical contributions within the PAW spheres. This is absolutely essential for accurate band gaps in hybrid calculations, especially for d-block and f-block elements.

@@ -23,7 +23,7 @@ Introductory tutorials for new students.
 
 | Ready for research? <img width=128/>|   Language   | 
 | ---- | --- |
-| Tutorial 12- Using the Vienna Ab initio Simulation Package (VASP)  | [English](https://github.com/bmd-lab/BMDwiki/wiki/VASP)|
+| Tutorial 12- VASP fundamentals (Vienna Ab initio Simulation Package)  | [English](https://github.com/bmd-lab/BMDwiki/wiki/VASP)|
 | Tutorial 13- The Special Quasirandom Structures (SQS) Method | [English](https://github.com/bmd-lab/BMDwiki/wiki/The-SQS-Method) |
 | Tutorial 14- Universal Structure Predictor: Evolutionary Xtallography (USPEX) | [English](https://github.com/bmd-lab/BMDwiki/wiki/Crystal-Structure-Prediction-Using-USPEX) |
 | Tutorial 15- XtalOpt | [English](https://github.com/bmd-lab/BMDwiki/wiki/XtalOpt) |
@@ -35,4 +35,7 @@ Introductory tutorials for new students.
 
 | BMD tools <img width=128/>|   Language   |
 | ---- | --- |
+| BMD Compute Workflows | [English](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Workflows) |
+| BMD Compute INCARs | [English](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-INCARs) |
+| BMD Compute Advanced Options | [English](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Advanced-Options) |
 | BMD Agent | [English](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Agent) |

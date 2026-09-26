@@ -34,7 +34,7 @@ infrastructure, for example:
 - Why did my PowerSLURM calculation terminate?
 - How does this run compare with another one?
 - What can BMD Compute currently execute?
-- What methodology has BMD actually validated?
+- What settings does BMD Compute generate for a calculation?
 - Has the group calculated something related before?
 - Eventually: can approved institutional literature or database tools find
   prior work on this material?
@@ -46,23 +46,23 @@ integrations and should not be assumed to work in every deployment.
 
 ## How the BMD sources fit together
 
-- BMD Compute - the current executable calculation implementation. It describes
-  what calculation stages and workflows the application can actually run.
+- BMD Compute - the executable calculation implementation. It decides what
+  calculation stages and workflows run, and with which settings.
 - PowerSLURM and VASP artifacts - evidence of what physically executed and what
   files or results were produced.
-- BMDex - curated BMD methodology, validation evidence, datasets, reusable
-  scientific resources, scripts, examples, and approved scientific tools. This
-  may include API or search utilities where appropriate; it is more than a
-  methodology database.
+- BMDex - curated supporting data, evidence and tools: datasets, reference
+  evidence, reusable scientific resources, scripts, examples, and approved
+  scientific tools, including API or search utilities where appropriate.
 - BMDwiki - tutorials, explanations, onboarding, and historical or contextual
-  guidance. It is useful for learning, but it is not authoritative over BMD
+  guidance. Its examples are for learning; it is not authoritative over BMD
   Compute or BMDex.
 - BMD Agent - observes and reasons across these sources while preserving
   provenance and authority boundaries.
 
-BMD Compute can say what is executable. BMDex is the place for curated
-scientific evidence, reusable tools, validation state, and lab-controlled
-resources. BMDwiki explains things for people.
+BMD Compute is authoritative for how BMD VASP calculations are
+generated and executed. BMDex supplies curated supporting data, evidence and
+tools. Scientific validation and adoption are separate human review. BMDwiki explains
+things for people.
 
 ## What Agent tries to separate
 
@@ -90,26 +90,60 @@ important distinctions clear, for example:
 
 - an ML prediction is not a DFT result;
 - a completed calculation is not automatically a validated calculation;
-- a workflow implementation is not evidence that the workflow has been adopted
-  as BMD methodology;
+- a tutorial example, or a calculation set up outside BMD Compute, does not
+  show how BMD Compute generates calculations;
 - absence from a database does not prove novelty;
 - negative formation energy is not the same as thermodynamic stability against
   competing phases.
 
 ## Command-line use
 
-Where BMD Agent is installed and configured, the command is:
+Where BMD Agent is installed and configured, the normal interface is three
+forms:
 
 ```bash
-bmd-agent
+bmd-agent            # analyse the calculation in the current directory
+bmd-agent JOB_ID     # inspect a SLURM job
+bmd-agent PATH       # analyse a calculation or workflow at PATH
 ```
 
-With no command, it displays the status of configured BMD repositories.
+- No target - analyses the calculation in your current working directory.
+- `JOB_ID` - a SLURM job ID (a positive whole number). Agent inspects that job
+  and links it to its BMD Compute run when the available evidence allows.
+- `PATH` - an existing calculation or workflow directory on the machine where
+  you run `bmd-agent`, for example a local or copied calculation.
 
-Common commands:
+For example:
+
+```bash
+cd /path/to/calculation
+bmd-agent
+
+bmd-agent 21853598
+bmd-agent ./copied-calculation
+```
+
+By default Agent prints a short diagnosis. Add `--verbose` to any of the three
+forms for the detailed evidence, including provenance, parser limitations and
+scheduler accounting:
+
+```bash
+bmd-agent --verbose
+bmd-agent 21853598 --verbose
+bmd-agent ./copied-calculation --verbose
+```
+
+For job inspection, `--profile` adds developer-oriented performance telemetry;
+you do not need it for normal use.
+
+### Advanced usage
+
+Expert subcommands remain available for specific tasks. You do not need
+them for normal use:
 
 ```bash
 bmd-agent status
+bmd-agent job <SLURM_JOB_ID> [--trajectory-json | --verbose [--profile] | --profile]
 bmd-agent queue
 bmd-agent compute
 bmd-agent structure <remote-directory>
@@ -118,11 +152,13 @@ bmd-agent compare-runs <flow-a> <flow-b> [<flow-c> ...]
 bmd-agent diagnose-run <remote-flow-root>
 ```
 
-What they are for:
+What the advanced subcommands are for:
 
 - `status` - check the configured BMD repositories that Agent is allowed to
   inspect.
 - `queue` - summarize the configured BMD PowerSLURM queue view.
+- `job` - the explicit form of `bmd-agent JOB_ID`, with extra output options
+  such as `--trajectory-json`.
 - `compute` - show what BMD Compute currently advertises as executable.
 - `structure` - read structural information from an authorized remote
   calculation directory.
@@ -136,7 +172,7 @@ What they are for:
 calculation will converge, or as a claim that adding walltime will solve the
 problem.
 
-Remote path commands read only from authorized PowerSLURM locations.
+The remote-path subcommands read only from authorized PowerSLURM locations.
 
 ## Permissions and future direction
 
