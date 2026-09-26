@@ -1,8 +1,8 @@
 # ⚛️ VASP — fundamentals
 
 This tutorial introduces the basics of **VASP** (the Vienna Ab initio Simulation
-Package): the four input files, what VASP does during a run, and the `INCAR`
-settings you will meet most often. It uses a simple FCC silicon crystal as a
+Package): the four input files, the density-functional physics VASP solves, and
+the `INCAR` settings you will meet most often. It uses a simple FCC silicon crystal as a
 teaching example. 🧪
 
 > 📘 **Teaching page.** The examples on this page are simplified for learning.
@@ -30,28 +30,140 @@ All four are **required** for VASP to run properly. Let's look at them one by on
 
 ---
 
-## 🔁 What VASP Does During a Run
+## 🔬 The Physics VASP Solves
 
-A VASP calculation is built from two nested loops.
+VASP is a plane-wave implementation of **Kohn–Sham density functional theory
+(DFT)**. Knowing what is being approximated, and where, is what lets you choose
+and check its settings.
 
-1. **The electronic (SCF) loop.** For fixed atomic positions, VASP searches
-   for the ground-state electron density self-consistently: it guesses a
-   density, builds the potential, solves for the wavefunctions, forms a new
-   density and repeats. Each pass is one *electronic step*. The loop stops when
-   the total energy changes by less than `EDIFF` between steps, or after `NELM`
-   steps.
-2. **The ionic loop.** Once the electrons are converged, VASP computes the
-   forces on the atoms (and the stress on the cell). In a relaxation it moves
-   the atoms (and, if requested, the cell) and starts a new electronic loop.
-   Each pass is one *ionic step*. The loop stops when the `EDIFFG` criterion is
-   met, or after `NSW` steps.
+### Kohn–Sham DFT in one paragraph
 
-A **static** (single-point) calculation has only the electronic loop
-(`NSW = 0`). A **relaxation** (geometry optimisation) repeats both.
+Within the Born–Oppenheimer approximation the nuclei are fixed point charges,
+and the problem is the ground state of the interacting electrons in their
+potential. Hohenberg and Kohn showed that the ground-state energy is a
+functional of the electron density *n*(**r**) alone. Kohn and Sham made this
+practical by mapping the interacting system onto non-interacting electrons
+moving in an effective potential,
 
-You can follow both loops in the `OSZICAR` file: each electronic step is one
-line, and each completed ionic step is summarised on a line starting with its
-step number.
+*v*<sub>eff</sub>(**r**) = *v*<sub>ext</sub>(**r**) + *v*<sub>H</sub>[*n*](**r**) + *v*<sub>xc</sub>[*n*](**r**),
+
+the external (ionic), Hartree and exchange–correlation potentials. Solving the
+single-particle Kohn–Sham equations gives orbitals ψ<sub>*i*</sub>, and the
+density is built from the occupied orbitals. Because *v*<sub>eff</sub> depends
+on *n*, which depends on the orbitals, the equations must be solved
+**self-consistently**.
+
+### Exchange–correlation: the approximation you choose
+
+All the many-body physics beyond the classical Hartree term is in the
+exchange–correlation functional *E*<sub>xc</sub>[*n*], which is not known
+exactly. The choice of functional is a **physical approximation**, not a
+numerical setting:
+
+- **LDA** depends only on the local density.
+- **GGA** also depends on its gradient. **PBE** (`GGA = PE` in VASP) is the most
+  widely used GGA in solids.
+- **meta-GGAs** (for example r²SCAN) add the kinetic-energy density.
+- **Hybrid functionals** replace a fraction of semilocal exchange with exact
+  (Hartree–Fock, or Fock) exchange, which is built from the orbitals rather than
+  the density. **HSE06** uses a fraction of 0.25 (`AEXX`) and applies it only at
+  short range: the Coulomb interaction is split with a screening parameter μ
+  (`HFSCREEN`, in Å⁻¹), and only the short-range part is treated exactly.
+
+Semilocal functionals such as PBE commonly underestimate semiconductor band
+gaps, in part because of self-interaction error. Hybrids often improve gaps,
+but the exact-exchange operator is non-local and couples pairs of orbitals at
+pairs of k-points, so it is far more expensive.
+
+### Plane waves and the cutoff energy
+
+In a crystal, Bloch's theorem lets each orbital be written as a plane wave
+times a lattice-periodic function, which VASP expands in plane waves labelled
+by reciprocal-lattice vectors **G**:
+
+ψ<sub>*n***k**</sub>(**r**) = Σ<sub>**G**</sub> *c*<sub>*n***k**,**G**</sub> e<sup>*i*(**k**+**G**)·**r**</sup>.
+
+The sum is truncated by keeping only plane waves with kinetic energy
+ħ²|**k**+**G**|²/2*m* below the cutoff `ENCUT`. This is a **basis-set
+truncation**: raising `ENCUT` enlarges the basis and, by the variational
+principle, lowers the total energy towards its complete-basis limit. The number
+of plane waves grows roughly as (cell volume) × `ENCUT`<sup>3/2</sup>, so cost
+rises quickly with both.
+
+Near the nuclei, valence orbitals oscillate rapidly and would need an enormous
+number of plane waves. VASP avoids this with the **projector augmented-wave
+(PAW)** method: core electrons are frozen, and the valence orbitals are
+represented by smooth functions plus atom-centred corrections. The `POTCAR`
+supplies these PAW datasets, each with a recommended minimum cutoff, `ENMAX`.
+
+Because the plane-wave basis is tied to the cell rather than to the atoms,
+moving atoms does not change the basis, but changing the cell does. That
+distinction matters when the cell is relaxed; see
+[BMD Compute Workflows](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Workflows).
+
+### Reciprocal-space sampling
+
+Densities and energies involve integrals over the first Brillouin zone. VASP
+replaces them by weighted sums over a finite **k-point mesh** (usually
+Monkhorst–Pack or Γ-centred), and uses crystal symmetry to reduce the mesh to
+the **irreducible** k-points it actually computes (listed in `IBZKPT`).
+Larger real-space cells have smaller Brillouin zones and need fewer k-points.
+Metals are the hard case: their occupations change abruptly at the Fermi
+surface, so the integrand is discontinuous and converges slowly with mesh
+density.
+
+### Occupations and smearing
+
+At zero temperature each state is either full or empty. On a finite k-mesh,
+that step function makes metals converge badly, so VASP can broaden the
+occupations:
+
+- **Gaussian** (`ISMEAR = 0`) or **Fermi–Dirac** (`ISMEAR = -1`) smearing
+  replaces the step by a smooth function of width `SIGMA`. The quantity then
+  minimised is a free energy that includes a fictitious electronic entropy
+  term; `OUTCAR` also reports an estimate extrapolated to `SIGMA` → 0.
+- **Methfessel–Paxton** (`ISMEAR` = 1, 2) is designed for metals; it can give
+  unphysical occupations in gapped systems.
+- The **tetrahedron method with Blöchl corrections** (`ISMEAR = -5`) instead
+  interpolates the bands linearly within tetrahedra of the k-mesh. It gives
+  accurate total energies and densities of states without a smearing width
+  (`SIGMA` is ignored), but it needs a uniform mesh and is not suited to
+  relaxing metals.
+
+### The self-consistent field (SCF) cycle
+
+For a fixed structure, VASP iterates:
+
+1. start from a trial density (for example a superposition of atomic
+   densities, `ICHARG = 2`);
+2. build *v*<sub>eff</sub>[*n*];
+3. partially diagonalise the Kohn–Sham Hamiltonian iteratively for the lowest
+   bands (Davidson or RMM-DIIS, chosen with `ALGO`);
+4. form a new density from the occupied orbitals and mix it with previous
+   densities (Pulay/Broyden mixing) for stability;
+5. repeat until the total-energy change between steps is below `EDIFF`, or
+   until `NELM` steps have been used.
+
+Each pass is an **electronic step**. A calculation that hits `NELM` has not
+converged, and its energy and forces should not be trusted.
+
+### Forces, stresses and ionic relaxation
+
+Once the electrons are self-consistent, VASP computes the **forces**
+**F**<sub>*I*</sub> = −∂*E*/∂**R**<sub>*I*</sub> on each nucleus (via the
+Hellmann–Feynman theorem plus PAW corrections) and the **stress**, the
+derivative of the energy with respect to strain. Forces are sensitive to
+residual SCF error, which is why relaxations need a tight `EDIFF`.
+
+A **relaxation** (geometry optimisation) uses these derivatives to move the
+nuclei, and optionally the cell, downhill on the Born–Oppenheimer energy
+surface. Each move starts a new SCF cycle; each move is an **ionic step**. The
+loop stops when the `EDIFFG` criterion is met or after `NSW` steps. A
+**static** (single-point) calculation has only the SCF cycle (`NSW = 0`).
+
+You can follow both loops in `OSZICAR`: each electronic step is one line, and
+each completed ionic step is summarised on a line starting with its step
+number.
 
 ---
 
@@ -88,43 +200,37 @@ There are over 600 possible parameters! Explore them all in the [VASP Manual](ht
 
 ### ⚡ Plane-Wave Cutoff: `ENCUT` and `PREC`
 
-VASP expands the wavefunctions in plane waves up to a kinetic-energy cutoff,
-`ENCUT` (in eV). A higher cutoff means a larger, more complete basis: more
-accurate, but slower.
+`ENCUT` (in eV) is the basis-set truncation described above.
 
-- Every `POTCAR` lists a recommended minimum, `ENMAX`. Use at least this value,
-  and more when you need accurate stresses or relaxations of the cell.
+- Use at least the largest `ENMAX` among your `POTCAR`s, and more when you need
+  accurate stresses or relaxations of the cell.
 - **Convergence test:** compute the total energy at increasing `ENCUT`
   (for example in steps of 50 eV) and stop when the energy per atom changes by
-  less than your target accuracy.
+  less than your target accuracy. Converge the quantity you actually need:
+  energy differences and forces often converge faster than absolute energies.
 - Compare energies only between calculations that use the **same** `ENCUT`
   and `POTCAR`s.
-- When the cell changes shape or volume during a relaxation, a too-low cutoff
-  gives an artificial stress (Pulay stress). A higher cutoff reduces it.
-- `PREC` sets the density of the FFT grids; `PREC = Accurate` is the usual
-  choice for reliable forces and stresses.
+- `PREC` sets the density of the real-space FFT grids used to represent the
+  density and potentials; `PREC = Accurate` avoids aliasing errors and is the
+  usual choice for reliable forces and stresses.
 
 ### 🧮 k-Point Sampling
 
-Properties of a crystal are integrals over the Brillouin zone, which VASP
-approximates on a grid of k-points (set in `KPOINTS`, below).
+The mesh in `KPOINTS` (below) is the reciprocal-space sampling described above.
 
-- **Converge the mesh** the same way as `ENCUT`: increase the mesh until the
+- **Converge the mesh** the same way as `ENCUT`: increase it until the
   energy per atom stops changing.
-- Larger real-space cells have smaller Brillouin zones, so they need fewer
-  k-points. Metals need denser meshes than insulators.
+- Scale the mesh inversely with the cell's lattice lengths, so that the
+  k-point spacing, not the number of k-points, stays roughly constant.
+- Metals need much denser meshes than insulators.
 
 ### 🌡️ Smearing: `ISMEAR` and `SIGMA`
-
-Occupations near the Fermi level have to be assigned somehow on a finite
-k-point mesh. `ISMEAR` chooses the method and `SIGMA` (in eV) the width.
 
 - `ISMEAR = 0` — Gaussian smearing. A safe general choice; for semiconductors
   and insulators use a small `SIGMA` (around 0.01–0.05).
 - `ISMEAR = -5` — the tetrahedron method with Blöchl corrections. Accurate
   total energies and densities of states, but it needs a uniform k-point mesh,
-  `SIGMA` is ignored, and it is not suitable for
-  relaxing metals.
+  `SIGMA` is ignored, and it is not suitable for relaxing metals.
 - `ISMEAR = 1` or `2` — Methfessel–Paxton smearing, for metals. Never use it
   for semiconductors or insulators.
 
@@ -133,7 +239,7 @@ Check the effect of smearing in `OUTCAR`: the difference between
 
 ### 🎯 Convergence Criteria: `EDIFF` and `EDIFFG`
 
-- `EDIFF` — the electronic loop stops when the total energy changes by less
+- `EDIFF` — the SCF cycle stops when the total energy changes by less
   than this (in eV). `1e-4` is fine for learning; production and
   property calculations typically use `1e-5` to `1e-6`.
 - `EDIFFG` — the ionic loop's stopping criterion:
@@ -143,7 +249,7 @@ Check the effect of smearing in `OUTCAR`: the difference between
     `|EDIFFG|` in eV/Å), for example `EDIFFG = -0.01`.
 - `EDIFFG` only matters when ions move (`NSW > 0`).
 - `NELM` is the maximum number of electronic steps; if it is reached, the
-  electronic loop has **not** converged.
+  SCF cycle has **not** converged.
 
 ### 🧗 Ionic Relaxation: `IBRION`, `ISIF` and `NSW`
 
@@ -154,12 +260,15 @@ Check the effect of smearing in `OUTCAR`: the difference between
   positions, cell shape and cell volume.
 
 A relaxation that stops because it reached `NSW` has **not** converged; check
-the final forces in `OUTCAR` before using the structure.
+the final forces in `OUTCAR` before using the structure. Relaxing the cell
+also raises a basis-set subtlety (Pulay stress) that is handled at the level
+of the whole workflow; see
+[BMD Compute Workflows](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Workflows).
 
 ### 💾 Restarts and Output Files
 
 - `ISTART` and `ICHARG` control whether VASP starts from scratch or reads a
-  previous `WAVECAR` or `CHGCAR`.
+  previous `WAVECAR` (orbitals) or `CHGCAR` (charge density).
 - `LWAVE` and `LCHARG` control whether `WAVECAR` (large) and `CHGCAR` are
   written.
 - `LORBIT` and `NEDOS` control the projected and total density of states
@@ -267,12 +376,14 @@ Congrats! 🥳 You’ve now learned the basics of setting up a VASP calculation 
 - 🧮 `KPOINTS`
 - 🧪 `POTCAR`
 
-Next:
+Next, in order:
 
-- See the `INCAR`s BMD Compute actually generates, and why:
-  👉 [BMD Compute INCARs](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-INCARs)
-- Learn about spin polarisation, DFT+U and other options:
-  👉 [BMD Compute Advanced Options](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Advanced-Options)
+1. Why calculations run as sequences of stages, and what passes between them:
+   👉 [BMD Compute Workflows](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Workflows)
+2. The `INCAR`s BMD Compute actually generates for each stage, and why:
+   👉 [BMD Compute INCARs](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-INCARs)
+3. Spin polarisation, DFT+U and other optional modifiers:
+   👉 [BMD Compute Advanced Options](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Advanced-Options)
 
 Ready to run it on a supercomputer? 🚀 Head over to  
 👉 [Tutorial 13](https://github.com/bmd-lab/BMDwiki/wiki/The-SQS-Method)

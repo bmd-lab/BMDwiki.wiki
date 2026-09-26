@@ -35,6 +35,7 @@ Introductory tutorials for new students.
 
 | BMD tools <img width=128/>|   Language   |
 | ---- | --- |
+| BMD Compute Workflows | [English](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Workflows) |
 | BMD Compute INCARs | [English](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-INCARs) |
 | BMD Compute Advanced Options | [English](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Advanced-Options) |
 | BMD Agent | [English](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Agent) |
