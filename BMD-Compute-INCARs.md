@@ -33,9 +33,10 @@ page; this page explains the settings *inside* each stage.
   can therefore produce different files. Always use the inputs BMD Compute
   generates for your own calculation.
 - The matching `KPOINTS` files are not reproduced here.
-- BMD Compute can generate other stages too (for example HSE06 Geometry
-  Optimisation and Static Energy, and PBE Density of States and Band
-  Structure). Those references are not shown on this page yet.
+- The reference for the HSE06 Static Energy stage (used in the Density of
+  States and Band Structure workflows) is not shown on this page yet. Which
+  stages make up each workflow is on
+  [BMD Compute Workflows](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Workflows).
 - The explanations below are the wiki's teaching commentary on why such settings
   are used in VASP. They describe the physics and numerics; they are not a
   separate BMD policy.
@@ -196,19 +197,21 @@ It helps to sort the tags into five kinds of decision.
 - **`LWAVE = False`** — `WAVECAR` files are large and none of these stages
   writes one.
 
-## Comparison 1: Geometry Optimisation → Static Energy
+## Comparison 1: Geometry Optimisation vs Static Energy
 
-The relaxation finds the structure; the static calculation then computes
-accurate energies and electronic properties at that fixed structure. Why the
-two are separate stages, including Pulay stress, is explained on
-[BMD Compute Workflows](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Workflows).
+These are two different kinds of stage: one moves the atoms and cell, the
+other computes the electronic ground state of a fixed structure. In BMD
+Compute's workflows they do not follow one another directly (see
+[BMD Compute Workflows](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Workflows)), but comparing them shows how settings for
+following forces and stresses differ from settings for a fixed-structure
+calculation.
 
 | Tag | Relax | Static | Why it differs |
 | --- | --- | --- | --- |
 | `IBRION` / `ISIF` / `NSW` | `2` / `3` / `99` | — / — / `0` | The relaxation moves atoms with conjugate gradients (`IBRION = 2`) and relaxes positions, cell shape and volume (`ISIF = 3`) for up to 99 ionic steps. The static run is a single point (`NSW = 0`). |
 | `EDIFFG` | `-0.01` | — | Negative means a force criterion: stop when all forces are below 0.01 eV/Å. It is only meaningful when ions move. |
-| `ENCUT` | `580.0` | `620.0` | The static stage uses a larger plane-wave basis (higher cutoff) for its final energy. The sequence-level reason (Pulay stress) is on [BMD Compute Workflows](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Workflows). |
-| `ALGO` | `Fast` | `Normal` | `Fast` (Davidson then RMM-DIIS) is quicker for the many electronic loops of a relaxation; `Normal` (blocked Davidson) is more robust for the final calculation. |
+| `ENCUT` | `580.0` | `620.0` | The static stage uses a larger plane-wave basis (higher cutoff). How the cutoff interacts with variable-cell relaxation (Pulay stress) is explained on [BMD Compute Workflows](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Workflows). |
+| `ALGO` | `Fast` | `Normal` | `Fast` (Davidson then RMM-DIIS) is quicker for the many electronic loops of a relaxation; `Normal` (blocked Davidson) is more robust for a fixed-structure calculation. |
 | `ISMEAR` / `SIGMA` | `0` / `0.2` | `-5` / `0.05` | See below. |
 | Output tags | `LCHARG = False` only | `LCHARG`, `LVTOT`, `LAECHG`, `LELF = True`; `LORBIT = 11`; `NEDOS = 4001` | Intermediate relaxation steps are not worth storing. The static run writes the charge density (`CHGCAR`), local potential (`LOCPOT`), all-electron core and valence densities (`AECCAR0`/`AECCAR2`, used for Bader analysis), and the electron localisation function (`ELFCAR`). `LORBIT = 11` adds site- and orbital-projected information to the output, and `NEDOS = 4001` sets the number of energy points on which any density of states from this run is written. This is output from the static run itself; it is not the dedicated Density of States stage, which is a separate calculation. |
 
@@ -221,7 +224,7 @@ can put a small fractional occupation across the gap. You can check its effect
 in `OUTCAR`: the difference between `energy without entropy` and `free energy
 TOTEN` should stay small.
 
-## Comparison 2: PBE → HSE06
+## Comparison 2: PBE vs HSE06
 
 Compare the PBE Static Energy with the HSE06 Density of States (both use
 `ENCUT = 620.0`, `NSW = 0`, `ALGO = Normal`, `ISMEAR = -5` and `NEDOS = 4001`).
@@ -260,7 +263,7 @@ all-electron densities and the projected DOS.
 **Remember:** HSE06 cost grows quickly with the number of atoms and k-points. Use
 the smallest sensible cell.
 
-## Comparison 3: HSE06 Density of States → Band Structure
+## Comparison 3: HSE06 Density of States vs Band Structure
 
 The two HSE06 files are identical except for four tags:
 
@@ -272,8 +275,10 @@ The two HSE06 files are identical except for four tags:
 | `NCORE` | `8` | not set | A performance setting only. |
 
 Both files are static (`NSW = 0`) and self-consistent. Why a hybrid band
-structure must be computed self-consistently with zero-weight k-points, rather
-than non-self-consistently as with PBE, is explained on
+structure is normally computed self-consistently (for example with zero-weight
+k-points), rather than non-self-consistently as with PBE, and why the final
+stage differs for a density of states and for *E*<sub>*n*</sub>(**k**), is
+explained on
 [BMD Compute Workflows](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Workflows).
 
 ## Related pages
