@@ -31,6 +31,12 @@ tags are new to you. Options such as spin polarisation or DFT+U are covered in
   are used in VASP. They describe the physics and numerics; they are not a
   separate BMD policy.
 
+## Provenance
+
+- BMD Compute commit: *to be added*
+- pymatgen version: *to be added*
+- atomate2 version: *to be added*
+
 ## The four Si reference INCARs
 
 ### PBE Geometry Optimisation
@@ -153,7 +159,7 @@ TIME = 0.4
 
 ## The settings by role
 
-It helps to sort the tags into four kinds of decision.
+It helps to sort the tags into five kinds of decision.
 
 | Role | Tags | What they decide |
 | --- | --- | --- |
@@ -193,15 +199,15 @@ accurate energies and electronic properties at that fixed structure.
 | `ENCUT` | `580.0` | `620.0` | See below. |
 | `ALGO` | `Fast` | `Normal` | `Fast` (Davidson then RMM-DIIS) is quicker for the many electronic loops of a relaxation; `Normal` (blocked Davidson) is more robust for the final calculation. |
 | `ISMEAR` / `SIGMA` | `0` / `0.2` | `-5` / `0.05` | See below. |
-| Output tags | `LCHARG = False` only | `LCHARG`, `LVTOT`, `LAECHG`, `LELF = True`; `LORBIT = 11`; `NEDOS = 4001` | Intermediate relaxation steps are not worth storing. The static run writes the charge density (`CHGCAR`), local potential (`LOCPOT`), all-electron core and valence densities (`AECCAR0`/`AECCAR2`, used for Bader analysis), the electron localisation function (`ELFCAR`), and a finely sampled, projected density of states. |
+| Output tags | `LCHARG = False` only | `LCHARG`, `LVTOT`, `LAECHG`, `LELF = True`; `LORBIT = 11`; `NEDOS = 4001` | Intermediate relaxation steps are not worth storing. The static run writes the charge density (`CHGCAR`), local potential (`LOCPOT`), all-electron core and valence densities (`AECCAR0`/`AECCAR2`, used for Bader analysis), and the electron localisation function (`ELFCAR`). `LORBIT = 11` adds site- and orbital-projected information to the output, and `NEDOS = 4001` sets the number of energy points on which any density of states from this run is written. This is output from the static run itself; it is not the dedicated Density of States stage, which is a separate calculation. |
 
 **Cutoff and Pulay stress.** In a variable-cell relaxation, VASP keeps the set
 of plane waves fixed while the cell changes, so the effective cutoff drifts and
-the stress acquires an artificial contribution (Pulay stress). A cutoff well
-above the POTCAR's `ENMAX` (about 245 eV for the standard Si POTCAR) keeps this
-small. The static calculation then starts again at the final geometry with a
-fresh basis at a higher cutoff, so its total energy is free of that
-inconsistency and better converged.
+the stress acquires an artificial contribution (Pulay stress). Using a cutoff
+well above the POTCAR's recommended `ENMAX` reduces this effect. The static
+calculation then recomputes the energy at the final, fixed geometry with a
+fresh basis at a higher cutoff. This reduces the remaining basis-set
+inconsistency and gives a better-converged total energy.
 
 **Smearing.** `ISMEAR = -5` is the tetrahedron method with Blöchl corrections.
 It gives accurate total energies and densities of states on a uniform k-point
@@ -228,8 +234,8 @@ Compare the PBE Static Energy with the HSE06 Density of States (both use
 - **`GGA = Pe`** means the semilocal part is PBE. (pymatgen writes `Pe`; VASP
   reads it as `PE`.)
 
-HSE06 generally gives much better band gaps than PBE, which systematically
-underestimates them, at a far higher computational cost.
+Semilocal PBE commonly underestimates the band gaps of semiconductors. HSE06
+often improves them, at substantially greater computational cost.
 
 **Numerics for the exact-exchange part:**
 
@@ -237,9 +243,10 @@ underestimates them, at a far higher computational cost.
   operator, which is its most expensive part.
 - **`NELMIN = 5`** forces at least five electronic steps before VASP may
   declare convergence.
-- **`TIME = 0.4`** is the trial step used by VASP's damped electronic
-  minimisers. It is carried with BMD Compute's HSE06 settings; with
-  `ALGO = Normal` these stages use the Davidson solver.
+- **`TIME = 0.4`** sets the trial step for VASP's damped electronic
+  minimisers (for example `ALGO = Damped`). It is retained in these reference
+  `INCAR`s as part of BMD Compute's HSE06 settings, but it is not operative
+  here: these stages use `ALGO = Normal`, the blocked-Davidson solver.
 
 `SIGMA` also differs (`0.05` vs `0.2`), but both stages use the tetrahedron
 method (`ISMEAR = -5`), which ignores `SIGMA`.
