@@ -8,9 +8,11 @@ This tutorial walks you through the process, starting with the crucial first ste
 
 > 📘 **Educational/manual workflow.** This page teaches how a hybrid-functional
 > band structure is set up by hand. The workflow and `INCAR` settings below are a
-> worked example for bulk silicon, not authoritative BMD methodology. BMD's
-> calculation methodology is defined by BMD Compute; if a setting here differs
-> from what BMD Compute uses, BMD Compute takes precedence.
+> worked teaching example for bulk silicon, not BMD Compute settings. BMD Compute
+> is authoritative for how BMD VASP calculations are generated and executed; if
+> a setting here differs from BMD Compute, BMD Compute takes precedence. For the
+> HSE06 `INCAR`s BMD Compute generates, see
+> [BMD Compute INCARs](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-INCARs).
 
 ## Prerequisites and Best Practices
 

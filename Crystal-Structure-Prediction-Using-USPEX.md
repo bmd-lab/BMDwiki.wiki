@@ -286,9 +286,10 @@ module load intel/rocky8-oneAPI-2023; module load vasp/rocky8-intel-6.4.1; mpiru
 
 ## 🧾 Example INCAR Files for This Workflow
 
-> 📘 These four `INCAR` files are tutorial examples for this USPEX workflow.
-> They are not BMD-wide production policy; BMD's calculation methodology is
-> defined by BMD Compute.
+> 📘 These four `INCAR` files are tutorial examples for this manual USPEX
+> workflow. They are not BMD-wide production policy or BMD Compute settings.
+> BMD Compute is authoritative for how BMD VASP calculations are generated and
+> executed; see [BMD Compute INCARs](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-INCARs).
 
 **INCAR_1**
 ```
