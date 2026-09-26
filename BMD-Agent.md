@@ -34,7 +34,7 @@ infrastructure, for example:
 - Why did my PowerSLURM calculation terminate?
 - How does this run compare with another one?
 - What can BMD Compute currently execute?
-- What methodology has BMD actually validated?
+- What calculation methodology does BMD Compute currently implement?
 - Has the group calculated something related before?
 - Eventually: can approved institutional literature or database tools find
   prior work on this material?
@@ -46,23 +46,24 @@ integrations and should not be assumed to work in every deployment.
 
 ## How the BMD sources fit together
 
-- BMD Compute - the current executable calculation implementation. It describes
-  what calculation stages and workflows the application can actually run.
+- BMD Compute - the current executable calculation implementation and the
+  owner of BMD calculation methodology. It defines what calculation stages and
+  workflows run, and with which settings.
 - PowerSLURM and VASP artifacts - evidence of what physically executed and what
   files or results were produced.
-- BMDex - curated BMD methodology, validation evidence, datasets, reusable
-  scientific resources, scripts, examples, and approved scientific tools. This
-  may include API or search utilities where appropriate; it is more than a
-  methodology database.
+- BMDex - curated supporting scientific knowledge: validation evidence,
+  datasets, reusable scientific resources, scripts, examples, and approved
+  scientific tools, including API or search utilities where appropriate. It
+  informs BMD work but does not define BMD Compute's calculation methodology.
 - BMDwiki - tutorials, explanations, onboarding, and historical or contextual
-  guidance. It is useful for learning, but it is not authoritative over BMD
+  guidance. Its examples are for learning; it is not authoritative over BMD
   Compute or BMDex.
 - BMD Agent - observes and reasons across these sources while preserving
   provenance and authority boundaries.
 
-BMD Compute can say what is executable. BMDex is the place for curated
-scientific evidence, reusable tools, validation state, and lab-controlled
-resources. BMDwiki explains things for people.
+BMD Compute owns calculation methodology and says what is executable. BMDex
+supplies curated supporting evidence, reusable tools, validation state, and
+lab-controlled resources. BMDwiki explains things for people.
 
 ## What Agent tries to separate
 
@@ -90,23 +91,33 @@ important distinctions clear, for example:
 
 - an ML prediction is not a DFT result;
 - a completed calculation is not automatically a validated calculation;
-- a workflow implementation is not evidence that the workflow has been adopted
-  as BMD methodology;
+- a workflow run outside BMD Compute, or a tutorial example, is not BMD
+  calculation methodology;
 - absence from a database does not prove novelty;
 - negative formation energy is not the same as thermodynamic stability against
   competing phases.
 
 ## Command-line use
 
-Where BMD Agent is installed and configured, the command is:
+Where BMD Agent is installed and configured, most students only need three
+forms:
 
 ```bash
-bmd-agent
+bmd-agent            # overview of what Agent can see
+bmd-agent JOB_ID     # ask what happened to a PowerSLURM job
+bmd-agent PATH       # ask what happened in a calculation directory
 ```
 
-With no command, it displays the status of configured BMD repositories.
+- `JOB_ID` - the PowerSLURM job ID of your calculation.
+- `PATH` - an authorized remote calculation directory.
 
-Common commands:
+Start with these. Agent collects the available provenance, scheduler,
+artifact, and parsed-result evidence and reports what it can and cannot
+establish.
+
+### Advanced usage
+
+Expert subcommands remain available for specific tasks:
 
 ```bash
 bmd-agent status
@@ -118,7 +129,7 @@ bmd-agent compare-runs <flow-a> <flow-b> [<flow-c> ...]
 bmd-agent diagnose-run <remote-flow-root>
 ```
 
-What they are for:
+What the advanced subcommands are for:
 
 - `status` - check the configured BMD repositories that Agent is allowed to
   inspect.

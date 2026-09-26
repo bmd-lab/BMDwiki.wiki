@@ -24,11 +24,17 @@ Default values exist, but it's best to set parameters yourself. See the [VASP IN
 
 ### Example: FCC Silicon `INCAR`
 
+> 📘 **Teaching example, not production policy.** The FCC-Si input below is a
+> simplified example for learning what each file and tag does. It is not BMD
+> Compute production policy. The settings BMD actually uses for calculations
+> are defined by BMD Compute, not by this tutorial (see
+> [BMD Agent](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Agent) for how the BMD
+> systems fit together).
+
 ```bash
 System = fcc Si
 ISTART = 0 ; ICHARG = 2
-EDIFF = 1e−4
-EDIFFG = 1e-3 # EDIFF × 10
+EDIFF = 1e-4
 ENCUT = 240
 ISMEAR = 0 ; SIGMA = 0.1
 NCORE = 4
