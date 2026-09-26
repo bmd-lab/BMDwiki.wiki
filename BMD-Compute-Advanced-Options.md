@@ -33,7 +33,7 @@ For each option, this page will show:
 
 ## Spin polarisation
 
-**Concept.** The base Si calculations use `ISPIN = 1`, which treats spin-up and
+**Concept.** The base reference calculations use `ISPIN = 1`, which treats spin-up and
 spin-down electrons identically. A spin-polarised calculation lets the two spin
 channels differ, so the calculation can describe magnetic moments. It needs
 starting magnetic moments for each atom, and the result can depend on them.
@@ -57,7 +57,8 @@ directly.
 **When it matters.** Compounds of transition metals and rare earths with
 localised d or f states, often oxides and fluorides, where plain PBE gives
 qualitatively wrong band gaps, magnetism or oxidation states. It does not apply
-to Si, and the base Si `INCAR` files contain no DFT+U tags.
+to simple semiconductors such as Si, and the base reference `INCAR` files
+contain no DFT+U tags.
 
 **Reference delta.** *Pending (needs a material to which a U applies).*
 
