@@ -41,7 +41,7 @@ the Workflows page; this page explains the settings *inside* each stage.
 
 ## Provenance
 
-- Reference structure: *to be confirmed*
+- Reference structure: Si
 - BMD Compute commit: *to be added*
 - pymatgen version: *to be added*
 - atomate2 version: *to be added*
