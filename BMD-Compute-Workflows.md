@@ -43,6 +43,11 @@ is a fixed sequence of stages, and each stage is a separate VASP run.
 The complete `INCAR` for every stage is on
 [BMD Compute INCARs](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-INCARs).
 
+For some oxides and fluorides of transition metals, BMD Compute automatically
+adds a Hubbard U correction (DFT+U) to the PBE stages of these workflows; the
+HSE06 stages never use it. See
+[DFT+U on BMD Compute Advanced Options](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Advanced-Options#dftu).
+
 ## Why a calculation is a sequence of stages
 
 A single VASP run answers one kind of question well, and different questions

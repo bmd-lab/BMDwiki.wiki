@@ -18,7 +18,8 @@ four pages:
    why calculations are sequences of stages and what passes between them.
 3. **BMD Compute INCARs** (this page): the settings used within each stage.
 4. [BMD Compute Advanced Options](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Advanced-Options):
-   optional modifiers such as spin polarisation or DFT+U.
+   modifiers such as spin polarisation or DFT+U, including when BMD Compute
+   applies them automatically.
 
 Questions about *why a stage exists or comes before another* are answered on
 the Workflows page; this page explains the settings *inside* each stage.

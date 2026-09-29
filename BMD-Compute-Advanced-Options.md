@@ -10,6 +10,10 @@ behind each option and when it matters. Which stages and levels of theory
 accept each option is shown by the BMD Compute interface, which is
 authoritative.
 
+In Custom workflows you choose these options yourself. In the standard Desired
+Output workflows, BMD Compute can also apply some of them automatically;
+[DFT+U](#dftu) describes the automatic DFT+U treatment.
+
 This is the last of four pages, after
 [VASP — fundamentals](https://github.com/bmd-lab/BMDwiki/wiki/VASP),
 [BMD Compute Workflows](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Workflows) and
@@ -47,20 +51,177 @@ materials like Si.
 
 ## DFT+U
 
-**Concept.** Standard semilocal functionals such as PBE over-delocalise
-strongly localised d and f electrons. DFT+U adds an on-site correction, set by
-a parameter *U* for chosen elements, that penalises fractional occupation of
-those orbitals. The value of *U* depends on the element and its chemical
-environment, and energies computed with different *U* values cannot be compared
-directly.
+> **Status.** BMD Compute adopted automatic DFT+U (version 1) for its standard
+> Desired Output workflows in September 2026. This section explains that
+> behaviour; BMD Compute remains authoritative for what is actually executed.
+> The Hubbard U values themselves come from the Materials Project, not from
+> BMD or this wiki.
 
-**When it matters.** Compounds of transition metals and rare earths with
-localised d or f states, often oxides and fluorides, where plain PBE gives
-qualitatively wrong band gaps, magnetism or oxidation states. It does not apply
-to simple semiconductors such as Si, and the base reference `INCAR` files
-contain no DFT+U tags.
+### Concept
 
-**Reference delta.** *Pending (needs a material to which a U applies).*
+Semilocal functionals such as PBE contain a **self-interaction error**: the
+approximate exchange–correlation energy does not fully cancel each electron's
+spurious interaction with itself. Its consequences are usually largest for
+strongly localised d and f states, which semilocal functionals tend to
+over-delocalise. In some transition-metal oxides and fluorides this can
+contribute to band gaps that are too small (or absent), magnetic moments that
+are too small, and systematic errors in oxidation and reaction energies. How
+much it matters depends on the material and on the property being calculated.
+
+**DFT+U** is an approximate correction commonly used to mitigate these
+deficiencies for localised states. It adds a Hubbard-like, on-site term for a
+chosen set of orbitals (for example the 3d orbitals of Ni) (Anisimov, Zaanen
+and Andersen, 1991). It is one practical remedy among several (hybrid
+functionals are another), not an exact fix. In
+the simplified, rotationally invariant form of Dudarev *et al.* (1998), which is
+the form the Materials Project uses, the correction to the total energy is
+
+*E*<sub>DFT+U</sub> = *E*<sub>DFT</sub> + ((*U* − *J*)/2) Σ<sub>σ</sub> Tr[**n**<sup>σ</sup> − **n**<sup>σ</sup>**n**<sup>σ</sup>],
+
+where **n**<sup>σ</sup> is the occupation matrix of the corrected orbitals for
+spin σ. The trace vanishes when every orbital is either full or empty, and is
+largest for half-filled occupations, so the term penalises fractional
+occupation and pushes the localised states towards integer filling. Only the
+difference *U* − *J* enters, often called *U*<sub>eff</sub>.
+
+### *U* is a method-dependent parameter
+
+*U* is **not** a uniquely determined property of a material. Its value depends
+on how it is obtained (for example fitted to experimental reaction energies,
+fitted to band gaps, or computed from linear response), on the functional, and
+on how the corrected orbitals are defined (in VASP, by the PAW projectors). A
++U calculation is therefore a choice of method, and:
+
+- energies calculated with different *U* values, or with and without +U, are
+  not directly comparable;
+- a *U* value should always be reported together with the source and
+  convention it follows.
+
+### What BMD Compute does automatically
+
+In the standard Desired Output workflows, BMD Compute decides automatically
+whether to use +U, following the Materials Project GGA+U scheme as implemented
+in pymatgen, plus one conservative BMD screen. This is a **policy** for choosing
+a consistent method in standard workflows. It is not a claim that +U is
+physically required for a given material, or that a calculation without +U is
+wrong.
+
+**1. The Materials Project/pymatgen rule.** +U is triggered when **O or F is
+the most electronegative element** in the structure and the structure contains
+one or more of **Co, Cr, Fe, Mn, Mo, Ni, V or W**. Those metals then receive
+the Materials Project *U* values, applied to their d states with *J* = 0, in the
+Dudarev form. The values are the Materials Project's oxide values, fitted by
+Wang, Maxisch and Ceder (2006) to experimental oxidation enthalpies; fluorides
+use the same values. See the Materials Project documentation on
+[Hubbard U values](https://docs.materialsproject.org/methodology/materials-methodology/calculation-details/gga+u-calculations/hubbard-u-values)
+for the table. BMD Compute reads these values unchanged from pymatgen; it does
+not define its own.
+
+**2. The BMD d0 screen.** A metal ion is **d0** when its formal oxidation state
+leaves it with no d electrons, for example W<sup>6+</sup> in WO<sub>3</sub>.
+The usual motivation for applying +U to those d states, a partially filled
+and localised d shell, is then formally absent. BMD Compute therefore
+suppresses automatic +U when pymatgen's charge-balanced oxidation-state guesses **consistently** place
+**every** triggering metal at d0: that is, in every guess, not just the most
+likely one. The screen can only switch +U off; it never changes the *U* values,
+and it is decided for the compound as a whole (it never removes +U from one
+element while keeping it on another).
+
+If pymatgen cannot produce any charge-balanced oxidation-state guess for a
+composition, the d0 screen cannot be evaluated. BMD Compute then keeps the
+underlying Materials Project/pymatgen +U decision rather than silently
+switching +U off.
+
+**Examples.**
+
+| Material | Outcome | Reason |
+| --- | --- | --- |
+| NiO, Fe<sub>2</sub>O<sub>3</sub>, MnO, CoO, Cr<sub>2</sub>O<sub>3</sub> | Automatic +U applied | Oxides of rule metals with partially filled d shells (Ni<sup>2+</sup> d<sup>8</sup>, Fe<sup>3+</sup> d<sup>5</sup>, Mn<sup>2+</sup> d<sup>5</sup>, Co<sup>2+</sup> d<sup>7</sup>, Cr<sup>3+</sup> d<sup>3</sup>). |
+| WO<sub>3</sub>, MoO<sub>3</sub>, V<sub>2</sub>O<sub>5</sub> | Suppressed by the d0 screen | The rule triggers, but W<sup>6+</sup>, Mo<sup>6+</sup> and V<sup>5+</sup> are d0. |
+| TiO<sub>2</sub>, ZnO, Cu<sub>2</sub>O | No automatic +U | Ti, Zn and Cu have no Materials Project +U value. |
+| FeS<sub>2</sub> and other sulfides | No automatic +U | S, not O or F, is the most electronegative element, so the rule does not trigger. |
+
+**Worked example: NiO.** Automatic +U applies Ni *U* = 6.2 eV with *J* = 0 eV to
+the Ni d states (so *U*<sub>eff</sub> = 6.2 eV). O receives no correction.
+
+### Which stages use +U
+
+Automatic +U is applied only to **eligible PBE stages**: PBE Geometry
+Optimisation and PBE Static Energy. HSE06 stages never receive +U.
+
+| Desired Output | Stages with +U (when triggered) | Stages without +U |
+| --- | --- | --- |
+| Static Energy | The PBE Static Energy stage (a PBE+U static calculation) | — |
+| Relaxed Structure | Both PBE Geometry Optimisation stages | — |
+| Density of States | The PBE Geometry Optimisation | HSE06 Static Energy and HSE06 Density of States |
+| Band Structure | The PBE Geometry Optimisation | HSE06 Static Energy and HSE06 Band Structure |
+
+In the Density of States and Band Structure workflows, the geometry therefore
+comes from a PBE+U relaxation, and the electronic structure from HSE06 without
++U. When you report such results, state both the treatment used for the
+geometry (PBE+U) and that used for the electronic structure (HSE06).
+
+> **Explanatory context only, not BMD policy rationale.** BMD Compute's policy
+> is simply that HSE06 stages do not receive +U; BMD has not stated a formal
+> rationale for this on this page. As general background: the exact exchange
+> in a hybrid functional already partly reduces the self-interaction error
+> that +U is commonly used to address, and the Materials Project *U* values
+> were fitted for GGA, not for hybrid functionals.
+
+### +U is a separate treatment
+
++U does not itself switch on spin polarisation, spin–orbit coupling or a
+dispersion correction. BMD Compute decides each of these separately, and they
+can be combined with +U on PBE stages where BMD Compute supports it. In
+practice the effect of +U on magnetic transition-metal compounds is closely
+tied to spin polarisation and magnetic order, so check which treatments your
+calculation actually uses in its generated inputs. (SOC remains under
+validation; see below.)
+
+### Custom workflows
+
+In a Custom workflow, +U is **your choice**. BMD Compute never adds or removes
+it automatically, although it may suggest activating the DFT+U option for a
+material where the automatic rule would apply.
+
+- DFT+U can be selected on PBE stages; it is not available for HSE06 stages.
+- The d0 screen does not remove +U that you select yourself.
+- If no Materials Project *U* value applies to the structure, BMD Compute
+  rejects the DFT+U selection rather than running without it.
+- A PBE Density of States or Band Structure stage that restarts from the
+  previous stage's fixed charge density must use the same +U setting as that
+  stage.
+
+### Comparability with the Materials Project
+
+BMD Compute uses the same Materials Project/pymatgen *U* values and convention
+so that its +U calculations are comparable in method. This does **not** make
+BMD total energies strictly compatible with Materials Project energies. The
+complete calculation methodology differs, including POTCAR choices, plane-wave
+cutoffs and other input settings, and the Materials Project applies its own
+energy corrections when it mixes GGA and GGA+U results (see
+[Anion and GGA/GGA+U mixing](https://docs.materialsproject.org/methodology/materials-methodology/thermodynamic-stability/thermodynamic-stability/anion-and-gga-gga+u-mixing)).
+Do not combine BMD and Materials Project total energies directly, for example
+in the same phase diagram.
+
+**Reference delta.** *Pending.* The exact `INCAR` changes BMD Compute generates
+for a +U stage will be added here once a Compute-generated reference is
+available.
+
+### References
+
+- V. I. Anisimov, J. Zaanen and O. K. Andersen, "Band theory and Mott
+  insulators: Hubbard U instead of Stoner I", *Phys. Rev. B* **44**, 943 (1991).
+- S. L. Dudarev, G. A. Botton, S. Y. Savrasov, C. J. Humphreys and
+  A. P. Sutton, "Electron-energy-loss spectra and the structural stability of
+  nickel oxide: An LSDA+U study", *Phys. Rev. B* **57**, 1505 (1998).
+- L. Wang, T. Maxisch and G. Ceder, "Oxidation energies of transition metal
+  oxides within the GGA+U framework", *Phys. Rev. B* **73**, 195107 (2006).
+- A. Jain, G. Hautier, S. P. Ong, C. J. Moore, C. C. Fischer, K. A. Persson and
+  G. Ceder, "Formation enthalpies by mixing GGA and GGA+U calculations",
+  *Phys. Rev. B* **84**, 045115 (2011).
+- Materials Project documentation:
+  [Hubbard U values](https://docs.materialsproject.org/methodology/materials-methodology/calculation-details/gga+u-calculations/hubbard-u-values).
 
 ## van der Waals (dispersion) correction
 

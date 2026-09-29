@@ -393,7 +393,7 @@ Next, in order:
    👉 [BMD Compute Workflows](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Workflows)
 2. The `INCAR`s BMD Compute actually generates for each stage, and why:
    👉 [BMD Compute INCARs](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-INCARs)
-3. Spin polarisation, DFT+U and other optional modifiers:
+3. Spin polarisation, DFT+U and other modifiers, including automatic DFT+U:
    👉 [BMD Compute Advanced Options](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Advanced-Options)
 
 Ready to run it on a supercomputer? 🚀 Head over to  
