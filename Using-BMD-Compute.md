@@ -36,13 +36,11 @@ BMD Compute is a lab-internal service. It is only reachable from the Tel Aviv
 University network or the TAU VPN, so connect to the VPN first if you are
 working off campus.
 
-> **Maintainer information needed:** the web address of BMD Compute, and how a
-> new student gets VPN access and permission to use the service. Ask a BMD Lab
-> maintainer until this is added here.
+Connect to the TAU network or TAU VPN, then open `http://132.66.66.90:8000/`
+in your browser. No personal BMD Compute login is required.
 
-There is no personal login. Calculations are submitted through a shared lab
-account, so treat everything you submit as visible to the group, and do not use
-BMD Compute for data you have been asked to keep private.
+BMD Compute submits calculations through the lab's shared computing
+infrastructure.
 
 ## Step 1: Supply a crystal structure
 
@@ -105,8 +103,9 @@ want; in a Custom workflow nothing is added automatically, and you set the
 Why each Desired Output uses the stages it does is explained on
 [BMD Compute Workflows](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Workflows).
 
-**Execution Resources** (CPUs, memory, walltime and queue) are filled in with
-the lab defaults. Leave them unchanged unless someone has advised you
+**Execution Resources** (CPUs, memory, walltime and queue) control the
+computational resources requested for the calculation. New users can normally
+leave these unchanged unless a maintainer or project workflow specifies
 otherwise.
 
 Click **Build Calculation**. If the combination is not supported, BMD Compute
