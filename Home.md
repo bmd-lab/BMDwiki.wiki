@@ -1,6 +1,6 @@
 # BMDwiki
 
-Documentation, tutorials and onboarding for the BMD Lab.
+Onboarding and documentation for the BMD Lab.
 
 ## Where do I go?
 
@@ -9,11 +9,10 @@ Documentation, tutorials and onboarding for the BMD Lab.
    VASP by hand are *not* prerequisites; VASP — fundamentals (under Computing
    foundations) is useful background.
 2. **Calculation stuck or looks wrong?** See [BMD Agent](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Agent), a
-   command-line tool for understanding a calculation's progress or problems
-   (optional for beginners).
-3. **Want to understand or control what happens underneath?** See
+   command-line tool for understanding a calculation's progress or problems.
+3. **What's happening under the hood?** See
    [Computing foundations](#computing-foundations) below.
-4. **Need a specialist research method?** See
+4. **Looking for specialist methods?** See
    [Research methods](#research-methods) below.
 
 The sections below are **suggestions, not prerequisites**. What you need depends
@@ -21,10 +20,11 @@ on your project, and your supervisor may recommend a different route.
 
 ## BMD Compute reference
 
-What BMD Compute runs and why. Read these after your first calculation.
+What BMD Compute runs and why. 
 
 | BMD Compute reference <img width=128/>| Language |
 | ---- | --- |
+| What is BMD Compute? | [Using BMD Compute](https://github.com/bmd-lab/BMDwiki/wiki/Using-BMD-Compute) |
 | BMD Compute Workflows | [English](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Workflows) |
 | BMD Compute INCARs | [English](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-INCARs) |
 | BMD Compute Advanced Options | [English](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Advanced-Options) |
