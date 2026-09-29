@@ -1,5 +1,3 @@
-# 📤📥 Sending, Receiving & Compressing Files
-
 This tutorial covers the basics of **sending and receiving files** using Linux.  
 The primary tool is `scp` for secure file transfer, and you'll also learn how to **compress** and **decompress** files to save space and speed up transfers.
 

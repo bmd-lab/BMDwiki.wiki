@@ -1,5 +1,3 @@
-# 🐧 Installing Linux on Windows
-
 ## 👋 Introduction
 
 There are three main operating systems in use today:

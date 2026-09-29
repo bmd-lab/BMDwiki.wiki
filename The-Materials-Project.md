@@ -1,5 +1,3 @@
-# 🧪 The Materials Project
-
 The [Materials Project](https://next-gen.materialsproject.org/) is a world-leading database of all known materials simulated using VASP. It’s an incredible resource for finding structural, energetic, and electronic properties of materials — both real and hypothetical.
 
 👉 Fun fact: **The Materials Project is built using `pymatgen`!**  

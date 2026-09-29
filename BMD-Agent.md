@@ -1,5 +1,3 @@
-# BMD Agent
-
 BMD Agent is the BMD Lab's interface for working with the group's
 computational infrastructure, scientific tools, and research evidence.
 

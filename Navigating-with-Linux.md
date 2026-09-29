@@ -1,5 +1,3 @@
-# 🧭 Navigating with Linux
-
 ## 🖥️ What is the Shell?
 
 The **shell** is a program that takes commands from your keyboard and gives them to the operating system to perform. In the early days of computing, it was the only way to interact with Linux systems.

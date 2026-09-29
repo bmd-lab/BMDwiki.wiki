@@ -1,5 +1,3 @@
-# 🌐 Connecting to Other Computers
-
 To connect to another computer over the internet, you need two things:
 - Its **address** (like a URL or IP)
 - A valid **user account** on that machine

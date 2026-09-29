@@ -1,5 +1,3 @@
-# 🐍 Python Virtual Environments
-
 This guide will help you set up a Python Virtual Environment (PVE) on both:
 
 - 💻 **Your Mac**

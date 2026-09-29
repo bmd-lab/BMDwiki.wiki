@@ -1,5 +1,3 @@
-# 🐍 Using Python
-
 Let’s test that your Python installation was successful ✅ and walk through some basic exercises to get comfortable with Python syntax.
 
 ---

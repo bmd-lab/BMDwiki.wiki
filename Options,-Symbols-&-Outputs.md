@@ -1,5 +1,3 @@
-# ⚙️ Options, Symbols & Outputs
-
 In many of the earlier tutorials, we used optional flags with commands. For example, with `cp -r`, the `-r` flag enabled **recursive** mode so it could copy folders, not just files.
 
 As you gain more Linux experience, you'll want to do more complex tasks — and for that, learning how to use **options, symbols**, and **outputs** is essential.

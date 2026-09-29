@@ -1,5 +1,3 @@
-# 🖥️ Working on the TAU Supercomputer
-
 ## 🧵 Running long scripts on the POWER cluster (with TMUX)
 
 Usually, you need to keep the connection to the cluster open to run a script. But advanced codes often take hours—or even days—to complete. 😩 A dropped VPN or Wi-Fi connection can cause your code to stop, forcing you to start over.

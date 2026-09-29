@@ -1,5 +1,3 @@
-# Publishing results
-
 Eventually, we should aim to share our findings with the research community and world at large. The primary vehicle for achieving this communication to the community is by publishing papers. 
 
 The formats of research articles vary depending on the journal to which we submit. It can be frustrating because if the paper is rejected it might need entirely reformatting before submitting to the next journal. However, regardless to which journal we submit, you should have a master-draft article containing the following sections: Abstract, Introduction, Methods, Results, Discussion, Conclusion.

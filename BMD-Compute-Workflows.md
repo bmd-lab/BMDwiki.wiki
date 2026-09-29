@@ -1,5 +1,3 @@
-# BMD Compute Workflows
-
 > **Authority.** BMD Compute is authoritative for how BMD VASP calculations are
 > generated and executed. BMDex supplies curated supporting data, evidence and
 > tools. Scientific validation and adoption are separate human review.

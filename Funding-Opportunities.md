@@ -1,5 +1,3 @@
-# Funding Opportunities
-
 The nature of university research  means we should always be on the lookout for ways to bring money in to the lab to continue the work that we do. Here is a collection of resources to consider applying to for funding. 
 
 ## Any level 
