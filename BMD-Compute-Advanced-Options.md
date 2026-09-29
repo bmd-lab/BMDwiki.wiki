@@ -110,9 +110,9 @@ wrong.
 the most electronegative element** in the structure and the structure contains
 one or more of **Co, Cr, Fe, Mn, Mo, Ni, V or W**. Those metals then receive
 the Materials Project *U* values, applied to their d states with *J* = 0, in the
-Dudarev form. The values are the Materials Project's oxide values, fitted by
-Wang, Maxisch and Ceder (2006) to experimental oxidation enthalpies; fluorides
-use the same values. See the Materials Project documentation on
+Dudarev form. The values are the Materials Project's oxide values, which the
+Materials Project fitted to experimental binary formation enthalpies following
+the approach of Wang, Maxisch and Ceder (2006); fluorides use the same values. See the Materials Project documentation on
 [Hubbard U values](https://docs.materialsproject.org/methodology/materials-methodology/calculation-details/gga+u-calculations/hubbard-u-values)
 for the table. BMD Compute reads these values unchanged from pymatgen; it does
 not define its own.
