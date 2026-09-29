@@ -93,4 +93,4 @@ This script:
 
 🎉 **Congratulations! You’ve learned how to use the Materials Project API and generate ready-to-run VASP jobs!**
 
-👉 You’re now ready for [Tutorial 18](https://github.com/bmd-lab/BMDwiki/wiki/High%E2%80%90Throughput-Computing)!
+👉 To run many calculations at once, see [High-throughput computing on POWER](https://github.com/bmd-lab/BMDwiki/wiki/High%E2%80%90Throughput-Computing).

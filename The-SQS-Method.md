@@ -255,7 +255,7 @@ You now have:
 ✅ Knowledge of how to generate and verify SQS structures  
 ✅ Clean POSCARs ready for VASP simulations
 
-👉 Continue to [Tutorial 14](https://github.com/bmd-lab/BMDwiki/wiki/Crystal-Structure-Prediction-Using-USPEX)
+👉 Return to [Home](https://github.com/bmd-lab/BMDwiki/wiki) for other research methods.
 
 ## References
 

@@ -192,7 +192,7 @@ Ensure you update the paths to match your actual username and directories:
 
 Create a `templates/` folder inside your working directory. It must contain your SLURM scripts, INCARs, and KPOINTS files.
 
-`INCAR_1` to `INCAR_4` could be found in [Tutorial 14](https://github.com/bmd-lab/BMDwiki/wiki/Crystal-Structure-Prediction-Using-USPEX)
+`INCAR_1` to `INCAR_4` could be found in the [USPEX tutorial](https://github.com/bmd-lab/BMDwiki/wiki/Crystal-Structure-Prediction-Using-USPEX)
 
 ### 📄 Job Submission (`job.1` to `job.4`)
 Since XtalOpt uses a non-interactive shell, you must manually source your bash profile to load the `module` command before executing VASP.
@@ -268,4 +268,4 @@ XtalOpt stops based on the number of structural evaluations rather than hard gen
 * `maxNumStructures`: A computational safety limit to prevent the search from running indefinitely if it fails to converge.
 
 ***
-🎉 **Congratulations! You are ready to start running XtalOpt! You can move on to [Tutorial 16](https://github.com/bmd-lab/BMDwiki/wiki/Calculating-Band-Structure-in-VASP)!**
+🎉 **Congratulations! You are ready to start running XtalOpt! Return to [Home](https://github.com/bmd-lab/BMDwiki/wiki) for other research methods.**

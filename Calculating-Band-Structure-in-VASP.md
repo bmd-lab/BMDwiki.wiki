@@ -385,4 +385,4 @@ print("Success! Plot generated using POSCAR derived high symmetry labels.")
 
 ```
 
-**Now you can move on to [Tutorial 17](https://github.com/bmd-lab/BMDwiki/wiki/The-Materials-Project)**
+**👉 Return to [Home](https://github.com/bmd-lab/BMDwiki/wiki) for other topics.**

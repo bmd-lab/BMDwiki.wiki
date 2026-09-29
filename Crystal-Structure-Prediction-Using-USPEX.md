@@ -18,7 +18,7 @@ While USPEX is our primary tool at the moment, there are several other structure
 
 ## 🛠️ Preparing Your Environment
 
-USPEX depends on other tools to function, especially VASP. Make sure you’ve completed [Tutorial 8](https://github.com/bmd-lab/BMDwiki/wiki/VASP) first.
+USPEX depends on other tools to function, especially VASP. Make sure you’re familiar with [VASP — fundamentals](https://github.com/bmd-lab/BMDwiki/wiki/VASP) first.
 
 ### 🧾 Step 1: `.bashrc` and `.bash_profile`
 
@@ -382,4 +382,4 @@ TiO2
 
 ---
 
-🎉 **Congratulations! You are ready for [Tutorial 15](https://github.com/bmd-lab/BMDwiki/wiki/XtalOpt)!**
+🎉 **Congratulations! For another approach to crystal structure prediction, see [XtalOpt](https://github.com/bmd-lab/BMDwiki/wiki/XtalOpt).**

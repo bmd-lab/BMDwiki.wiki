@@ -396,5 +396,5 @@ Next, in order:
 3. Spin polarisation, DFT+U and other modifiers, including automatic DFT+U:
    👉 [BMD Compute Advanced Options](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Advanced-Options)
 
-Ready to run it on a supercomputer? 🚀 Head over to  
-👉 [Tutorial 13](https://github.com/bmd-lab/BMDwiki/wiki/The-SQS-Method)
+Ready to run it on a supercomputer yourself? 🚀 Head over to
+👉 [Working on the TAU Supercomputer](https://github.com/bmd-lab/BMDwiki/wiki/Working-on-the-TAU-Supercomputer)
