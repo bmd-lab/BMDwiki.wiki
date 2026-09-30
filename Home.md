@@ -1,3 +1,5 @@
+# BMD Wiki
+
 Onboarding and documentation for the BMD Lab.
 
 ## Where do I go?
