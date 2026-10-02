@@ -178,7 +178,10 @@ material and the Desired Output.
 
 **Coming back later.** You can close the page. To return to a calculation,
 enter its Job ID under **Resume Existing Calculation** at the top of the page
-and click **Resume**.
+and click **Resume**. This reopens the calculation in BMD Compute; it does not
+restart or continue the job. A workflow that fails or runs out of time is not
+continued: running it again is a new submission that starts from the first
+stage.
 
 ## Step 8: Load and read the results
 

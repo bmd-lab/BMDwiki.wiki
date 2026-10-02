@@ -9,8 +9,11 @@ accept each option is shown by the BMD Compute interface, which is
 authoritative.
 
 In Custom workflows you choose these options yourself. In the standard Desired
-Output workflows, BMD Compute can also apply some of them automatically;
-[DFT+U](#dftu) describes the automatic DFT+U treatment.
+Output workflows, BMD Compute applies spin polarisation, the van der Waals
+correction, spin–orbit coupling and DFT+U automatically when the structure
+triggers them; each section below says when, and to which stages. These
+triggers are composition or connectivity screens, not proof that a treatment
+is physically required for a given material.
 
 This is the last of four pages, after
 [VASP — fundamentals](https://github.com/bmd-lab/BMDwiki/wiki/VASP),
@@ -44,6 +47,13 @@ starting magnetic moments for each atom, and the result can depend on them.
 transition metals or rare earths, open-shell defects and radicals. It roughly
 doubles the electronic work, so it is not used for clearly non-magnetic
 materials like Si.
+
+**In BMD Compute.** In the Desired Output workflows, spin polarisation is
+switched on automatically, for every stage, when the structure contains Ti, V,
+Cr, Mn, Fe, Co, Ni, Mo, Tc, Ru, Rh, Re, Os, Ir, a lanthanide from Ce to Yb, or
+U, Np, Pu, Am, Cm, Bk or Cf. The starting moments are the pymatgen/Materials
+Project defaults (for example 5 μ<sub>B</sub> on Fe, Mn and Ni). In a Custom
+workflow you choose it yourself.
 
 **Reference delta.** *Pending.*
 
@@ -173,8 +183,7 @@ dispersion correction. BMD Compute decides each of these separately, and they
 can be combined with +U on PBE stages where BMD Compute supports it. In
 practice the effect of +U on magnetic transition-metal compounds is closely
 tied to spin polarisation and magnetic order, so check which treatments your
-calculation actually uses in its generated inputs. (SOC remains under
-validation; see below.)
+calculation actually uses in its generated inputs.
 
 ### Custom workflows
 
@@ -233,6 +242,16 @@ dichalcogenides), molecular crystals, and molecules adsorbed on surfaces, where
 the interlayer or intermolecular spacing is set by dispersion. Without it,
 relaxed interlayer distances can be far too large.
 
+**In BMD Compute.** In the Desired Output workflows, BMD Compute adds the
+DFT-D3(BJ) correction (`IVDW = 12`) automatically when its structure analysis
+(pymatgen CrystalNN bonding with Larsen dimensionality) finds two-dimensional
+bonded connectivity, that is, a layered structure. It is applied to the PBE
+Geometry Optimisation and PBE Static Energy stages; HSE06 stages do not
+receive it automatically. If the dimensionality analysis itself fails, BMD
+Compute cannot decide whether the correction is needed, so a Desired Output
+stops with an error before its inputs are previewed or prepared. Custom
+workflows are not blocked by this; there you choose the correction yourself.
+
 **Reference delta.** *Pending.*
 
 ## Gamma-only k-points
@@ -262,16 +281,41 @@ determined.
 
 ## Spin–orbit coupling (SOC)
 
-> **Under validation.** Automatic SOC methodology in BMD Compute is still under
-> validation, and this section is intentionally incomplete. Do not treat SOC
-> settings from any wiki page as BMD Compute policy.
+> **Status.** BMD Compute v1.0.0 applies SOC automatically in its standard
+> Desired Output workflows. This section explains that behaviour; BMD Compute
+> remains authoritative for what is actually executed.
 
 **Concept.** Spin–orbit coupling links an electron's spin to its orbital motion.
 It is strongest for heavy elements and can split and shift bands noticeably.
 Including it requires a non-collinear calculation, which is considerably more
 expensive.
 
-**Reference delta.** *Not documented until validation is complete.*
+**When it matters.** Compounds of heavy elements, particularly for band
+structures and densities of states, where SOC can lift degeneracies and shift
+band edges.
+
+**What BMD Compute does automatically.** In the Desired Output workflows, SOC
+is switched on when the structure contains a 4d (Y–Cd) or 5d (Hf–Hg)
+transition metal, a lanthanide (La–Lu), an actinide (Ac–Lr), or Tl, Pb, Bi or
+Po. It is then applied to **every stage except Geometry Optimisation**: the
+structure is relaxed without SOC, and the static and electronic-structure
+stages that follow include it. When you report such results, say so. As with
+the other automatic treatments, the trigger is a composition screen, not
+proof that SOC changes a given result appreciably.
+
+SOC stages run the non-collinear VASP executable (`vasp_ncl`) with
+`LSORBIT = True`. Symmetry is switched off (`ISYM = 0`), the spin quantisation
+axis is along *z* (`SAXIS = 0 0 1`), and the starting magnetic moments are
+vectors along that axis (zero unless the structure also triggers spin
+polarisation). SOC can be combined with the other treatments on the same
+stage; each is decided separately.
+
+**In Custom workflows.** SOC is your choice, on the stages where the BMD
+Compute interface offers it; BMD Compute never adds it automatically. A
+Density of States or Band Structure stage must use the same SOC setting as the
+stage it follows.
+
+**Reference delta.** *Pending.*
 
 ## Related pages
 

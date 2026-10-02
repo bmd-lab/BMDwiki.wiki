@@ -41,10 +41,19 @@ is a fixed sequence of stages, and each stage is a separate VASP run.
 The complete `INCAR` for every stage is on
 [BMD Compute INCARs](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-INCARs).
 
-For some oxides and fluorides of transition metals, BMD Compute automatically
-adds a Hubbard U correction (DFT+U) to the PBE stages of these workflows; the
-HSE06 stages never use it. See
-[DFT+U on BMD Compute Advanced Options](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Advanced-Options#dftu).
+Depending on the structure, BMD Compute can also add treatments to these
+stages automatically: spin polarisation (every stage), spin–orbit coupling
+(every stage except Geometry Optimisation), a DFT-D3(BJ) van der Waals
+correction (PBE stages) and, for some oxides and fluorides of transition
+metals, a Hubbard U correction (DFT+U; PBE stages, never HSE06). See
+[BMD Compute Advanced Options](https://github.com/bmd-lab/BMDwiki/wiki/BMD-Compute-Advanced-Options).
+
+All stages of a workflow run one after another in a single cluster job. A
+stage counts as successful only if it converged; if a stage fails, or the job
+reaches its walltime, the workflow stops, later stages do not run, and no
+results are loaded. Running it again is a new submission that starts from the
+first stage: BMD Compute v1 does not continue a workflow from where it
+stopped.
 
 ## Why a calculation is a sequence of stages
 
@@ -74,21 +83,49 @@ In VASP these correspond to files (a relaxed structure is written to
 `CONTCAR`; the density can be written to `CHGCAR` and the orbitals to
 `WAVECAR`), and a later run can read them.
 
-**What is established for BMD Compute:**
+**What BMD Compute does:**
 
-- In the Relaxed Structure workflow, Stage 2 starts from the structure produced
-  by Stage 1.
-- No stage in any of the four workflows writes `WAVECAR` (`LWAVE = False`
-  throughout).
+- Each stage after the first starts from the final structure of the stage
+  before it. In the Relaxed Structure workflow, Stage 2 starts from the
+  structure produced by Stage 1; in the Density of States and Band Structure
+  workflows, both HSE06 stages use the PBE-relaxed structure.
+- No `WAVECAR` is carried between stages, and no stage in any of the four
+  workflows writes one (`LWAVE = False` throughout).
 - The stages that write `CHGCAR` (`LCHARG = True`) are the PBE Static Energy
   stage and the HSE06 Static Energy stage. The Geometry Optimisation, HSE06
   Density of States and HSE06 Band Structure stages do not.
-- No stage sets `ISTART` or `ICHARG` explicitly.
+- No stage in the four workflows reads a previous stage's density or orbitals:
+  none sets `ISTART` or `ICHARG`. The HSE06 Density of States and Band
+  Structure stages are self-consistent, and take only the structure, the
+  number of bands (`NBANDS`, 1.2 times that of the static stage) and the
+  starting magnetic moments from the HSE06 Static Energy stage. A `CHGCAR` may
+  be copied into their directory, but it is not read.
+- The only stages that do read a previous charge density are the PBE Density
+  of States and Band Structure stages available in Custom workflows. They run
+  non-self-consistently (`ICHARG = 11`) from a PBE Static Energy stage that
+  must come directly before them.
 
-**Not specified here:** which files BMD Compute copies from one stage to the
-next, and whether any later stage reads a previous stage's `CHGCAR`. This page
-describes hand-offs conceptually only. The `KPOINTS` used by each stage are
-also not specified here.
+**Previews and the inputs actually run.** The inputs you preview before
+submission are all generated from the structure you supplied. From Stage 2
+onwards, the inputs actually run are regenerated from the previous stage's
+output, so the structure, starting magnetic moments, k-points (and band path)
+and `NBANDS` can differ from the preview. This is expected.
+
+### k-point sampling
+
+All k-point meshes are Γ-centred and generated automatically from a density of
+points per reciprocal-lattice volume (pymatgen's `automatic_density_by_vol`),
+so the mesh adapts to the cell. Each later stage regenerates its k-points for
+the structure it starts from.
+
+| Stage | Sampling |
+| --- | --- |
+| PBE Geometry Optimisation, PBE Static Energy, HSE06 Static Energy | Uniform mesh, reciprocal density 64 |
+| HSE06 Density of States | Uniform mesh, reciprocal density 100 |
+| HSE06 Band Structure | Uniform mesh at reciprocal density 64, plus a high-symmetry path at line density 40 with zero weight |
+
+With SOC, symmetry is switched off, so the uniform part of the band-structure
+`KPOINTS` lists every mesh point with equal weight.
 
 ---
 
@@ -235,15 +272,18 @@ function).
 A hybrid Hamiltonian depends on the occupied **orbitals**, not only on the
 density, so a PBE ground state does not define an HSE06 one. The static stage
 is where the hybrid-functional ground state of the relaxed structure is
-established and recorded. Whether the final stage reads anything from it, or
-reconverges from its own starting point, is not specified here; the final
-stage is itself self-consistent.
+established and recorded. In BMD Compute the final stage does not read the
+static stage's density or orbitals: it is self-consistent on its own mesh,
+starting from the same structure and taking its number of bands and starting
+moments from the static stage (see
+[What passes between stages](#what-passes-between-stages)).
 
 **Why the final stage is specific to a density of states.** A density of states
 is an **integral over the whole Brillouin zone**. It needs eigenvalues on a
 **uniform** k-point mesh and an integration method suited to that mesh, such as
-the tetrahedron method used in Stage 3. The k-point mesh BMD Compute uses for
-this stage is not specified here.
+the tetrahedron method used in Stage 3. BMD Compute uses a denser uniform mesh
+for this stage than for the static stage (see
+[k-point sampling](#k-point-sampling)).
 
 ---
 
@@ -288,19 +328,13 @@ eigenvalues **at specific k-points** along a path. Two consequences follow:
   mesh. The standard approach is a self-consistent run on a regular, weighted
   mesh with the path k-points added at **zero weight**, so that they receive
   eigenvalues from the self-consistent Hamiltonian without contributing to the
-  density. Stage 3 is indeed self-consistent; the exact k-point construction
-  BMD Compute uses is not specified here. The manual walk-through in
+  density. Stage 3 follows this approach: it is self-consistent on a uniform
+  mesh with the high-symmetry path added at zero weight (see
+  [k-point sampling](#k-point-sampling)). The manual walk-through in
   [Calculating Band Structure in VASP](https://github.com/bmd-lab/BMDwiki/wiki/Calculating-Band-Structure-in-VASP)
   shows the zero-weight procedure as a teaching example.
 
 ---
-
-## Not yet specified
-
-- [ ] The file-level hand-off between stages (which of `CONTCAR`, `CHGCAR` and
-      `WAVECAR` are passed, and how later stages read them).
-- [ ] The `KPOINTS` construction for each stage, including the Density of
-      States mesh and the Band Structure path.
 
 ## Related pages
 
